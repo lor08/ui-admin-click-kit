@@ -158,7 +158,7 @@ defineExpose({
             <span>{{ props.loading ? (props.loadingLabel ?? t('ui.loading')) : t('ui.map.loading') }}</span>
         </div>
 
-        <div v-if="props.info && status === 'ready'" class="pointer-events-none absolute top-2 left-2 z-[5] flex max-w-48 flex-col rounded-control bg-ink/85 px-2 py-1 text-xs text-white" data-test="map-info">
+        <div v-if="props.info && status === 'ready'" class="pointer-events-none absolute top-2 left-2 z-[5] flex max-w-48 flex-col rounded-control bg-ink/85 px-2 py-1 text-xs text-surface" data-test="map-info">
             <span class="text-[13px] font-semibold">{{ props.info.title }}</span>
             <span v-if="props.info.text" class="truncate opacity-85">{{ props.info.text }}</span>
         </div>

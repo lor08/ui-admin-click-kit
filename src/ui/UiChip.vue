@@ -21,7 +21,7 @@ const classes = computed(() => [
     'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium whitespace-nowrap transition-colors',
     'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600',
     props.mono ? 'font-mono' : '',
-    props.active ? 'border-brand-600 bg-brand-600 text-white' : 'border-line bg-surface text-ink-muted hover:border-line-strong hover:text-ink',
+    props.active ? 'border-brand-600 bg-brand-600 text-surface' : 'border-line bg-surface text-ink-muted hover:border-line-strong hover:text-ink',
     props.disabled ? 'cursor-not-allowed opacity-50' : '',
 ]);
 

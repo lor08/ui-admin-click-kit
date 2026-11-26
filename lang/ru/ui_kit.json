@@ -58,7 +58,12 @@
         "lead": "Имена из theme.css кита. Компонент использует их через классы Tailwind (bg-brand-600, text-ink-muted, rounded-card); hex-кодов больше нигде нет.",
         "colors": "Цвета",
         "radii": "Радиусы",
-        "type": "Шрифт"
+        "type": "Шрифт",
+        "theme": "Тема",
+        "theme_hint": "Тёмная тема следует за системой, если хост не закрепил data-theme=\"light\" или \"dark\" на <html>; этот переключатель закрепляет её, пока страница открыта.",
+        "theme_system": "Системная",
+        "theme_light": "Светлая",
+        "theme_dark": "Тёмная"
     },
     "composition": {
         "title": "Экран-список",

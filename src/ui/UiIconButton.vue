@@ -23,7 +23,7 @@ const props = withDefaults(
 const variants: Record<Variant, string> = {
     ghost: 'text-ink-muted hover:bg-canvas hover:text-ink aria-pressed:bg-brand-50 aria-pressed:text-brand-700',
     secondary: 'border border-line bg-surface text-ink hover:bg-canvas',
-    primary: 'bg-brand-600 text-white hover:bg-brand-700',
+    primary: 'bg-brand-600 text-surface hover:bg-brand-700',
     danger: 'text-danger hover:bg-danger-surface',
 };
 

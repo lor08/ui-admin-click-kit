@@ -1,6 +1,10 @@
 /*
  * Design tokens. Components use only the semantic names, so a brand change
  * is an edit here. A system font stack: no requests to a font host.
+ *
+ * The dark theme, at the end of the file, gives the same names other
+ * values: the page follows the system unless the host pins a theme with
+ * `data-theme="light"` or `data-theme="dark"` on <html>.
  */
 @theme {
     --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -20,6 +24,8 @@
     --color-ink: #1f2430;
     --color-ink-muted: #6b7280;
     --color-ink-subtle: #9aa1ad;
+    /* The veil under a modal or a drawer: dark in both themes. */
+    --color-scrim: #1f2430;
 
     --color-success: #15803d;
     --color-success-surface: #ecfdf3;
@@ -120,4 +126,93 @@
             box-shadow: 0 0 0 6px rgb(22 163 74 / 0.25);
         }
     }
+}
+
+/*
+ * The dark theme: the same names, other values. The system's preference
+ * rules unless the host pins a theme on <html> (`data-theme="light"` or
+ * `data-theme="dark"`); the two blocks below carry the same values, and
+ * tests/theme.spec.ts keeps them so.
+ *
+ * Fills that carry words (a primary button, the active chip, a tooltip)
+ * turn light in the dark and their words wear `surface`, so they read in
+ * both themes. Body text keeps WCAG AA on surface, canvas and the tone
+ * surfaces. The chart fills are stepped for the dark surface (checked
+ * with the dataviz palette validator against #171b22). The sidebar and
+ * the softphone's dock are dark already and keep their values.
+ */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+        color-scheme: dark;
+
+        --color-brand-50: #172340;
+        --color-brand-100: #1d2d52;
+        --color-brand-200: #2a4177;
+        --color-brand-500: #5b8cff;
+        --color-brand-600: #7aa2ff;
+        --color-brand-700: #a9c2ff;
+
+        --color-canvas: #0f1217;
+        --color-surface: #171b22;
+        --color-surface-muted: #1e232c;
+        --color-line: #2a313c;
+        --color-line-strong: #3b4351;
+        --color-ink: #e6e9ef;
+        --color-ink-muted: #a4abb8;
+        --color-ink-subtle: #7f8796;
+        --color-scrim: #000000;
+
+        --color-success: #4ade80;
+        --color-success-surface: #0f2a1b;
+        --color-danger: #f87171;
+        --color-danger-surface: #2f1517;
+        --color-warning: #fbbf24;
+        --color-warning-surface: #2d2209;
+        --color-info: #22d3ee;
+        --color-info-surface: #0b2830;
+
+        --color-chart-neutral: #8b93a1;
+        --color-chart-brand: #5b8cff;
+        --color-chart-success: #178a48;
+        --color-chart-warning: #cf8f0a;
+        --color-chart-danger: #e5484d;
+        --color-chart-info: #0ea5c6;
+    }
+}
+
+:root[data-theme='dark'] {
+    color-scheme: dark;
+
+    --color-brand-50: #172340;
+    --color-brand-100: #1d2d52;
+    --color-brand-200: #2a4177;
+    --color-brand-500: #5b8cff;
+    --color-brand-600: #7aa2ff;
+    --color-brand-700: #a9c2ff;
+
+    --color-canvas: #0f1217;
+    --color-surface: #171b22;
+    --color-surface-muted: #1e232c;
+    --color-line: #2a313c;
+    --color-line-strong: #3b4351;
+    --color-ink: #e6e9ef;
+    --color-ink-muted: #a4abb8;
+    --color-ink-subtle: #7f8796;
+    --color-scrim: #000000;
+
+    --color-success: #4ade80;
+    --color-success-surface: #0f2a1b;
+    --color-danger: #f87171;
+    --color-danger-surface: #2f1517;
+    --color-warning: #fbbf24;
+    --color-warning-surface: #2d2209;
+    --color-info: #22d3ee;
+    --color-info-surface: #0b2830;
+
+    --color-chart-neutral: #8b93a1;
+    --color-chart-brand: #5b8cff;
+    --color-chart-success: #178a48;
+    --color-chart-warning: #cf8f0a;
+    --color-chart-danger: #e5484d;
+    --color-chart-info: #0ea5c6;
 }

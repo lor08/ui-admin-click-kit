@@ -58,7 +58,12 @@
         "lead": "The names in the kit's theme.css. A component uses them through Tailwind classes (bg-brand-600, text-ink-muted, rounded-card); no hex code anywhere else.",
         "colors": "Colors",
         "radii": "Radii",
-        "type": "Type scale"
+        "type": "Type scale",
+        "theme": "Theme",
+        "theme_hint": "Dark follows the system unless the host pins data-theme=\"light\" or \"dark\" on <html>; this switch pins it while the page is open.",
+        "theme_system": "System",
+        "theme_light": "Light",
+        "theme_dark": "Dark"
     },
     "composition": {
         "title": "A list screen",

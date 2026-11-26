@@ -44,7 +44,7 @@ function focusFirstControl(event: Event): void {
 <template>
     <DialogRoot :open="props.open" @update:open="onOpenChange">
         <DialogPortal>
-            <DialogOverlay class="fixed inset-0 z-40 bg-ink/40" data-test="backdrop" />
+            <DialogOverlay class="fixed inset-0 z-40 bg-scrim/40" data-test="backdrop" />
             <DialogContent
                 class="fixed left-1/2 top-1/2 z-50 flex max-h-[calc(100vh-2rem)] w-[calc(100vw-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col rounded-card border border-line bg-surface shadow-xl focus:outline-none"
                 :class="sizes[props.size]"

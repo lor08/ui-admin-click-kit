@@ -31,7 +31,7 @@ watch(kitPath, () => (mobileOpen.value = false));
         <div class="fixed top-0 bottom-[var(--voice-dock-height,0px)] left-0 z-30 hidden lg:block" data-test="desktop-sidebar">
             <aside class="flex h-full w-[var(--width-sidebar)] flex-col bg-sidebar text-sidebar-ink" data-test="sidebar">
                 <div class="flex h-14 shrink-0 items-center gap-2 border-b border-sidebar-line px-4">
-                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-control bg-brand-600 text-xs font-bold text-white" aria-hidden="true">{{ props.brand.charAt(0) }}</span>
+                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-control bg-brand-600 text-xs font-bold text-surface" aria-hidden="true">{{ props.brand.charAt(0) }}</span>
                     <span class="truncate text-sm font-semibold text-white" data-test="brand">{{ props.brand }}</span>
                 </div>
                 <nav :aria-label="t('ui.shell.nav')" class="grow overflow-y-auto px-2 py-3"><slot name="nav" /></nav>
@@ -41,7 +41,7 @@ watch(kitPath, () => (mobileOpen.value = false));
 
         <DialogRoot :open="mobileOpen" @update:open="(open: boolean) => (mobileOpen = open)">
             <DialogPortal>
-                <DialogOverlay class="fixed inset-0 z-40 bg-ink/40 lg:hidden" />
+                <DialogOverlay class="fixed inset-0 z-40 bg-scrim/40 lg:hidden" />
                 <DialogContent class="fixed inset-y-0 left-0 z-50 focus:outline-none lg:hidden" :aria-label="t('ui.shell.nav')" :aria-describedby="undefined" data-test="mobile-sidebar">
                     <DialogTitle class="sr-only">{{ t('ui.shell.nav') }}</DialogTitle>
                     <aside class="flex h-full w-[var(--width-sidebar)] flex-col bg-sidebar text-sidebar-ink">

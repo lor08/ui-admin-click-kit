@@ -133,6 +133,30 @@ softphone's dock (`dock-*`), the radii and the animations). The `@source` path i
 Tailwind find the classes the kit uses. A brand change is an edit of the
 tokens in the host, after the import.
 
+### Light and dark
+
+`theme.css` carries a dark value for every token but the sidebar's and
+the dock's, which are dark already. By default the page follows the
+system (`prefers-color-scheme`); a host pins a theme with an attribute on
+`<html>`:
+
+```html
+<html data-theme="dark">   <!-- always dark -->
+<html data-theme="light">  <!-- always light, whatever the system says -->
+<html>                     <!-- the system's choice -->
+```
+
+A switch in the host sets or removes the attribute
+(`document.documentElement.dataset.theme = 'dark'`); the host keeps the
+person's choice where it likes, and sets it before the first paint (an
+inline script in `<head>`, or the server writing the attribute) so the
+page does not flash. The dark theme also sets `color-scheme: dark`, so
+native controls and scrollbars follow. A host that redefines tokens for
+its brand redefines their dark values the same way, under both
+`@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { ... } }`
+and `:root[data-theme='dark'] { ... }`. The tokens block of the showcase
+has a switch to look at every component in either theme.
+
 Nothing else is needed in Vite. In TypeScript the host needs
 `"moduleResolution": "bundler"`, as any Vite app has; it also turns on
 `resolveJsonModule`, which the words need. The host's `vue-tsc` type-checks the kit's source with

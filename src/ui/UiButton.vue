@@ -28,9 +28,9 @@ const props = withDefaults(
 );
 
 const variants: Record<ButtonVariant, string> = {
-    primary: 'bg-brand-600 text-white hover:bg-brand-700 focus-visible:outline-brand-600',
+    primary: 'bg-brand-600 text-surface hover:bg-brand-700 focus-visible:outline-brand-600',
     secondary: 'border border-line bg-surface text-ink hover:bg-canvas focus-visible:outline-brand-600',
-    danger: 'bg-danger text-white hover:opacity-90 focus-visible:outline-danger',
+    danger: 'bg-danger text-surface hover:opacity-90 focus-visible:outline-danger',
     ghost: 'text-brand-600 hover:bg-brand-50 focus-visible:outline-brand-600',
     link: 'h-auto px-0 py-0 text-brand-600 underline-offset-4 hover:underline focus-visible:outline-brand-600',
 };

@@ -39,7 +39,7 @@ function toggle(): void {
             :class="props.modelValue ? 'bg-brand-600' : 'bg-line-strong'"
             @click="toggle"
         >
-            <span class="inline-block h-4 w-4 rounded-full bg-white shadow transition-transform" :class="props.modelValue ? 'translate-x-4' : 'translate-x-0.5'" aria-hidden="true" />
+            <span class="inline-block h-4 w-4 rounded-full shadow transition-transform" :class="props.modelValue ? 'translate-x-4 bg-surface' : 'translate-x-0.5 bg-white'" aria-hidden="true" />
         </button>
         <span class="text-sm text-ink" :class="props.disabled ? 'opacity-60' : ''">
             <span :id="`${switchId}-label`" class="block cursor-pointer font-medium" @click="toggle">{{ props.label }}</span>

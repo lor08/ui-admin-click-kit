@@ -68,7 +68,7 @@ function go(page: number): void {
                     v-else
                     type="button"
                     class="h-8 min-w-8 rounded-control px-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
-                    :class="slot === props.page ? 'bg-brand-600 text-white' : 'text-ink hover:bg-canvas'"
+                    :class="slot === props.page ? 'bg-brand-600 text-surface' : 'text-ink hover:bg-canvas'"
                     :aria-current="slot === props.page ? 'page' : undefined"
                     :aria-label="t('ui.pagination.page', { page: slot })"
                     @click="go(slot)"

@@ -1,13 +1,41 @@
 <script setup lang="ts">
+import UiChipGroup from '../ui/UiChipGroup.vue';
 import { useTrans } from './words';
+import { onBeforeUnmount, ref, watch } from 'vue';
 
 const t = useTrans();
+
+/**
+ * The theme of the page while the tokens are on screen: the system's, or
+ * one pinned the way a host pins it (`data-theme` on <html>). Leaving the
+ * page gives the host back the attribute it had.
+ */
+const root = document.documentElement;
+const hostTheme = root.dataset.theme;
+const theme = ref<string | null>(hostTheme === 'light' || hostTheme === 'dark' ? hostTheme : 'system');
+const themes = [
+    { value: 'system', label: t('ui_kit.tokens.theme_system') },
+    { value: 'light', label: t('ui_kit.tokens.theme_light') },
+    { value: 'dark', label: t('ui_kit.tokens.theme_dark') },
+];
+
+function pin(value: string | undefined): void {
+    if (value === undefined) {
+        delete root.dataset.theme;
+    } else {
+        root.dataset.theme = value;
+    }
+}
+
+watch(theme, (value) => pin(value === 'light' || value === 'dark' ? value : undefined));
+onBeforeUnmount(() => pin(hostTheme));
 
 // The semantic names of base.css, drawn with the class that uses each one.
 const colors = [
     ['brand-600', 'bg-brand-600'],
     ['brand-50', 'bg-brand-50'],
     ['canvas', 'bg-canvas'],
+    ['surface', 'bg-surface'],
     ['surface-muted', 'bg-surface-muted'],
     ['line', 'bg-line'],
     ['ink', 'bg-ink'],
@@ -17,6 +45,12 @@ const colors = [
     ['danger', 'bg-danger'],
     ['info', 'bg-info'],
     ['sidebar', 'bg-sidebar'],
+    ['chart-neutral', 'bg-chart-neutral'],
+    ['chart-brand', 'bg-chart-brand'],
+    ['chart-success', 'bg-chart-success'],
+    ['chart-warning', 'bg-chart-warning'],
+    ['chart-danger', 'bg-chart-danger'],
+    ['chart-info', 'bg-chart-info'],
 ] as const;
 </script>
 
@@ -25,6 +59,9 @@ const colors = [
         <header class="border-b border-line px-5 py-4">
             <h2 class="text-base font-semibold text-ink">{{ t('ui_kit.tokens.title') }}</h2>
             <p class="mt-1 text-sm text-ink-muted">{{ t('ui_kit.tokens.lead') }}</p>
+            <div class="mt-3" data-test="kit-theme">
+                <UiChipGroup v-model="theme" :options="themes" :label="t('ui_kit.tokens.theme')" :hint="t('ui_kit.tokens.theme_hint')" mandatory />
+            </div>
         </header>
         <div class="grid gap-6 px-5 py-5 lg:grid-cols-[2fr_1fr_1fr]">
             <div>

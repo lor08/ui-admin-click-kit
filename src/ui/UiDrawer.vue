@@ -27,7 +27,7 @@ const sizes: Record<Size, string> = { md: 'sm:max-w-md', lg: 'sm:max-w-[40rem]' 
 <template>
     <DialogRoot :open="props.open" @update:open="(open: boolean) => emit('update:open', open)">
         <DialogPortal>
-            <DialogOverlay class="fixed inset-0 z-40 bg-ink/40" data-test="backdrop" />
+            <DialogOverlay class="fixed inset-0 z-40 bg-scrim/40" data-test="backdrop" />
             <DialogContent
                 class="fixed inset-y-0 right-0 z-50 flex w-full flex-col border-l border-line bg-surface shadow-xl focus:outline-none data-[state=closed]:animate-drawer-out data-[state=open]:animate-drawer-in motion-reduce:animate-none"
                 :class="sizes[props.size]"
