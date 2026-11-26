@@ -33,6 +33,32 @@ export const sampleTaskDays = Array.from({ length: 30 }, (_, index) => {
     };
 });
 
+/**
+ * A family's money over November for the line chart demo: the balance up
+ * to today (the 20th), then the plan to the end of the month, both on the
+ * day of today so the lines meet. Rent on the 5th, pay on the 10th and
+ * the 25th, no randomness.
+ */
+export const sampleToday = '2026-11-20';
+
+export const sampleBalanceDays = Array.from({ length: 30 }, (_, index) => {
+    const day = index + 1;
+    const key = `2026-11-${String(day).padStart(2, '0')}`;
+    const spent = day * 2600 + (day >= 5 ? 45000 : 0);
+    const paid = (day >= 10 ? 90000 : 0) + (day >= 25 ? 90000 : 0);
+    const balance = 62000 + paid - spent;
+
+    return { key, label: String(day), hint: key, values: { balance: key <= sampleToday ? balance : null, plan: key >= sampleToday ? balance : null } };
+});
+
+/** What a family kept or lost each month of a year, for the line chart demo: one month below zero. */
+export const sampleSavingsMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].map((label, index) => ({
+    key: `2026-${String(index + 1).padStart(2, '0')}`,
+    label: String(index + 1),
+    hint: label,
+    values: { saved: [18000, 22000, 9000, -14000, 6000, 25000, 31000, 12000, -4000, 15000, 20000, null][index] ?? null },
+}));
+
 /** Tasks by team for the chart demo; team names are data. */
 export const sampleTaskTeams = [
     { key: 'north', label: 'Team North', values: { done: 412, overdue: 38, overdue_urgent: 12 } },

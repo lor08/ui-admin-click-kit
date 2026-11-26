@@ -63,6 +63,7 @@ export { default as UiIconButton } from './UiIconButton.vue';
 export { default as UiInput } from './UiInput.vue';
 export { default as UiKbd } from './UiKbd.vue';
 export { default as UiLabel } from './UiLabel.vue';
+export { default as UiLineChart } from './UiLineChart.vue';
 export { default as UiList } from './UiList.vue';
 export { default as UiListItem } from './UiListItem.vue';
 export { default as UiMap } from './UiMap.vue';

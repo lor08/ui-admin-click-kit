@@ -7,6 +7,7 @@ import UiAvatarDemo from './demos/UiAvatarDemo.vue';
 import UiBadgeDemo from './demos/UiBadgeDemo.vue';
 import UiBarChartDemo from './demos/UiBarChartDemo.vue';
 import UiTimelineBarDemo from './demos/UiTimelineBarDemo.vue';
+import UiLineChartDemo from './demos/UiLineChartDemo.vue';
 import UiMediaFileDemo from './demos/UiMediaFileDemo.vue';
 import UiBreadcrumbsDemo from './demos/UiBreadcrumbsDemo.vue';
 import UiButtonDemo from './demos/UiButtonDemo.vue';
@@ -103,6 +104,7 @@ export const demos: Record<string, Component> = {
     UiAvatar: UiAvatarDemo,
     UiStatCard: UiStatCardDemo,
     UiBarChart: UiBarChartDemo,
+    UiLineChart: UiLineChartDemo,
     UiTimelineBar: UiTimelineBarDemo,
     UiMap: UiMapDemo,
     UiStreetView: UiStreetViewDemo,

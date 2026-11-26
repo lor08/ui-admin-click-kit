@@ -492,6 +492,30 @@ export const manifest: KitEntry[] = [
 />`,
     },
     {
+        name: 'UiLineChart',
+        group: 'data',
+        props: [
+            { name: 'series', type: "{ key: string; label: string; tone: 'neutral' | 'brand' | 'success' | 'warning' | 'danger' | 'info'; dashed?: boolean; area?: boolean }[]" },
+            { name: 'points', type: '{ key: string; label: string; values: Record<string, number | null>; hint?: string }[]' },
+            { name: 'references', type: "{ value: number; label: string; tone?: 'neutral' | 'brand' | 'success' | 'warning' | 'danger' | 'info' }[]", default: '[]' },
+            { name: 'marker', type: '{ key: string; label: string } | null', default: 'null' },
+            { name: 'label', type: 'string', default: 'undefined' },
+            { name: 'empty', type: 'string', default: 'undefined' },
+            { name: 'height', type: 'number', default: '192' },
+            { name: 'format', type: '(value: number) => string', default: 'undefined' },
+        ],
+        slots: [],
+        events: [],
+        snippet: `<UiLineChart
+    :label="t('budget.chart.balance')"
+    :series="[{ key: 'balance', label: t('budget.chart.fact'), tone: 'brand', area: true }, { key: 'plan', label: t('budget.chart.plan'), tone: 'brand', dashed: true }]"
+    :points="props.days"
+    :references="[{ value: 30000, label: t('budget.chart.cushion'), tone: 'warning' }]"
+    :marker="{ key: props.today, label: t('budget.chart.today') }"
+    :format="(value) => money(value)"
+/>`,
+    },
+    {
         name: 'UiTimelineBar',
         group: 'data',
         props: [

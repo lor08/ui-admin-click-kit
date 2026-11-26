@@ -599,6 +599,22 @@
             "slots": {},
             "events": {}
         },
+        "UiLineChart": {
+            "purpose": "Lines over shared points: money over the days of a month, a history that turns into a dashed forecast at today.",
+            "when": "How an amount moves over time (a balance, savings by month), when the trend and the crossings of a threshold matter more than each figure. Values may run below zero; a gap in a line is a point with no value. How a count splits is a UiBarChart; one figure is a UiStatCard.",
+            "props": {
+                "series": "The lines: a key into `values`, the word of the legend, the tone of the stroke, `dashed` for a forecast or a plan, `area` for a soft fill down to zero.",
+                "points": "The x axis in order, shared by every line: `label` under the plot (thinned when they crowd), `values` per series key (`null` or a missing key is a gap), `hint` the longer name of the tooltip and the table.",
+                "references": "Horizontal lines at a value with their name, in a tone: a threshold, a goal. The scale always reaches them.",
+                "marker": "A vertical line at the point with this `key`, named by `label`: today.",
+                "label": "What the chart shows: it names the chart for assistive tech and captions the table of numbers it carries.",
+                "empty": "The words when no line has a single value; the kit default otherwise. A line of zeros is data and is drawn.",
+                "height": "The height of the plot in pixels; the width is always the container's.",
+                "format": "How a value reads on the scale, in the tooltips and in the table (a currency); the page's number format otherwise."
+            },
+            "slots": {},
+            "events": {}
+        },
         "UiTimelineBar": {
             "purpose": "A day on one line: the stretches of a state along a bar, each in its tone with a tooltip.",
             "when": "When a person or a thing was in which state over a span (an agent's day: offline, talking, on a break). How much of each is a UiBarChart or a table; the bar shows when.",
@@ -1608,6 +1624,14 @@
         "chart_overdue": "Overdue",
         "chart_overdue_urgent": "Overdue, urgent",
         "chart_empty": "No tasks in this period.",
+        "line_by_day": "Family balance, November",
+        "line_by_month": "Saved by month, 2026",
+        "line_balance": "Balance",
+        "line_plan": "Forecast",
+        "line_saved": "Saved",
+        "line_cushion": "Safety cushion",
+        "line_today": "Today",
+        "line_empty": "No money moved in this period.",
         "timeline_label": "Jane Doe's day",
         "timeline_offline": "Offline",
         "timeline_talking": "On a call",

@@ -72,7 +72,11 @@
         "label": "Chart",
         "summary": "Total :total over :rows bar: :parts.|Total :total over :rows bars: :parts.",
         "category": "Item",
-        "total": "Total"
+        "total": "Total",
+        "line_summary": ":points point: :parts.|:points points: :parts.",
+        "line_part": ":series from :first to :last, lowest :min, highest :max",
+        "references": "Reference lines: :lines.",
+        "no_value": "no data"
     },
     "timeline": {
         "label": "Timeline"

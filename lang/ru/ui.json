@@ -72,7 +72,11 @@
         "label": "Диаграмма",
         "summary": "Всего :total на :rows столбце: :parts.|Всего :total на :rows столбцах: :parts.|Всего :total на :rows столбцах: :parts.",
         "category": "Строка",
-        "total": "Всего"
+        "total": "Всего",
+        "line_summary": ":points точка: :parts.|:points точки: :parts.|:points точек: :parts.",
+        "line_part": ":series от :first до :last, минимум :min, максимум :max",
+        "references": "Линии отсчёта: :lines.",
+        "no_value": "нет данных"
     },
     "timeline": {
         "label": "Шкала времени"
