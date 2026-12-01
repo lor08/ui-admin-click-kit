@@ -82,6 +82,7 @@
         "label": "Шкала времени"
     },
     "media": {
+        "open": "Открыть :name",
         "download": "Скачать :name"
     },
     "code": {

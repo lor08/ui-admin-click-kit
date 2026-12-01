@@ -82,6 +82,7 @@
         "label": "Timeline"
     },
     "media": {
+        "open": "Open :name",
         "download": "Download :name"
     },
     "code": {
