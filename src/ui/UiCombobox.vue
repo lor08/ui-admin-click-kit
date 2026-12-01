@@ -1,6 +1,7 @@
 <script setup lang="ts" generic="T extends UiComboboxOption">
 import UiSearchInput from './UiSearchInput.vue';
-import { computed, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue';
+import { PopoverAnchor, PopoverContent, PopoverPortal, PopoverRoot } from 'reka-ui';
+import { computed, ref, useId, watch } from 'vue';
 
 export interface UiComboboxOption {
     key: string;
@@ -15,7 +16,9 @@ export interface UiComboboxOption {
  * first, or the first `prefer` passes). Enter does nothing while `loading`:
  * the options are not yet those of the text. The parent fetches the options and draws
  * each one in the `option` slot; `message` is a line above them (too
- * short, nothing found). Escape clears, a click outside closes.
+ * short, nothing found). Escape clears, a click outside closes. The list
+ * floats over the page in a popover, so a dialog's scrolling body does
+ * not cut it.
  */
 const props = withDefaults(
     defineProps<{
@@ -39,6 +42,9 @@ const props = withDefaults(
     { label: undefined, placeholder: undefined, loading: false, debounce: 250, message: null, id: undefined, prefer: undefined },
 );
 
+// The attributes the parent gives (data-test, class) go on the box: the popover renders no element of its own.
+defineOptions({ inheritAttrs: false });
+
 const emit = defineEmits<{ 'update:modelValue': [value: string]; search: [value: string]; select: [option: T] }>();
 
 defineSlots<{ option(props: { option: T; active: boolean }): unknown }>();
@@ -49,6 +55,7 @@ const active = ref(-1);
 const listId = useId();
 
 const optionId = (option: T): string => `${listId}-${option.key}`;
+const shown = computed(() => open.value && (props.options.length > 0 || Boolean(props.message)));
 const activeId = computed(() => {
     const option = active.value >= 0 ? props.options[active.value] : undefined;
     return option ? optionId(option) : undefined;
@@ -96,63 +103,75 @@ function onKey(event: KeyboardEvent): void {
     }
 }
 
-function onDocumentPointer(event: PointerEvent): void {
-    if (root.value && !root.value.contains(event.target as Node)) {
-        open.value = false;
-    }
-}
+/** A click outside the box and the list closes it; one in the box keeps it, the box is where the reader types. */
+function onOutside(event: Event): void {
+    const target = (event as CustomEvent<{ originalEvent?: Event }>).detail?.originalEvent?.target ?? event.target;
+    if (root.value && target instanceof Node && root.value.contains(target)) {
+        event.preventDefault();
 
-onMounted(() => document.addEventListener('pointerdown', onDocumentPointer));
-onBeforeUnmount(() => document.removeEventListener('pointerdown', onDocumentPointer));
+        return;
+    }
+    open.value = false;
+}
 </script>
 
 <template>
-    <div ref="root" class="relative min-w-0" data-test="combobox">
-        <UiSearchInput
-            :id="props.id"
-            :model-value="props.modelValue"
-            :placeholder="props.placeholder"
-            :label="props.label"
-            :loading="props.loading"
-            :debounce="props.debounce"
-            role="combobox"
-            :aria-expanded="open ? 'true' : 'false'"
-            :aria-controls="listId"
-            :aria-activedescendant="activeId"
-            aria-autocomplete="list"
-            @update:model-value="(value: string) => emit('update:modelValue', value)"
-            @search="(value: string) => emit('search', value)"
-            @clear="open = false"
-            @keydown.capture="onKey"
-            @focusin="open = props.modelValue !== ''"
-        />
-        <div
-            v-show="open && (props.options.length > 0 || props.message)"
-            :id="listId"
-            class="absolute left-0 top-full z-40 mt-1 w-full min-w-72 max-w-[calc(100vw-2rem)] overflow-hidden rounded-card border border-line bg-surface shadow-lg"
-            role="listbox"
-            :aria-label="props.label ?? props.placeholder"
-            data-test="combobox-list"
-        >
-            <p v-if="props.message" class="px-3 py-2 text-sm text-ink-muted" data-test="combobox-message">{{ props.message }}</p>
-            <ul v-if="props.options.length > 0" class="max-h-96 overflow-y-auto py-1">
-                <template v-for="(option, index) in props.options" :key="option.key">
-                    <li v-if="option.heading" role="presentation" class="border-t border-line px-3 pb-1 pt-2 text-xs font-medium uppercase tracking-wide text-ink-muted first:border-t-0">{{ option.heading }}</li>
-                    <li
-                        :id="optionId(option)"
-                        role="option"
-                        :aria-selected="index === active ? 'true' : 'false'"
-                        class="flex cursor-pointer items-center gap-3 px-3 py-2 text-sm"
-                        :class="index === active ? 'bg-brand-50' : 'hover:bg-canvas'"
-                        data-test="combobox-option"
-                        @pointerdown.prevent
-                        @click="pick(option)"
-                        @mousemove="active = index"
-                    >
-                        <slot name="option" :option="option" :active="index === active" />
-                    </li>
-                </template>
-            </ul>
-        </div>
-    </div>
+    <PopoverRoot :open="shown">
+        <PopoverAnchor as-child>
+            <div ref="root" class="relative min-w-0" data-test="combobox" v-bind="$attrs">
+                <UiSearchInput
+                    :id="props.id"
+                    :model-value="props.modelValue"
+                    :placeholder="props.placeholder"
+                    :label="props.label"
+                    :loading="props.loading"
+                    :debounce="props.debounce"
+                    role="combobox"
+                    :aria-expanded="shown ? 'true' : 'false'"
+                    :aria-controls="listId"
+                    :aria-activedescendant="activeId"
+                    aria-autocomplete="list"
+                    @update:model-value="(value: string) => emit('update:modelValue', value)"
+                    @search="(value: string) => emit('search', value)"
+                    @clear="open = false"
+                    @keydown.capture="onKey"
+                    @focusin="open = props.modelValue !== ''"
+                />
+            </div>
+        </PopoverAnchor>
+        <PopoverPortal>
+            <PopoverContent
+                align="start"
+                :side-offset="4"
+                class="z-50 w-[var(--reka-popover-trigger-width)] min-w-72 max-w-[calc(100vw-2rem)] overflow-hidden rounded-card border border-line bg-surface shadow-lg focus:outline-none"
+                data-test="combobox-list"
+                @open-auto-focus.prevent
+                @close-auto-focus.prevent
+                @interact-outside="onOutside"
+                @escape-key-down="open = false"
+            >
+                <div :id="listId" role="listbox" :aria-label="props.label ?? props.placeholder">
+                    <p v-if="props.message" class="px-3 py-2 text-sm text-ink-muted" data-test="combobox-message">{{ props.message }}</p>
+                    <ul v-if="props.options.length > 0" class="max-h-96 overflow-y-auto py-1">
+                        <template v-for="(option, index) in props.options" :key="option.key">
+                            <li v-if="option.heading" role="presentation" class="border-t border-line px-3 pb-1 pt-2 text-xs font-medium uppercase tracking-wide text-ink-muted first:border-t-0">{{ option.heading }}</li>
+                            <li
+                                :id="optionId(option)"
+                                role="option"
+                                :aria-selected="index === active ? 'true' : 'false'"
+                                class="flex cursor-pointer items-center gap-3 px-3 py-2 text-sm"
+                                :class="index === active ? 'bg-brand-50' : 'hover:bg-canvas'"
+                                data-test="combobox-option"
+                                @pointerdown.prevent
+                                @click="pick(option)"
+                                @mousemove="active = index"
+                            >
+                                <slot name="option" :option="option" :active="index === active" />
+                            </li>
+                        </template>
+                    </ul>
+                </div>
+            </PopoverContent>
+        </PopoverPortal>
+    </PopoverRoot>
 </template>
