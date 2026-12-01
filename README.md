@@ -18,7 +18,7 @@ From git, by tag:
 
 ```json
 "dependencies": {
-    "ui-admin-click-kit": "github:lor08/ui-admin-click-kit#v0.7.1"
+    "ui-admin-click-kit": "github:lor08/ui-admin-click-kit#v0.8.0"
 }
 ```
 
