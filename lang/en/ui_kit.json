@@ -1638,6 +1638,7 @@
         "line_today": "Today",
         "line_empty": "No money moved in this period.",
         "timeline_label": "Jane Doe's day",
+        "timeline_marker": "Intercepted into a queue",
         "timeline_offline": "Offline",
         "timeline_talking": "On a call",
         "timeline_available": "Available",

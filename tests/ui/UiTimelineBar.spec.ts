@@ -33,4 +33,23 @@ describe('UiTimelineBar', () => {
         expect(wrapper.get('[role="img"]').attributes('aria-label')).toBe('Timeline');
         expect(wrapper.findAll('[data-test="timeline-segment"]')).toHaveLength(0);
     });
+
+    it('pins the moments of the markers above the bar, a link where one is given, and drops one outside the span', () => {
+        const markers = [
+            { key: 'm1', at: 21600, label: '06:00 Intercepted: follow-up', href: '/calls/01JC' },
+            { key: 'm2', at: 64800, label: '18:00 Intercepted: service advisor', tone: 'warning' as const },
+            { key: 'm3', at: 90000, label: 'tomorrow' },
+        ];
+        const wrapper = mount(UiTimelineBar, { props: { segments, span: 86400, label: "Ann's day", markers } });
+
+        const pins = wrapper.findAll('[data-test="timeline-marker"]');
+        expect(pins.map((pin) => [pin.element.tagName, pin.attributes('aria-label'), pin.attributes('title'), pin.attributes('href'), (pin.element as HTMLElement).style.left])).toEqual([
+            ['A', '06:00 Intercepted: follow-up', '06:00 Intercepted: follow-up', '/calls/01JC', '25%'],
+            ['SPAN', '18:00 Intercepted: service advisor', '18:00 Intercepted: service advisor', undefined, '75%'],
+        ]);
+        expect(pins[0]!.classes()).toContain('bg-chart-brand');
+        expect(pins[1]!.classes()).toContain('bg-chart-warning');
+        expect(pins[1]!.attributes('role')).toBe('img');
+        expect(mount(UiTimelineBar, { props: { segments, span: 86400 } }).find('[data-test="timeline-markers"]').exists()).toBe(false);
+    });
 });

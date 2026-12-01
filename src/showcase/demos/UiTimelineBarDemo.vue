@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import UiTimelineBar, { type UiTimelineSegment } from '../../ui/UiTimelineBar.vue';
+import UiTimelineBar, { type UiTimelineMarker, type UiTimelineSegment } from '../../ui/UiTimelineBar.vue';
 import { useTrans } from '../words';
 
 const t = useTrans();
@@ -14,9 +14,11 @@ const segments: UiTimelineSegment[] = [
     { key: 'f', start: 14 * hour, end: 15 * hour, tone: 'success', label: `14:00–15:00 ${t('ui_kit.samples.timeline_available')}` },
 ];
 
+const markers: UiTimelineMarker[] = [{ key: 'm', at: 11 * hour, label: `11:00 ${t('ui_kit.samples.timeline_marker')}` }];
+
 const ticks = [0, 6, 12, 18, 24].map((at) => ({ at: at * hour, label: `${String(at).padStart(2, '0')}:00` }));
 </script>
 
 <template>
-    <UiTimelineBar :label="t('ui_kit.samples.timeline_label')" :span="24 * hour" :segments="segments" :ticks="ticks" />
+    <UiTimelineBar :label="t('ui_kit.samples.timeline_label')" :span="24 * hour" :segments="segments" :ticks="ticks" :markers="markers" />
 </template>
