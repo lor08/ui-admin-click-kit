@@ -44,10 +44,12 @@ describe('UiDock', () => {
     });
 
     it('stays in the flow of an embedded page and publishes nothing when inline', () => {
-        const wrapper = mount(UiDock, { props: { inline: true }, slots: { default: 'bar' } });
+        const wrapper = mount(UiDock, { props: { inline: true }, slots: { default: 'bar', panel: '<section data-test="panel">panel</section>' } });
 
         expect(dockHeight()).toBe('');
         expect(wrapper.classes()).not.toContain('fixed');
+        // The panel stands above the bar's right end, as on a page of its own.
+        expect(wrapper.get('[data-test="panel"]').element.parentElement?.className).toBe('flex w-full justify-end px-4');
         wrapper.unmount();
         expect(dockHeight()).toBe('');
     });
@@ -134,6 +136,8 @@ describe('the dock’s panel', () => {
         const wrapper = mount(UiDockPanel, { props: { title: 'History', closeLabel: 'Close' }, slots: { default: '<p>rows</p>', actions: '<button data-test="settings">s</button>' } });
 
         expect(wrapper.attributes('aria-label')).toBe('History');
+        // As high as the window less the bar, or the host's window an embedded page names.
+        expect(wrapper.classes()).toContain('max-h-[var(--voice-dock-panel-max-height,calc(100vh-56px))]');
         expect(wrapper.find('[data-test="settings"]').exists()).toBe(true);
         await wrapper.get('button[aria-label="Close"]').trigger('click');
         expect(wrapper.emitted('close')).toHaveLength(1);
