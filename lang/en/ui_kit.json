@@ -441,6 +441,16 @@
             },
             "events": {}
         },
+        "UiBrandIcon": {
+            "purpose": "The logo of another company in its own colours, for now Google's G.",
+            "when": "In the `icon` slot of a UiButton that signs in with that company (\"Sign in with Google\"); the word on the button names it, so the icon is decorative. Elsewhere the kit draws lucide icons in the colour of the text.",
+            "props": {
+                "name": "Whose logo: `google`.",
+                "size": "Width and height of the logo; `md` fits a button of the default size."
+            },
+            "slots": {},
+            "events": {}
+        },
         "UiTable": {
             "purpose": "The list of a screen: columns, rows, a slot per cell, sorting, an empty state, a loading state.",
             "when": "Any list of records. With `sort` bound the parent orders the rows (the server, usually); without it the table orders what it was given.",
@@ -1178,6 +1188,7 @@
                 "lead": "A line under the heading."
             },
             "slots": {
+                "logo": "Above the name: the product's mark, centered. Nothing is drawn when the slot is empty.",
                 "default": "The content of the card, usually a UiForm.",
                 "footer": "Under the card: a link or the language."
             },
@@ -1727,6 +1738,7 @@
         "login_title": "Sign in",
         "login_lead": "Use the email and password of your account.",
         "login_help": "Forgot the password?",
+        "login_google": "Sign in with Google",
         "dock_title": "Softphone",
         "dock_available": "Available",
         "dock_number": "Number",

@@ -341,6 +341,17 @@ export const manifest: KitEntry[] = [
         events: [],
         snippet: `<UiIconButton :label="t('ui.close')" size="sm" @click="emit('close')"><X /></UiIconButton>`,
     },
+    {
+        name: 'UiBrandIcon',
+        group: 'buttons',
+        props: [{ name: 'name', type: "'google'" }, { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'" }],
+        slots: [],
+        events: [],
+        snippet: `<UiButton variant="secondary" href="/auth/google">
+    <template #icon><UiBrandIcon name="google" /></template>
+    {{ t('account.login.google') }}
+</UiButton>`,
+    },
 
     // Data
     {
@@ -987,9 +998,10 @@ toast.push({ tone: 'info', title: t('imports.started'), timeout: 0 });`,
             { name: 'title', type: 'string' },
             { name: 'lead', type: 'string | null', default: 'null' },
         ],
-        slots: ['default', 'footer'],
+        slots: ['logo', 'default', 'footer'],
         events: [],
         snippet: `<UiAuthFrame :brand="t('app.name')" :title="t('account.login.title')" :lead="t('account.login.lead')">
+    <template #logo><img src="/logo.svg" alt="" class="h-10 w-10" /></template>
     <UiForm @submit="signIn">…</UiForm>
     <template #footer><UiButton variant="link" href="/help">{{ t('account.login.help') }}</UiButton></template>
 </UiAuthFrame>`,

@@ -10,6 +10,7 @@ export { default as UiAuthFrame } from './UiAuthFrame.vue';
 export { default as UiAvatar } from './UiAvatar.vue';
 export { default as UiBadge } from './UiBadge.vue';
 export { default as UiBarChart } from './UiBarChart.vue';
+export { default as UiBrandIcon } from './UiBrandIcon.vue';
 export { default as UiBreadcrumbs } from './UiBreadcrumbs.vue';
 export { default as UiButton } from './UiButton.vue';
 export { default as UiCard } from './UiCard.vue';

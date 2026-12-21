@@ -9,6 +9,7 @@ import UiBarChartDemo from './demos/UiBarChartDemo.vue';
 import UiTimelineBarDemo from './demos/UiTimelineBarDemo.vue';
 import UiLineChartDemo from './demos/UiLineChartDemo.vue';
 import UiMediaFileDemo from './demos/UiMediaFileDemo.vue';
+import UiBrandIconDemo from './demos/UiBrandIconDemo.vue';
 import UiBreadcrumbsDemo from './demos/UiBreadcrumbsDemo.vue';
 import UiButtonDemo from './demos/UiButtonDemo.vue';
 import UiCardDemo from './demos/UiCardDemo.vue';
@@ -97,6 +98,7 @@ export const demos: Record<string, Component> = {
     UiForm: UiFormDemo,
     UiButton: UiButtonDemo,
     UiIconButton: UiIconButtonDemo,
+    UiBrandIcon: UiBrandIconDemo,
     UiTable: UiTableDemo,
     UiSearchInput: UiSearchInputDemo,
     UiFileInput: UiFileInputDemo,
