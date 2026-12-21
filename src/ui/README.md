@@ -41,6 +41,7 @@ One primary action per screen, secondary ones beside it, danger for what cannot 
 |---|---|---|
 | `UiButton` | An action, or a link that looks like one. | Every clickable action with a word on it. `primary` once per screen, `secondary` beside it, `danger` for what cannot be undone, `ghost` and `link` for quiet actions in a row of text. |
 | `UiIconButton` | A square button with one icon and a label for assistive tech. | Row actions in a table, closing a dialog, toggles in a header. The `label` is what a screen reader says and the tooltip shows; never leave it generic. |
+| `UiBrandIcon` | The logo of another company in its own colours, for now Google's G. | In the `icon` slot of a UiButton that signs in with that company ("Sign in with Google"); the word on the button names it, so the icon is decorative. Elsewhere the kit draws lucide icons in the colour of the text. |
 
 ## Data
 
