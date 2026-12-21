@@ -50,6 +50,7 @@ import UiMultiSelectDemo from './demos/UiMultiSelectDemo.vue';
 import UiPageHeaderDemo from './demos/UiPageHeaderDemo.vue';
 import UiPaginationDemo from './demos/UiPaginationDemo.vue';
 import UiPasswordInputDemo from './demos/UiPasswordInputDemo.vue';
+import UiPhoneInputDemo from './demos/UiPhoneInputDemo.vue';
 import UiPhoneLinkDemo from './demos/UiPhoneLinkDemo.vue';
 import UiRadioGroupDemo from './demos/UiRadioGroupDemo.vue';
 import UiSearchInputDemo from './demos/UiSearchInputDemo.vue';
@@ -83,6 +84,7 @@ export const demos: Record<string, Component> = {
     UiCheckbox: UiCheckboxDemo,
     UiCheckboxGroup: UiCheckboxGroupDemo,
     UiPasswordInput: UiPasswordInputDemo,
+    UiPhoneInput: UiPhoneInputDemo,
     UiDescriptionList: UiDescriptionListDemo,
     UiList: UiListDemo,
     UiText: UiTextDemo,

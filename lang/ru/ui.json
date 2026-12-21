@@ -50,6 +50,9 @@
             "special": "Спецсимвол"
         }
     },
+    "phone": {
+        "placeholder": "+1 (XXX) XXX-XXXX"
+    },
     "embed_frame": {
         "loading": "Загружаем страницу…",
         "failed": "Страница не загрузилась. Попробуйте ещё раз."

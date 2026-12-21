@@ -50,6 +50,9 @@
             "special": "A special character"
         }
     },
+    "phone": {
+        "placeholder": "+1 (XXX) XXX-XXXX"
+    },
     "embed_frame": {
         "loading": "Loading the page…",
         "failed": "The page did not load. Try again."

@@ -131,6 +131,32 @@
                 "blur": "When the control loses focus."
             }
         },
+        "UiPhoneInput": {
+            "purpose": "A US phone number control: it reads +1 (XXX) XXX-XXXX while typed and binds the number in E.164.",
+            "when": "A phone number a person types, as on Click's forgot-password page. v-model holds `+1` and the digits (`+12135550123`, '' when empty); the caret stays on its digit while the separators come and go, Backspace and Delete over a separator remove the digit beyond it.",
+            "props": {
+                "modelValue": "The number in E.164 (`+1` and the digits typed so far, '' when empty); bind with v-model.",
+                "label": "The caption; with it the control is the whole field.",
+                "hint": "A line under the control.",
+                "error": "The validation message; wins over the hint.",
+                "id": "The id of the control; generated when absent.",
+                "required": "Marks the label and the control.",
+                "optional": "Says \"optional\" beside the label.",
+                "disabled": "Greyed out.",
+                "size": "Height of the control.",
+                "name": "The name of the control in a plain form.",
+                "autocomplete": "What the browser may fill in.",
+                "placeholder": "Grey text while empty; +1 (XXX) XXX-XXXX when absent.",
+                "readonly": "Shown, not edited.",
+                "autofocus": "Focused when the page opens.",
+                "invalid": "Marks the control invalid without a message, when the message is shown elsewhere."
+            },
+            "slots": {},
+            "events": {
+                "update_modelValue": "On every keystroke, with the number in E.164.",
+                "blur": "When the control loses focus."
+            }
+        },
         "UiCopyField": {
             "purpose": "A value to hand over, not to edit, with the button that copies it.",
             "when": "A link the office sends by hand, a key, an id someone will paste elsewhere. The field is read only and selects itself on focus; where the browser refuses the clipboard the value is selected for a manual copy.",
