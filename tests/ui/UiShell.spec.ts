@@ -102,6 +102,18 @@ describe('UiAuthFrame', () => {
         expect(wrapper.find('[data-test="form"]').exists()).toBe(true);
         expect(wrapper.get('a').attributes('href')).toBe('/help');
     });
+
+    it('draws a logo above the brand only when the slot is given', () => {
+        const props = { brand: 'Acme Admin', title: 'Sign in' };
+        const bare = mount(UiAuthFrame, { props, slots: { default: '<form />' } });
+        const branded = mount(UiAuthFrame, { props, slots: { default: '<form />', logo: '<img data-test="logo" alt="" />' } });
+
+        expect(bare.find('[data-test="logo"]').exists()).toBe(false);
+        expect(bare.html()).not.toContain('mb-3');
+        const logo = branded.get('[data-test="logo"]');
+        expect(logo.element.parentElement?.classList.contains('justify-center')).toBe(true);
+        expect(logo.element.parentElement?.nextElementSibling).toBe(branded.get('[data-test="app-name"]').element);
+    });
 });
 
 describe('UiAudioPlayer', () => {
