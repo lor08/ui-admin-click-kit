@@ -121,7 +121,9 @@
                 "disabled": "Greyed out.",
                 "autofocus": "Focused when the page opens.",
                 "strength": "Shows the bar, the word and the checks once something is typed.",
-                "minLength": "The shortest password the application accepts; the first check."
+                "minLength": "The shortest password the application accepts; the first check.",
+                "checkLabels": "The host's wording of the checks by key (length, upper, lower, digit, special), in place of the kit's; `:min` reads as `minLength`.",
+                "specialCharacters": "The characters that count as special, e.g. '@$!%*#?&'; when absent any symbol does."
             },
             "slots": {},
             "events": {

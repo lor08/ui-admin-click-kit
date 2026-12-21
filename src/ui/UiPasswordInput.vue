@@ -10,8 +10,12 @@ import { computed, ref, useAttrs } from 'vue';
  * A password control with the eye that reveals it. With `strength` it also
  * judges what is typed: a bar, a word and the list of
  * checks. Only the length is a rule of the application (`minLength`); the
- * other checks add to the strength without being required.
+ * other checks add to the strength without being required. A host whose
+ * rules differ passes its own wording (`checkLabels`) and its own set of
+ * special characters (`specialCharacters`).
  */
+type CheckKey = 'length' | 'upper' | 'lower' | 'digit' | 'special';
+
 const props = withDefaults(
     defineProps<{
         modelValue: string;
@@ -31,6 +35,10 @@ const props = withDefaults(
         strength?: boolean;
         /** The shortest password the application accepts; the first check. */
         minLength?: number;
+        /** The host's wording of a check, in place of the kit's; `:min` reads as `minLength`. */
+        checkLabels?: Partial<Record<CheckKey, string>>;
+        /** The characters that count as special, e.g. '@$!%*#?&'; any symbol when absent. */
+        specialCharacters?: string;
     }>(),
     {
         label: undefined,
@@ -47,6 +55,8 @@ const props = withDefaults(
         autofocus: false,
         strength: false,
         minLength: 12,
+        checkLabels: () => ({}),
+        specialCharacters: undefined,
     },
 );
 
@@ -60,8 +70,20 @@ const { root: rootAttrs, control: controlAttrs } = splitAttrs(useAttrs());
 const revealed = ref(false);
 
 interface Check {
-    key: 'length' | 'upper' | 'lower' | 'digit' | 'special';
+    key: CheckKey;
     passes: boolean;
+}
+
+function hasSpecial(value: string): boolean {
+    const set = props.specialCharacters;
+
+    return set === undefined ? /[^\p{L}\d\s]/u.test(value) : [...value].some((character) => set.includes(character));
+}
+
+function checkLabel(key: CheckKey): string {
+    const custom = props.checkLabels[key];
+
+    return custom === undefined ? t(`ui.password.checks.${key}`, { min: props.minLength }) : custom.replace(':min', String(props.minLength));
 }
 
 const checks = computed((): Check[] => [
@@ -69,7 +91,7 @@ const checks = computed((): Check[] => [
     { key: 'upper', passes: /\p{Lu}/u.test(props.modelValue) },
     { key: 'lower', passes: /\p{Ll}/u.test(props.modelValue) },
     { key: 'digit', passes: /\d/.test(props.modelValue) },
-    { key: 'special', passes: /[^\p{L}\d\s]/u.test(props.modelValue) },
+    { key: 'special', passes: hasSpecial(props.modelValue) },
 ]);
 
 const passed = computed(() => checks.value.filter((check) => check.passes).length);
@@ -120,7 +142,7 @@ const toggleBox = 'absolute inset-y-0 right-0 flex w-9 items-center justify-cent
             <ul class="mt-1.5 space-y-0.5 text-xs">
                 <li v-for="check in checks" :key="check.key" class="flex items-center gap-1.5" :class="check.passes ? 'text-success' : 'text-ink-subtle'" :data-test="`check-${check.key}`" :data-passes="check.passes ? 'true' : 'false'">
                     <Check class="h-3 w-3" :class="check.passes ? '' : 'opacity-40'" aria-hidden="true" />
-                    {{ t(`ui.password.checks.${check.key}`, { min: props.minLength }) }}
+                    {{ checkLabel(check.key) }}
                 </li>
             </ul>
         </div>

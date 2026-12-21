@@ -79,6 +79,8 @@ export const manifest: KitEntry[] = [
             { name: 'autofocus', type: 'boolean', default: 'false' },
             { name: 'strength', type: 'boolean', default: 'false' },
             { name: 'minLength', type: 'number', default: '12' },
+            { name: 'checkLabels', type: "Partial<Record<'length' | 'upper' | 'lower' | 'digit' | 'special', string>>", default: '{}' },
+            { name: 'specialCharacters', type: 'string', default: 'undefined' },
         ],
         slots: [],
         events: ['update:modelValue', 'blur'],
