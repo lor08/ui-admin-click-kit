@@ -460,6 +460,26 @@ export const manifest: KitEntry[] = [
         snippet: `<UiBadge :tone="tones[row.status]" dot>{{ t(\`projects.statuses.\${row.status}\`) }}</UiBadge>`,
     },
     {
+        name: 'UiBoard',
+        group: 'data',
+        props: [
+            { name: 'columns', type: "{ key: string; label: string; tone?: 'neutral' | 'brand' | 'success' | 'warning' | 'danger' | 'info' | 'purple'; items: T[] }[]" },
+            { name: 'itemKey', type: 'string' },
+            { name: 'movable', type: 'boolean', default: 'false' },
+            { name: 'busy', type: '(item: T) => boolean', default: 'undefined' },
+            { name: 'itemLabel', type: '(item: T) => string', default: 'undefined' },
+            { name: 'empty', type: 'string', default: 'undefined' },
+        ],
+        slots: ['card'],
+        events: ['open', 'move'],
+        snippet: `<UiBoard :columns="columns" item-key="id" movable :busy="(row) => row.id === movingId" :item-label="(row) => row.public_id" :empty="t('hypotheses.empty')" @open="openRow" @move="changeStatus">
+    <template #card="{ item }">
+        <UiText tone="info" size="xs" mono>{{ item.public_id }}</UiText>
+        <UiText tone="default" block>{{ item.title }}</UiText>
+    </template>
+</UiBoard>`,
+    },
+    {
         name: 'UiDescriptionList',
         group: 'data',
         props: [

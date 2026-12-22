@@ -1557,6 +1557,25 @@
             "slots": {
                 "default": "The lines of the group: UiNavItem, or a UiNavGroup a level down."
             }
+        },
+        "UiBoard": {
+            "purpose": "Columns of cards side by side, one column per state: a board.",
+            "when": "Records that move through a few states and are read by state, as Click's board of hypotheses (idea, running, ended). With `movable` a card goes to another column by drag and drop or the arrows; the parent saves the move and changes `columns`. The same records as a list are a UiTable.",
+            "props": {
+                "columns": "The columns in order: `key`, `label` (in a badge of `tone`) and the `items` it holds.",
+                "itemKey": "The field that identifies a card.",
+                "movable": "Cards move to another column by drag and drop, or one column with the left and right arrows.",
+                "busy": "A card whose move is under way: greyed out and still.",
+                "itemLabel": "The name of a card in the hint a screen reader hears; the key without it.",
+                "empty": "What an empty column says; the kit's \"Empty\" without it."
+            },
+            "slots": {
+                "card": "The content of a card, with `item` and `column`."
+            },
+            "events": {
+                "open": "The card clicked or entered.",
+                "move": "A card should go to the column `to`; the parent saves it and moves it in `columns`."
+            }
         }
     },
     "samples": {
@@ -1837,6 +1856,12 @@
         "table_loading": "Loading…",
         "table_detail": "The invoices of :name would be here.",
         "nav_group": "Projects",
-        "crumb_switch": "Pick another person"
+        "crumb_switch": "Pick another person",
+        "board_idea": "Idea",
+        "board_running": "Running",
+        "board_ended": "Ended",
+        "board_card_bids": "Raise bids on calls after 6 pm",
+        "board_card_zips": "Add the ZIPs south of the bay",
+        "board_card_calls": "Call-only ads in Concord"
     }
 }

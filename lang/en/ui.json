@@ -107,5 +107,9 @@
         "details": "Details",
         "show_details": "Show the details of :row",
         "hide_details": "Hide the details of :row"
+    },
+    "board": {
+        "empty": "Empty",
+        "move": ":card is in :column: drag it to another column, or press the left and right arrows"
     }
 }

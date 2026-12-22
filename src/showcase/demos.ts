@@ -5,6 +5,7 @@ import UiAudioPlayerDemo from './demos/UiAudioPlayerDemo.vue';
 import UiAuthFrameDemo from './demos/UiAuthFrameDemo.vue';
 import UiAvatarDemo from './demos/UiAvatarDemo.vue';
 import UiBadgeDemo from './demos/UiBadgeDemo.vue';
+import UiBoardDemo from './demos/UiBoardDemo.vue';
 import UiBarChartDemo from './demos/UiBarChartDemo.vue';
 import UiTimelineBarDemo from './demos/UiTimelineBarDemo.vue';
 import UiLineChartDemo from './demos/UiLineChartDemo.vue';
@@ -105,6 +106,7 @@ export const demos: Record<string, Component> = {
     UiCombobox: UiComboboxDemo,
     UiFilterBar: UiFilterBarDemo,
     UiBadge: UiBadgeDemo,
+    UiBoard: UiBoardDemo,
     UiAvatar: UiAvatarDemo,
     UiStatCard: UiStatCardDemo,
     UiBarChart: UiBarChartDemo,
