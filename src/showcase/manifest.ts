@@ -497,10 +497,11 @@ export const manifest: KitEntry[] = [
             { name: 'compact', type: 'boolean', default: 'false' },
             { name: 'labelFrom', type: "'sm' | 'md' | 'xl'", default: "'md'" },
         ],
-        slots: ['icon'],
+        slots: ['icon', 'default'],
         events: [],
         snippet: `<UiStatCard :label="t('projects.stats.active')" :value="props.stats.active" tone="success" href="/projects?status=active">
     <template #icon><FolderOpen /></template>
+    <p>{{ t('projects.stats.delta', { delta: '+12' }) }}</p>
 </UiStatCard>`,
     },
     {

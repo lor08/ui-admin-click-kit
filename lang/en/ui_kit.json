@@ -612,7 +612,8 @@
                 "labelFrom": "Compact only: the width from which the label is written out; below it the icon and the number stand alone."
             },
             "slots": {
-                "icon": "An icon before the label (the chip) or in the corner (the card)."
+                "icon": "An icon before the label (the chip) or in the corner (the card).",
+                "default": "Lines inside the card under the figure: a delta, a formula, a second sum. The card only."
             },
             "events": {}
         },
@@ -1768,6 +1769,8 @@
         "dock_call_here": "From the browser",
         "dock_call_phone": "From my phone",
         "dock_pressed": "Pressed",
-        "phone_link_caller": "The caller:"
+        "phone_link_caller": "The caller:",
+        "stat_delta": "+12 against last month",
+        "stat_formula": "paid / all members"
     }
 }

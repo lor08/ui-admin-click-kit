@@ -8,7 +8,8 @@ import type { Tone } from './styles';
  * One number with its name: a card on a dashboard, or, `compact`, a chip
  * for the header row for the counts in a header row. The tone
  * says whether the number wants attention. With `href` it opens the list
- * behind it.
+ * behind it. The default slot holds the lines under the figure inside the
+ * card (a delta, a formula, a second sum), as Click's KPI tiles keep them.
  */
 const props = withDefaults(
     defineProps<{
@@ -83,6 +84,7 @@ const shown = computed(() => (props.value === null ? '—' : String(props.value)
             <UiSkeleton v-if="props.loading" class="mt-3 w-1/2" />
             <p v-else class="mt-2 text-2xl font-semibold tabular-nums" :class="valueTones[props.tone]" data-test="value">{{ shown }}</p>
             <p v-if="props.hint" class="mt-1 text-xs text-ink-muted">{{ props.hint }}</p>
+            <div v-if="$slots.default" class="mt-1 space-y-0.5 text-xs text-ink-muted" data-test="lines"><slot /></div>
         </template>
     </component>
 </template>

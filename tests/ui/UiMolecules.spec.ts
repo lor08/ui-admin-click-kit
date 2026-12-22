@@ -90,6 +90,15 @@ describe('UiEmptyState and UiStatCard', () => {
         expect(mount(UiStatCard, { props: { label: 'x', value: null } }).get('[data-test="value"]').text()).toBe('—');
         expect(mount(UiStatCard, { props: { label: 'x', value: 1, loading: true } }).find('[data-test="skeleton"]').exists()).toBe(true);
     });
+
+    it('keeps the lines of its default slot inside the card, under the figure', () => {
+        const card = mount(UiStatCard, { props: { label: 'Spend', value: '$1,200' }, slots: { default: '<p>+$100 (+9%)</p><p>ROI 1.4</p>' } });
+        const lines = card.get('[data-test="lines"]');
+        expect(lines.findAll('p').map((line) => line.text())).toEqual(['+$100 (+9%)', 'ROI 1.4']);
+        expect(card.element.lastElementChild).toBe(lines.element);
+
+        expect(mount(UiStatCard, { props: { label: 'Spend', value: 1 } }).find('[data-test="lines"]').exists()).toBe(false);
+    });
 });
 
 describe('UiTabs', () => {
