@@ -86,4 +86,32 @@ describe('UiChipGroup', () => {
         expect(chips()[2]?.classes()).toEqual(expect.arrayContaining(['bg-warning-subtle', 'text-on-warning-subtle', 'font-semibold']));
         expect(chips()[0]?.classes()).toEqual(expect.arrayContaining(['bg-surface', 'text-ink-muted']));
     });
+
+    it("draws a flat row as Click's Overview segments: borderless 13px chips set close, the chosen one filled", async () => {
+        const properties = [
+            { value: 'all', label: 'All' },
+            { value: 'unmapped', label: 'No property', warn: true },
+        ];
+        const wrapper = mount(UiChipGroup, { props: { modelValue: 'all', options: properties, tone: 'neutral', flat: true, mandatory: true } });
+        const chips = wrapper.findAll('button');
+
+        expect(chips[0]?.element.parentElement?.classList).toContain('gap-[0.15rem]');
+        expect(chips[0]?.classes()).toEqual(expect.arrayContaining(['text-[13px]', 'rounded', 'bg-line', 'font-semibold', 'text-ink']));
+        expect(chips[0]?.classes()).not.toContain('border');
+        expect(chips[0]?.classes()).not.toContain('rounded-full');
+        expect(chips[1]?.classes()).toEqual(expect.arrayContaining(['text-ink-muted', 'hover:bg-ink/5']));
+        expect(chips[1]?.classes()).not.toContain('font-medium');
+        expect(chips[1]?.classes()).not.toContain('bg-surface');
+
+        await wrapper.setProps({ modelValue: 'unmapped' });
+        expect(wrapper.findAll('button')[1]?.classes()).toEqual(expect.arrayContaining(['bg-warning-subtle', 'text-on-warning-subtle', 'font-semibold']));
+        expect(wrapper.findAll('button')[1]?.classes()).not.toContain('border-warning-fill/50');
+    });
+
+    it('keeps the bordered chips and their gap without flat', () => {
+        const wrapper = mount(UiChipGroup, { props: { modelValue: null, options: [{ value: 'a', label: 'A' }] } });
+
+        expect(wrapper.get('button').classes()).toEqual(expect.arrayContaining(['rounded-full', 'border', 'text-xs', 'font-medium']));
+        expect(wrapper.get('button').element.parentElement?.classList).toContain('gap-2');
+    });
 });

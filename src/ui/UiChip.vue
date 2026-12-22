@@ -15,14 +15,18 @@ import { computed } from 'vue';
  * brand fill. `warn` is Click's `is-warn` segment: the chip looks like its
  * neighbours until it is chosen, then it is a pale amber fill with dark
  * amber bold words, as "No property" among a cabinet's properties.
+ * `flat` is Click's Overview segment (`overview-seg__btn`): no border and
+ * no ground until hovered or chosen, 13px words at normal weight, a
+ * tighter box; chosen, it is filled as any chip.
  */
-const props = withDefaults(defineProps<{ href?: string; active?: boolean; mono?: boolean; disabled?: boolean; tone?: Tone; warn?: boolean }>(), {
+const props = withDefaults(defineProps<{ href?: string; active?: boolean; mono?: boolean; disabled?: boolean; tone?: Tone; warn?: boolean; flat?: boolean }>(), {
     href: undefined,
     active: false,
     mono: false,
     disabled: false,
     tone: undefined,
     warn: false,
+    flat: false,
 });
 
 const tones: Record<Tone, string> = {
@@ -47,13 +51,44 @@ const fills: Record<Tone, string> = {
 
 const warnFill = 'border-warning-fill/50 bg-warning-subtle font-semibold text-on-warning-subtle';
 
+const flatTones: Record<Tone, string> = {
+    neutral: 'text-ink-muted hover:bg-ink/5 hover:text-ink',
+    brand: 'text-brand-700 hover:bg-ink/5',
+    success: 'text-success hover:bg-ink/5',
+    warning: 'text-warning hover:bg-ink/5',
+    danger: 'text-danger hover:bg-ink/5',
+    info: 'text-info hover:bg-ink/5',
+    purple: 'text-purple hover:bg-ink/5',
+};
+
+const flatFills: Record<Tone, string> = {
+    neutral: 'bg-line font-semibold text-ink',
+    brand: 'bg-brand-600 text-surface',
+    success: 'bg-success text-surface',
+    warning: 'bg-warning text-surface',
+    danger: 'bg-danger text-surface',
+    info: 'bg-info text-surface',
+    purple: 'bg-purple text-surface',
+};
+
+const flatWarnFill = 'bg-warning-subtle font-semibold text-on-warning-subtle';
+
 const emit = defineEmits<{ select: [] }>();
 
+const look = computed(() => {
+    if (props.flat) {
+        return props.active ? (props.warn ? flatWarnFill : flatFills[props.tone ?? 'brand']) : flatTones[props.tone ?? 'neutral'];
+    }
+
+    return props.active ? (props.warn ? warnFill : fills[props.tone ?? 'brand']) : tones[props.tone ?? 'neutral'];
+});
+
 const classes = computed(() => [
-    'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium whitespace-nowrap transition-colors',
+    'inline-flex items-center gap-1.5 whitespace-nowrap transition-colors',
+    props.flat ? 'rounded px-[0.55rem] py-[0.15rem] text-[13px] leading-[1.35]' : 'rounded-full border px-3 py-1 text-xs font-medium',
     'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600',
     props.mono ? 'font-mono' : '',
-    props.active ? (props.warn ? warnFill : fills[props.tone ?? 'brand']) : tones[props.tone ?? 'neutral'],
+    look.value,
     props.disabled ? 'cursor-not-allowed opacity-50' : '',
 ]);
 

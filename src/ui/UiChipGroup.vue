@@ -23,7 +23,8 @@ export interface UiChipOption {
  * chosen one is a grey fill with bold words. An option's own `tone` wins
  * over the group's; an option's `warn` keeps it like its neighbours
  * until it is chosen and then fills it pale amber, as Click's "No
- * property" among the grey properties of a cabinet.
+ * property" among the grey properties of a cabinet. `flat` draws the
+ * row as Click's Overview segments: borderless 13px chips set close.
  */
 const props = withDefaults(
     defineProps<{
@@ -35,8 +36,9 @@ const props = withDefaults(
         mandatory?: boolean;
         disabled?: boolean;
         tone?: Tone;
+        flat?: boolean;
     }>(),
-    { label: undefined, hint: null, error: null, mandatory: false, disabled: false, tone: undefined },
+    { label: undefined, hint: null, error: null, mandatory: false, disabled: false, tone: undefined, flat: false },
 );
 
 const emit = defineEmits<{ 'update:modelValue': [value: string | null] }>();
@@ -58,7 +60,7 @@ function pick(value: string): void {
 <template>
     <fieldset :aria-invalid="props.error ? 'true' : undefined" :aria-describedby="props.error || props.hint ? `${groupId}-note` : undefined" :disabled="props.disabled">
         <legend v-if="props.label" class="mb-2 text-sm font-medium text-ink">{{ props.label }}</legend>
-        <div class="flex flex-wrap gap-2">
+        <div class="flex flex-wrap" :class="props.flat ? 'gap-[0.15rem]' : 'gap-2'">
             <UiChip
                 v-for="option in props.options"
                 :key="option.value"
@@ -66,6 +68,7 @@ function pick(value: string): void {
                 :disabled="props.disabled || option.disabled"
                 :tone="option.tone ?? props.tone"
                 :warn="option.warn"
+                :flat="props.flat"
                 :data-value="option.value"
                 @select="pick(option.value)"
             >

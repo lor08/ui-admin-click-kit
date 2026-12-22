@@ -189,12 +189,13 @@ export const manifest: KitEntry[] = [
             { name: 'mandatory', type: 'boolean', default: 'false' },
             { name: 'disabled', type: 'boolean', default: 'false' },
             { name: 'tone', type: "'neutral' | 'brand' | 'success' | 'warning' | 'danger' | 'info' | 'purple'", default: 'undefined' },
+            { name: 'flat', type: 'boolean', default: 'false' },
         ],
         slots: [],
         events: ['update:modelValue'],
         snippet: `<UiChipGroup v-model="form.priority" :label="t('tasks.form.priority')" :options="priorityOptions" :error="form.errors.priority" />
 <UiChipGroup v-model="filters.grain" :options="grainOptions" tone="neutral" mandatory />
-<UiChipGroup v-model="filters.property" :options="[...propertyOptions, { value: 'unmapped', label: t('overview.no_property'), warn: true }]" tone="neutral" mandatory />`,
+<UiChipGroup v-model="filters.property" :options="[...propertyOptions, { value: 'unmapped', label: t('overview.no_property'), warn: true }]" tone="neutral" flat mandatory />`,
     },
     {
         name: 'UiCheckbox',
@@ -973,6 +974,7 @@ toast.push({ tone: 'info', title: t('imports.started'), timeout: 0 });`,
             { name: 'disabled', type: 'boolean', default: 'false' },
             { name: 'tone', type: "'neutral' | 'brand' | 'success' | 'warning' | 'danger' | 'info' | 'purple'", default: 'undefined' },
             { name: 'warn', type: 'boolean', default: 'false' },
+            { name: 'flat', type: 'boolean', default: 'false' },
         ],
         slots: ['default'],
         events: ['select'],

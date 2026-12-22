@@ -28,5 +28,6 @@ const properties: UiChipOption[] = [
         <UiChipGroup v-model="type" :options="types" :error="t('ui_kit.samples.team_error')" />
         <UiChipGroup v-model="grain" :options="grains" tone="neutral" mandatory />
         <UiChipGroup v-model="property" :options="properties" tone="neutral" mandatory />
+        <UiChipGroup v-model="property" :options="properties" tone="neutral" flat mandatory />
     </div>
 </template>

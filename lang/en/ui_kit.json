@@ -264,7 +264,8 @@
                 "error": "One message for the whole row; wins over the hint.",
                 "mandatory": "The choice cannot be cleared by picking the chosen chip again.",
                 "disabled": "The whole row greyed out.",
-                "tone": "The tone of every chip, as UiChip's: `neutral` is Click's grain of a chart (days, weeks, months), whose chosen chip is a grey fill with bold words. Without it a chosen chip is brand."
+                "tone": "The tone of every chip, as UiChip's: `neutral` is Click's grain of a chart (days, weeks, months), whose chosen chip is a grey fill with bold words. Without it a chosen chip is brand.",
+                "flat": "Draws the row as Click's Overview segments (period, status, property): borderless 13px chips set close, so a row fits where Click's fits."
             },
             "slots": {},
             "events": {
@@ -1056,7 +1057,8 @@
                 "mono": "Monospace text, for a code name.",
                 "disabled": "Shown, not clickable (button only).",
                 "tone": "The colour of the chip: a state among neutral chips. Once active the chip is filled in it, as Click's chosen grain (`neutral`: grey with bold words) or a chosen warning (solid amber); without a tone an active chip is brand.",
-                "warn": "Click's `is-warn` segment: the chip looks like its neighbours until it is active, then it is a pale amber fill with dark amber bold words over its tone's fill, as \"No property\" among a cabinet's properties."
+                "warn": "Click's `is-warn` segment: the chip looks like its neighbours until it is active, then it is a pale amber fill with dark amber bold words over its tone's fill, as \"No property\" among a cabinet's properties.",
+                "flat": "Click's Overview segment (`overview-seg__btn`): no border and no ground until hovered or active, 13px words at normal weight, a tighter box. Active, it is filled as any chip."
             },
             "slots": {
                 "default": "The word."
