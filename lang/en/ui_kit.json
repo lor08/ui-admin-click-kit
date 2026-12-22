@@ -577,7 +577,7 @@
             "purpose": "A run of secondary text: a note, the placeholder of an empty value, a name from the code.",
             "when": "Wherever a page would otherwise colour a span itself: \"no roles\" in a cell, \"never\" for a date, a permission name in monospace, a line of explanation that belongs to no control (that one is UiHelpText).",
             "props": {
-                "tone": "`muted` for secondary words, `subtle` for a placeholder, `default` for body text in a mono or small run.",
+                "tone": "`muted` for secondary words, `subtle` for a placeholder, `default` for body text in a mono or small run; `success`, `warning`, `danger` and `info` for words that are good or bad news (a delta, an error under a box).",
                 "size": "Small or extra small.",
                 "mono": "Monospace, for a name from the code.",
                 "block": "A paragraph of its own instead of an inline run.",
@@ -1788,6 +1788,9 @@
         "card_blocked": "Blocked: no click id.",
         "alert_neutral": "The period of the list is not the period of the bulk send.",
         "send_anyway": "Send anyway",
-        "held": "Held"
+        "held": "Held",
+        "text_up": "+$120 (+9%)",
+        "text_held": "3 held",
+        "text_down": "−$40 (−4%)"
     }
 }

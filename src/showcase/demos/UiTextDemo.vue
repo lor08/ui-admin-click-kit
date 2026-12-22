@@ -10,6 +10,11 @@ const t = useTrans();
         <p>{{ t('ui_kit.samples.name') }}: Jane Doe <UiText>({{ t('ui_kit.samples.primary') }})</UiText></p>
         <p>{{ t('ui_kit.samples.last_sign_in') }}: <UiText tone="subtle">{{ t('ui_kit.samples.never') }}</UiText></p>
         <p>{{ t('ui_kit.samples.roles') }}: <UiText mono size="xs">projects.view</UiText></p>
+        <p>
+            <UiText tone="success">{{ t('ui_kit.samples.text_up') }}</UiText> ·
+            <UiText tone="warning">{{ t('ui_kit.samples.text_held') }}</UiText> ·
+            <UiText tone="danger">{{ t('ui_kit.samples.text_down') }}</UiText>
+        </p>
         <UiText block>{{ t('ui_kit.samples.roles_hint') }}</UiText>
     </div>
 </template>

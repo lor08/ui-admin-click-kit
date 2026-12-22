@@ -467,7 +467,7 @@ export const manifest: KitEntry[] = [
         name: 'UiText',
         group: 'data',
         props: [
-            { name: 'tone', type: "'default' | 'muted' | 'subtle'", default: "'muted'" },
+            { name: 'tone', type: "'default' | 'muted' | 'subtle' | 'success' | 'warning' | 'danger' | 'info'", default: "'muted'" },
             { name: 'size', type: "'sm' | 'xs'", default: "'sm'" },
             { name: 'mono', type: 'boolean', default: 'false' },
             { name: 'block', type: 'boolean', default: 'false' },
