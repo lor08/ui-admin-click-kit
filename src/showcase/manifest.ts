@@ -361,7 +361,7 @@ export const manifest: KitEntry[] = [
         name: 'UiTable',
         group: 'data',
         props: [
-            { name: 'columns', type: "{ key: string; label: string; sortable?: boolean; align?: 'left' | 'right' | 'center'; class?: string; pinEnd?: boolean; hideLabel?: boolean }[]" },
+            { name: 'columns', type: "{ key: string; label: string; sortable?: boolean; align?: 'left' | 'right' | 'center'; class?: string; pinEnd?: boolean; hideLabel?: boolean; hint?: string; strong?: boolean; mono?: boolean }[]" },
             { name: 'rows', type: 'T[]' },
             { name: 'rowKey', type: 'string' },
             { name: 'empty', type: 'string', default: 'undefined' },
@@ -376,9 +376,14 @@ export const manifest: KitEntry[] = [
             { name: 'stickyFirst', type: 'boolean', default: 'false' },
             { name: 'reorderable', type: 'boolean', default: 'false' },
             { name: 'rowLabel', type: '(row: T) => string', default: 'undefined' },
+            { name: 'headerCase', type: "'upper' | 'normal'", default: "'upper'" },
+            { name: 'loadingText', type: 'string | null', default: 'null' },
+            { name: 'keepRows', type: 'boolean', default: 'false' },
+            { name: 'expanded', type: 'string[]', default: 'undefined' },
+            { name: 'expandable', type: '(row: T) => boolean', default: 'undefined' },
         ],
-        slots: ['cell-<key>', 'header-<key>', 'empty', 'footer'],
-        events: ['update:sort', 'row-click', 'reorder'],
+        slots: ['cell-<key>', 'header-<key>', 'detail', 'empty', 'footer'],
+        events: ['update:sort', 'row-click', 'reorder', 'update:expanded'],
         snippet: `<UiTable :columns="columns" :rows="props.projects" row-key="id" :empty="t('projects.empty')" clickable @row-click="open">
     <template #cell-status="{ row }"><UiBadge :tone="tones[row.status]" dot>{{ t(\`projects.statuses.\${row.status}\`) }}</UiBadge></template>
     <template #footer><UiPagination v-model:page="page" :last-page="props.last_page" /></template>

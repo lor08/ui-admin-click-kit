@@ -28,6 +28,13 @@ const pulseRow = (row: SampleRow): boolean => toggles.pulsing && row.status === 
 const sort = ref<UiTableSort>({ key: 'since', direction: 'desc' });
 const page = ref(3);
 const rows = computed(() => (toggles.empty ? [] : sampleRows));
+// Click's report tables: headers as written with a second line, bold names, monospace money.
+const reportColumns: UiTableColumn[] = [
+    { key: 'owner', label: t('ui_kit.samples.col_owner'), strong: true },
+    { key: 'plan', label: t('ui_kit.samples.col_plan') },
+    { key: 'price', label: t('ui_kit.samples.col_price'), hint: t('ui_kit.samples.col_price_hint'), align: 'right', mono: true, sortable: true },
+];
+const reportLoading = ref(false);
 // The order the reader sets by hand: the handle drags a row or moves it with the arrows.
 const ordered = ref<SampleRow[]>(sampleRows.slice(0, 4));
 function reorder(from: number, to: number): void {
@@ -56,6 +63,22 @@ function reorder(from: number, to: number): void {
     </UiTable>
     <p class="mt-3 text-xs text-ink-muted">v-model:sort · {{ sort.key }} {{ sort.direction }}</p>
     <UiTable class="mt-2" :columns="columns.slice(0, 3)" :rows="sampleRows.slice(0, 2)" row-key="id" dense :sort="sort" @update:sort="sort = $event" />
+    <p class="mt-3 text-xs text-ink-muted">header-case="normal" · loading-text · keep-rows · #detail</p>
+    <div class="mt-2 mb-2"><UiCheckbox v-model="reportLoading" :label="t('ui_kit.samples.toggle_loading')" /></div>
+    <UiTable
+        :columns="reportColumns"
+        :rows="sampleRows.slice(0, 3)"
+        row-key="id"
+        dense
+        header-case="normal"
+        :loading="reportLoading"
+        :loading-text="t('ui_kit.samples.table_loading')"
+        keep-rows
+        :row-label="(row) => row.owner"
+    >
+        <template #cell-price="{ row }">${{ row.price }}</template>
+        <template #detail="{ row }">{{ t('ui_kit.samples.table_detail', { name: row.owner }) }}</template>
+    </UiTable>
     <p class="mt-3 text-xs text-ink-muted">reorderable · @reorder</p>
     <UiTable class="mt-2" :columns="columns.slice(0, 2)" :rows="ordered" row-key="id" dense reorderable :row-label="(row) => row.owner" @reorder="reorder" />
 </template>

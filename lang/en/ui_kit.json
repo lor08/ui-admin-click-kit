@@ -457,7 +457,7 @@
             "purpose": "The list of a screen: columns, rows, a slot per cell, sorting, an empty state, a loading state.",
             "when": "Any list of records. With `sort` bound the parent orders the rows (the server, usually); without it the table orders what it was given.",
             "props": {
-                "columns": "The columns in order; `sortable` adds the sort button, `align` the text alignment, `class` extra classes on the cells, `pinEnd` pins a narrow column of row actions to the right edge while a wide table scrolls, `hideLabel` keeps the header for screen readers only.",
+                "columns": "The columns in order; `sortable` adds the sort button, `align` the text alignment, `class` extra classes on the cells, `pinEnd` pins a narrow column of row actions to the right edge while a wide table scrolls, `hideLabel` keeps the header for screen readers only; `hint` is a quieter second line of the header, `strong` and `mono` put the cells in bold or in monospace with even figures.",
                 "rows": "The rows, one object each.",
                 "rowKey": "The field that identifies a row.",
                 "empty": "The words when there are no rows; the kit default otherwise.",
@@ -471,18 +471,25 @@
                 "pulseRow": "A function of the row: true makes it blink red, to flag a record that waits for someone and nobody has taken. For what waits for someone now, never for a plain state; with reduced motion it stays tinted. Write the state in a cell too.",
                 "stickyFirst": "The first column stays in place while a wide table scrolls sideways, so every row keeps its name: a dashboard of days with the metric on the left. Meant for tables without row tints, as the pinned cell has the plain background.",
                 "reorderable": "A handle before each row moves it: dragged by the pointer, or with the up and down arrows while it has the focus (the focus follows the row). The table emits `reorder` and the parent orders `rows` itself; for an order the reader sets by hand (the ring order of agents). Keep buttons of their own for a touch screen, where a drag does not start.",
-                "rowLabel": "A function of the row: its name in the handle's label for a screen reader (\"Move Anna\"); the row key without it."
+                "rowLabel": "A function of the row: its name in the labels of the handle and the chevron for a screen reader (\"Move Anna\"); the row key without it.",
+                "headerCase": "`normal` writes the headers as given (Click's report tables) instead of in small capitals.",
+                "loadingText": "While loading, one row with these words instead of the skeleton rows.",
+                "keepRows": "While loading, the rows stay on screen, dimmed, under the loading row.",
+                "expanded": "The keys of the rows whose detail is open (v-model:expanded); the table keeps its own without it.",
+                "expandable": "Which rows have a detail to open; every row when the `detail` slot is given and this is not."
             },
             "slots": {
                 "cell_key": "The cell of column `key`, with `row`.",
                 "header_key": "The header of column `key`, with `column`.",
                 "empty": "The empty state, in place of the `empty` words (a UiEmptyState, say).",
-                "footer": "A row under the table, for a UiPagination."
+                "footer": "A row under the table, for a UiPagination.",
+                "detail": "A row of its own under a row, with `row`: the chevron before the row or a click on it opens it."
             },
             "events": {
                 "update_sort": "The order the reader asked for, when `sort` is bound.",
                 "row_click": "The row clicked or entered, when `clickable`.",
-                "reorder": "The row at `from` should move to `to` (indexes in `rows`), when `reorderable`."
+                "reorder": "The row at `from` should move to `to` (indexes in `rows`), when `reorderable`.",
+                "update_expanded": "The keys of the open rows after the reader opened or closed one."
             }
         },
         "UiSearchInput": {
@@ -1809,6 +1816,9 @@
         "any_outcome": "Any outcome",
         "outcome_billable": "Billable",
         "outcome_not_billable": "Not billable",
-        "disclosure_toggle": "Open or close the table below from code"
+        "disclosure_toggle": "Open or close the table below from code",
+        "col_price_hint": "per month",
+        "table_loading": "Loading…",
+        "table_detail": "The invoices of :name would be here."
     }
 }

@@ -2,8 +2,8 @@
 import UiSkeleton from './UiSkeleton.vue';
 import type { Tone } from './styles';
 import { useTrans } from './kit';
-import { ArrowDown, ArrowUp, ArrowUpDown, GripVertical } from '@lucide/vue';
-import { computed, nextTick, ref } from 'vue';
+import { ArrowDown, ArrowUp, ArrowUpDown, ChevronRight, GripVertical } from '@lucide/vue';
+import { computed, nextTick, ref, useId, useSlots } from 'vue';
 
 export interface UiTableColumn {
     key: string;
@@ -15,6 +15,12 @@ export interface UiTableColumn {
     pinEnd?: boolean;
     /** The header is there for screen readers only (a column of buttons whose own labels say what they do). */
     hideLabel?: boolean;
+    /** A second, quieter line of the header under its label: the unit or the formula ("spend÷quality"). */
+    hint?: string;
+    /** The cells in bold: the name a row is known by. */
+    strong?: boolean;
+    /** The cells in monospace with even figures: ids, money, counts to compare down the column. */
+    mono?: boolean;
 }
 
 export interface UiTableSort {
@@ -29,6 +35,13 @@ export interface UiTableSort {
  * `reorderable` table puts a handle before each row: dragged by the
  * pointer, or moved with the arrow keys while it has the focus, it asks the
  * parent to move the row (`reorder`), and the parent changes `rows`.
+ *
+ * Click's report tables: `headerCase="normal"` keeps the headers as
+ * written (with a column's `hint` as a second line), `loadingText` puts
+ * one row with the word in place of the skeletons, `keepRows` leaves the
+ * rows on screen, dimmed, while the next ones load, and the `detail` slot
+ * opens a row of its own under a row (the chevron before it, or a click
+ * on the row), with the open rows in `expanded`.
  */
 const props = withDefaults(
     defineProps<{
@@ -54,8 +67,18 @@ const props = withDefaults(
         stickyFirst?: boolean;
         /** A handle before each row moves it, by drag and drop or the arrow keys; the parent gets `reorder` and orders `rows` itself. */
         reorderable?: boolean;
-        /** The name of a row the handle's label says, for a screen reader ("Move Anna"); the row key without it. */
+        /** The name of a row the labels of its handle and its chevron say, for a screen reader ("Move Anna"); the row key without it. */
         rowLabel?: (row: T) => string;
+        /** `normal` writes the headers as given instead of in small capitals. */
+        headerCase?: 'upper' | 'normal';
+        /** While loading, one row with these words instead of the skeleton rows. */
+        loadingText?: string | null;
+        /** While loading, the rows stay on screen, dimmed, under the loading row. */
+        keepRows?: boolean;
+        /** The keys of the rows whose detail is open (v-model:expanded); the table keeps its own without it. */
+        expanded?: string[];
+        /** Which rows have a detail to open; every row when the `detail` slot is given and this is not. */
+        expandable?: (row: T) => boolean;
     }>(),
     {
         empty: undefined,
@@ -70,12 +93,20 @@ const props = withDefaults(
         stickyFirst: false,
         reorderable: false,
         rowLabel: undefined,
+        headerCase: 'upper',
+        loadingText: null,
+        keepRows: false,
+        expanded: undefined,
+        expandable: undefined,
     },
 );
 
-const emit = defineEmits<{ 'update:sort': [sort: UiTableSort]; 'row-click': [row: T]; reorder: [from: number, to: number] }>();
+const emit = defineEmits<{ 'update:sort': [sort: UiTableSort]; 'row-click': [row: T]; reorder: [from: number, to: number]; 'update:expanded': [keys: string[]] }>();
+
+const slots = useSlots();
 
 const t = useTrans();
+const tableId = useId();
 
 const localSort = ref<UiTableSort | null>(null);
 const controlled = computed(() => props.sort !== undefined);
@@ -140,8 +171,40 @@ function ariaSort(column: UiTableColumn): 'ascending' | 'descending' | 'none' | 
 
 const padding = computed(() => (props.dense ? 'px-3 py-1.5' : 'px-4 py-2.5'));
 
-/** Every column of the table: the handle's first when the rows move. */
-const span = computed(() => props.columns.length + (props.reorderable ? 1 : 0));
+/** A table with details has a narrow column of chevrons before the others; slots are not reactive, so this is read on every render. */
+const detailed = (): boolean => Boolean(slots.detail);
+
+/** Every column of the table: the handle's first when the rows move, the chevrons' when rows open. */
+const span = (): number => props.columns.length + (props.reorderable ? 1 : 0) + (detailed() ? 1 : 0);
+
+const localExpanded = ref<string[]>([]);
+const openKeys = computed(() => props.expanded ?? localExpanded.value);
+
+const canExpand = (row: T): boolean => detailed() && (props.expandable?.(row) ?? true);
+const isOpen = (row: T): boolean => canExpand(row) && openKeys.value.includes(keyOf(row));
+
+function toggleDetail(row: T): void {
+    if (!canExpand(row)) {
+        return;
+    }
+    const key = keyOf(row);
+    const next = openKeys.value.includes(key) ? openKeys.value.filter((open) => open !== key) : [...openKeys.value, key];
+    localExpanded.value = next;
+    emit('update:expanded', next);
+}
+
+function onRowClick(row: T): void {
+    if (props.clickable) {
+        emit('row-click', row);
+    }
+    toggleDetail(row);
+}
+
+const detailId = (row: T): string => `${tableId}-detail-${keyOf(row)}`;
+const detailLabel = (row: T): string => t(isOpen(row) ? 'ui.table.hide_details' : 'ui.table.show_details', { row: props.rowLabel?.(row) ?? keyOf(row) });
+
+/** The rows stay on screen while the next ones load. */
+const showRows = computed(() => !props.loading || (props.keepRows && visibleRows.value.length > 0));
 
 /** The row whose handle the pointer holds (only that row may be dragged), the row dragged and the row it is over. */
 const armed = ref<string | null>(null);
@@ -238,16 +301,17 @@ function rowClasses(row: T): string[] {
                 : 'shadow-[inset_0_-2px_0_var(--color-brand-600)]'
             : '';
 
-    return [background, props.clickable ? 'cursor-pointer' : '', muted ? 'text-ink-muted [&_td]:text-ink-muted' : '', moving, target];
+    return [background, props.clickable || canExpand(row) ? 'cursor-pointer' : '', props.loading ? 'opacity-60' : '', muted ? 'text-ink-muted [&_td]:text-ink-muted' : '', moving, target];
 }
 </script>
 
 <template>
     <div class="overflow-x-auto bg-surface" :class="props.flush ? '' : 'rounded-card border border-line'">
-        <table class="min-w-full divide-y divide-line text-sm">
-            <thead class="bg-canvas text-xs font-semibold uppercase tracking-wide text-ink-muted">
+        <table class="min-w-full divide-y divide-line text-sm" :aria-busy="props.loading ? 'true' : undefined">
+            <thead class="bg-canvas text-xs font-semibold text-ink-muted" :class="props.headerCase === 'upper' ? 'uppercase tracking-wide' : ''" :data-case="props.headerCase">
                 <tr>
                     <th v-if="props.reorderable" scope="col" class="w-px" :class="padding"><span class="sr-only">{{ t('ui.table.order') }}</span></th>
+                    <th v-if="detailed()" scope="col" class="w-px" :class="padding"><span class="sr-only">{{ t('ui.table.details') }}</span></th>
                     <th
                         v-for="(column, index) in props.columns"
                         :key="column.key"
@@ -258,38 +322,47 @@ function rowClasses(row: T): string[] {
                         <button
                             v-if="column.sortable"
                             type="button"
-                            class="inline-flex items-center gap-1 rounded uppercase hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+                            class="inline-flex items-center gap-1 rounded hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
                             :class="activeSort?.key === column.key ? 'text-ink' : ''"
                             :aria-label="t('ui.sort.by', { column: column.label })"
                             data-test="sort"
                             @click="toggle(column)"
                         >
-                            <slot :name="`header-${column.key}`" :column="column">{{ column.label }}</slot>
+                            <span :class="column.hint ? 'flex flex-col items-start text-left' : ''">
+                                <slot :name="`header-${column.key}`" :column="column">{{ column.label }}</slot>
+                                <span v-if="column.hint" class="text-[11px] font-normal normal-case tracking-normal text-ink-muted" data-test="header-hint">{{ column.hint }}</span>
+                            </span>
                             <ArrowUp v-if="activeSort?.key === column.key && activeSort.direction === 'asc'" class="h-3.5 w-3.5" aria-hidden="true" />
                             <ArrowDown v-else-if="activeSort?.key === column.key" class="h-3.5 w-3.5" aria-hidden="true" />
                             <ArrowUpDown v-else class="h-3.5 w-3.5 opacity-50" aria-hidden="true" />
                         </button>
                         <span v-else-if="column.hideLabel" class="sr-only">{{ column.label }}</span>
-                        <slot v-else :name="`header-${column.key}`" :column="column">{{ column.label }}</slot>
+                        <template v-else>
+                            <slot :name="`header-${column.key}`" :column="column">{{ column.label }}</slot>
+                            <span v-if="column.hint" class="block text-[11px] font-normal normal-case tracking-normal text-ink-muted" data-test="header-hint">{{ column.hint }}</span>
+                        </template>
                     </th>
                 </tr>
             </thead>
             <tbody ref="body" class="divide-y divide-line">
-                <template v-if="props.loading">
+                <tr v-if="props.loading && props.loadingText !== null" data-test="loading">
+                    <td :colspan="span()" class="px-4 py-3 text-center text-ink-muted" role="status">{{ props.loadingText }}</td>
+                </tr>
+                <template v-else-if="props.loading && !showRows">
                     <tr v-for="line in 3" :key="`loading-${line}`" data-test="loading">
                         <td v-if="props.reorderable" :class="padding" />
+                        <td v-if="detailed()" :class="padding" />
                         <td v-for="column in props.columns" :key="column.key" :class="padding"><UiSkeleton /></td>
                     </tr>
                 </template>
-                <tr v-else-if="visibleRows.length === 0">
-                    <td :colspan="span" class="px-4 py-8 text-center text-ink-muted" data-test="empty">
+                <tr v-if="!props.loading && visibleRows.length === 0">
+                    <td :colspan="span()" class="px-4 py-8 text-center text-ink-muted" data-test="empty">
                         <slot name="empty">{{ props.empty ?? t('ui.empty') }}</slot>
                     </td>
                 </tr>
+                <template v-for="row in showRows ? visibleRows : []" :key="keyOf(row)">
                 <tr
-                    v-for="row in visibleRows"
-                    v-else
-                    :key="keyOf(row)"
+                    data-test="row"
                     :class="rowClasses(row)"
                     :data-muted="props.mutedRow?.(row) ? 'true' : undefined"
                     :data-tone="props.rowTone?.(row) ?? undefined"
@@ -298,8 +371,8 @@ function rowClasses(row: T): string[] {
                     :draggable="props.reorderable && armed === keyOf(row) ? 'true' : undefined"
                     :data-dragged="dragged !== null && dragged === indexOf(row) ? 'true' : undefined"
                     :data-drop="over !== null && over === indexOf(row) && dragged !== over ? 'true' : undefined"
-                    @click="props.clickable && emit('row-click', row)"
-                    @keydown.enter="props.clickable && emit('row-click', row)"
+                    @click="onRowClick(row)"
+                    @keydown.enter="onRowClick(row)"
                     @dragstart="props.reorderable && dragStart(row, $event)"
                     @dragover="props.reorderable && dragOver(row, $event)"
                     @drop="props.reorderable && drop(row, $event)"
@@ -322,14 +395,38 @@ function rowClasses(row: T): string[] {
                             <GripVertical class="h-4 w-4" aria-hidden="true" />
                         </button>
                     </td>
-                    <td v-for="(column, index) in props.columns" :key="column.key" class="align-top text-ink" :class="[padding, aligns[column.align ?? 'left'], column.class, pinned(index, false), pinnedEnd(column, false)]">
+                    <td v-if="detailed()" class="w-px align-top" :class="padding">
+                        <button
+                            v-if="canExpand(row)"
+                            type="button"
+                            class="inline-flex h-6 w-6 items-center justify-center rounded text-ink-muted hover:bg-surface-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+                            :aria-expanded="isOpen(row) ? 'true' : 'false'"
+                            :aria-controls="isOpen(row) ? detailId(row) : undefined"
+                            :aria-label="detailLabel(row)"
+                            data-test="detail-toggle"
+                            @click.stop="toggleDetail(row)"
+                            @keydown.enter.stop
+                        >
+                            <ChevronRight class="h-4 w-4 transition-transform" :class="isOpen(row) ? 'rotate-90' : ''" aria-hidden="true" />
+                        </button>
+                    </td>
+                    <td
+                        v-for="(column, index) in props.columns"
+                        :key="column.key"
+                        class="align-top text-ink"
+                        :class="[padding, aligns[column.align ?? 'left'], column.strong ? 'font-semibold' : '', column.mono ? 'font-mono tabular-nums' : '', column.class, pinned(index, false), pinnedEnd(column, false)]"
+                    >
                         <slot :name="`cell-${column.key}`" :row="row">{{ cell(row, column.key) }}</slot>
                     </td>
                 </tr>
+                <tr v-if="isOpen(row)" :id="detailId(row)" class="bg-canvas" data-test="detail">
+                    <td :colspan="span()" :class="padding"><slot name="detail" :row="row" /></td>
+                </tr>
+                </template>
             </tbody>
             <tfoot v-if="$slots.footer" class="border-t border-line bg-canvas">
                 <tr>
-                    <td :colspan="span" :class="padding"><slot name="footer" /></td>
+                    <td :colspan="span()" :class="padding"><slot name="footer" /></td>
                 </tr>
             </tfoot>
         </table>

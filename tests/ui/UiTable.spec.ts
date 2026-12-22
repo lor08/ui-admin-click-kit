@@ -220,4 +220,90 @@ describe('UiTable', () => {
         expect(wrapper.emitted('reorder')).toEqual([[0, 2], [2, 1]]);
         wrapper.unmount();
     });
+
+    it("writes Click's headers as given, with a quieter second line, and bold or monospace cells", () => {
+        const wrapper = mount(UiTable, {
+            props: {
+                columns: [
+                    { key: 'name', label: 'Campaign', strong: true },
+                    { key: 'calls', label: 'Cost per CA', hint: 'spend÷quality', sortable: true, mono: true },
+                ],
+                rows,
+                rowKey: 'id',
+                headerCase: 'normal',
+            },
+        });
+
+        expect(wrapper.get('thead').classes()).not.toContain('uppercase');
+        expect(wrapper.findAll('[data-test="header-hint"]').map((hint) => hint.text())).toEqual(['spend÷quality']);
+        expect(wrapper.findAll('th')[1]?.text()).toContain('Cost per CA');
+        const first = wrapper.findAll('tbody tr')[0]!.findAll('td');
+        expect(first[0]?.classes()).toContain('font-semibold');
+        expect(first[1]?.classes()).toEqual(expect.arrayContaining(['font-mono', 'tabular-nums']));
+        expect(first[0]?.classes()).not.toContain('font-mono');
+
+        expect(mount(UiTable, { props: { columns, rows, rowKey: 'id' } }).get('thead').classes()).toContain('uppercase');
+    });
+
+    it('says it is loading in one row of words, and keeps the rows dimmed under it when asked', () => {
+        const replaced = mount(UiTable, { props: { columns, rows, rowKey: 'id', loading: true, loadingText: 'Loading…' } });
+        expect(replaced.findAll('[data-test="loading"]').map((row) => row.text())).toEqual(['Loading…']);
+        expect(replaced.get('[data-test="loading"] td').attributes('colspan')).toBe('3');
+        expect(replaced.findAll('[data-test="row"]')).toHaveLength(0);
+
+        const kept = mount(UiTable, { props: { columns, rows, rowKey: 'id', loading: true, loadingText: 'Loading…', keepRows: true } });
+        expect(kept.findAll('tbody tr').map((row) => row.attributes('data-test'))).toEqual(['loading', 'row', 'row']);
+        expect(kept.findAll('[data-test="row"]').map((row) => row.classes().includes('opacity-60'))).toEqual([true, true]);
+        expect(kept.get('table').attributes('aria-busy')).toBe('true');
+
+        const skeletons = mount(UiTable, { props: { columns, rows, rowKey: 'id', loading: true, keepRows: true } });
+        expect(skeletons.findAll('[data-test="loading"]')).toHaveLength(0);
+        expect(skeletons.text()).toContain('Bob');
+
+        const firstLoad = mount(UiTable, { props: { columns, rows: [], rowKey: 'id', loading: true, keepRows: true } });
+        expect(firstLoad.findAll('[data-test="loading"]')).toHaveLength(3);
+        expect(firstLoad.find('[data-test="empty"]').exists()).toBe(false);
+    });
+
+    it('opens a detail row under a row by its chevron or a click on the row, and reports the open rows', async () => {
+        const wrapper = mount(UiTable, {
+            props: { columns, rows, rowKey: 'id', rowLabel: (row: object) => (row as (typeof rows)[number]).name, expandable: (row: object) => (row as (typeof rows)[number]).id !== 2 },
+            slots: { detail: '<template #detail="{ row }"><p data-test="groups">Ad groups of {{ row.name }}</p></template>' },
+        });
+
+        expect(wrapper.findAll('th')).toHaveLength(4);
+        const toggles = wrapper.findAll('[data-test="detail-toggle"]');
+        expect(toggles).toHaveLength(1);
+        expect(toggles[0]?.attributes('aria-label')).toBe('Show the details of Bob');
+        expect(toggles[0]?.attributes('aria-expanded')).toBe('false');
+
+        await toggles[0]?.trigger('click');
+        const detail = wrapper.get('[data-test="detail"]');
+        expect(detail.text()).toBe('Ad groups of Bob');
+        expect(detail.get('td').attributes('colspan')).toBe('4');
+        expect(wrapper.get('[data-test="detail-toggle"]').attributes('aria-controls')).toBe(detail.attributes('id'));
+        expect(wrapper.get('[data-test="detail-toggle"]').attributes('aria-label')).toBe('Hide the details of Bob');
+        expect(wrapper.emitted('update:expanded')).toEqual([[['1']]]);
+
+        await wrapper.findAll('[data-test="row"]')[0]?.trigger('click');
+        expect(wrapper.find('[data-test="detail"]').exists()).toBe(false);
+        await wrapper.findAll('[data-test="row"]')[1]?.trigger('click');
+        expect(wrapper.find('[data-test="detail"]').exists()).toBe(false);
+        expect(wrapper.emitted('update:expanded')).toEqual([[['1']], [[]]]);
+    });
+
+    it('follows the open rows the parent binds', async () => {
+        const wrapper = mount(UiTable, {
+            props: { columns, rows, rowKey: 'id', expanded: ['2'] },
+            slots: { detail: '<template #detail="{ row }">{{ row.email }}</template>' },
+        });
+
+        expect(wrapper.findAll('[data-test="detail"]').map((row) => row.text())).toEqual(['alex@x.y']);
+        await wrapper.findAll('[data-test="detail-toggle"]')[0]?.trigger('click');
+        expect(wrapper.emitted('update:expanded')).toEqual([[['2', '1']]]);
+        expect(wrapper.findAll('[data-test="detail"]')).toHaveLength(1);
+
+        await wrapper.setProps({ expanded: ['2', '1'] });
+        expect(wrapper.findAll('[data-test="detail"]').map((row) => row.text())).toEqual(['bob@x.y', 'alex@x.y']);
+    });
 });

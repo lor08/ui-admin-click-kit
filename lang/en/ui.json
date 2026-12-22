@@ -103,6 +103,9 @@
     },
     "table": {
         "order": "Order",
-        "move": "Move :row: drag, or press the up and down arrows"
+        "move": "Move :row: drag, or press the up and down arrows",
+        "details": "Details",
+        "show_details": "Show the details of :row",
+        "hide_details": "Hide the details of :row"
     }
 }
