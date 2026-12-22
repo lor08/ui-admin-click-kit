@@ -420,7 +420,8 @@
                 "wrap": "The words break into lines and start at the left, for a link that is a whole sentence; by default a button keeps to one line.",
                 "flush": "No height and no side padding of the size: a link in a table cell or a line of text starts where its words start, as Click's links in cells. Mostly with `link`.",
                 "mono": "The words in a monospace face at 13px instead of the size's text: an id or a phone number as a link, as Click prints them. Mostly with `link` and `flush`.",
-                "inherit": "With `link`: the colour and weight of the text around it and no underline, as Click's report matrices link a figure (`color: inherit`). Mostly with `flush`."
+                "inherit": "With `link`: the colour and weight of the text around it and no underline, as Click's report matrices link a figure (`color: inherit`). Mostly with `flush`.",
+                "semibold": "The words at weight 600 in place of the kit's medium, and over `inherit`: an id that leads its card, as Click's hypothesis id (`fw-semibold`)."
             },
             "slots": {
                 "default": "The word on the button.",
@@ -1939,6 +1940,7 @@
         "chip_property_none": "No property",
         "nav_soon": "Reports",
         "nav_soon_note": "Not launched yet",
-        "button_inherit_cell": "Leads / qualified"
+        "button_inherit_cell": "Leads / qualified",
+        "button_semibold_id": "Hypothesis"
     }
 }

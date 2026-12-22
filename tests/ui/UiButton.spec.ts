@@ -105,4 +105,14 @@ describe('UiButton', () => {
         expect(plain.classes()).toEqual(expect.arrayContaining(['text-brand-600', 'hover:underline', 'font-medium']));
         expect(mount(UiButton, { props: { inherit: true } }).classes()).toEqual(expect.arrayContaining(['bg-brand-600', 'font-medium']));
     });
+
+    it("writes its words at weight 600 when semibold, over the medium weight and over inherit, as Click's hypothesis id", () => {
+        const id = mount(UiButton, { props: { variant: 'link', size: 'sm', flush: true, mono: true, semibold: true }, slots: { default: 'HYP-0042' } });
+        expect(id.classes()).toEqual(expect.arrayContaining(['font-semibold', 'font-mono', 'text-brand-600']));
+        expect(id.classes()).not.toContain('font-medium');
+
+        const figure = mount(UiButton, { props: { variant: 'link', inherit: true, semibold: true } });
+        expect(figure.classes()).toEqual(expect.arrayContaining(['font-semibold', 'text-inherit']));
+        expect(figure.classes()).not.toContain('[font-weight:inherit]');
+    });
 });

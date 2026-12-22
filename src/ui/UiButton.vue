@@ -30,8 +30,10 @@ const props = withDefaults(
         mono?: boolean;
         /** With `variant="link"`: the colour and weight of the text around it and no underline, as Click's report cells link a figure with `color: inherit; text-decoration: none`. */
         inherit?: boolean;
+        /** The words at weight 600 in place of the kit's medium, and over `inherit`: an id that leads its card, as Click's hypothesis id (`fw-semibold`). */
+        semibold?: boolean;
     }>(),
-    { variant: 'primary', href: undefined, download: false, newTab: false, type: 'button', size: 'md', block: false, disabled: false, loading: false, wrap: false, flush: false, mono: false, inherit: false },
+    { variant: 'primary', href: undefined, download: false, newTab: false, type: 'button', size: 'md', block: false, disabled: false, loading: false, wrap: false, flush: false, mono: false, inherit: false, semibold: false },
 );
 
 const variants: Record<ButtonVariant, string> = {
@@ -44,7 +46,7 @@ const variants: Record<ButtonVariant, string> = {
     link: 'h-auto px-0 py-0 text-brand-600 underline-offset-4 hover:underline focus-visible:outline-brand-600',
 };
 
-const inheritedLink = 'h-auto px-0 py-0 text-inherit [font-weight:inherit] focus-visible:outline-current';
+const inheritedLink = 'h-auto px-0 py-0 text-inherit focus-visible:outline-current';
 
 const boxes: Record<ButtonSize, string> = {
     sm: 'h-8 px-3',
@@ -58,6 +60,8 @@ const texts: Record<ButtonSize, string> = {
     lg: 'text-sm',
 };
 
+const inherited = computed(() => props.inherit && props.variant === 'link');
+
 const classes = computed(() => [
     'inline-flex shrink-0 items-center gap-2 rounded-control transition-colors',
     props.wrap ? 'justify-start text-left' : 'justify-center whitespace-nowrap',
@@ -65,7 +69,8 @@ const classes = computed(() => [
     'disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50',
     props.flush ? '' : boxes[props.size],
     props.mono ? 'font-mono text-[13px]' : texts[props.size],
-    props.inherit && props.variant === 'link' ? inheritedLink : ['font-medium', variants[props.variant]],
+    inherited.value ? inheritedLink : variants[props.variant],
+    props.semibold ? 'font-semibold' : inherited.value ? '[font-weight:inherit]' : 'font-medium',
     props.block ? 'w-full' : '',
 ]);
 
