@@ -242,7 +242,11 @@ describe('UiTable', () => {
         expect(first[1]?.classes()).toEqual(expect.arrayContaining(['font-mono', 'tabular-nums']));
         expect(first[0]?.classes()).not.toContain('font-mono');
 
-        expect(mount(UiTable, { props: { columns, rows, rowKey: 'id' } }).get('thead').classes()).toContain('uppercase');
+        expect(wrapper.get('[data-test="sort"]').classes()).not.toContain('uppercase');
+        // A button does not inherit the case of its header: the sort button of an upper-case table says it itself.
+        const upper = mount(UiTable, { props: { columns, rows, rowKey: 'id' } });
+        expect(upper.get('thead').classes()).toContain('uppercase');
+        expect(upper.get('[data-test="sort"]').classes()).toContain('uppercase');
     });
 
     it('says it is loading in one row of words, and keeps the rows dimmed under it when asked', () => {

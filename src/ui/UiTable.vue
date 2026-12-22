@@ -323,7 +323,7 @@ function rowClasses(row: T): string[] {
                             v-if="column.sortable"
                             type="button"
                             class="inline-flex items-center gap-1 rounded hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
-                            :class="activeSort?.key === column.key ? 'text-ink' : ''"
+                            :class="[activeSort?.key === column.key ? 'text-ink' : '', props.headerCase === 'upper' ? 'uppercase' : '']"
                             :aria-label="t('ui.sort.by', { column: column.label })"
                             data-test="sort"
                             @click="toggle(column)"
