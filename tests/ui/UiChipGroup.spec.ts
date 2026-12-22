@@ -38,4 +38,19 @@ describe('UiChipGroup', () => {
         expect(wrapper.text()).toContain('The type is gone.');
         expect(wrapper.text()).not.toContain('Pick one.');
     });
+
+    it('paints every chip in the tone of the group, the chosen one filled in it', () => {
+        const wrapper = mount(UiChipGroup, { props: { modelValue: '2', options, tone: 'neutral' } });
+        const chips = wrapper.findAll('button');
+
+        expect(chips[1]?.classes()).toEqual(expect.arrayContaining(['bg-line', 'font-semibold', 'text-ink']));
+        expect(chips[0]?.classes()).toEqual(expect.arrayContaining(['bg-surface', 'text-ink-muted']));
+        expect(chips[1]?.classes()).not.toContain('bg-brand-600');
+    });
+
+    it('fills the chosen chip in brand when the group has no tone', () => {
+        const wrapper = mount(UiChipGroup, { props: { modelValue: '1', options } });
+
+        expect(wrapper.findAll('button')[0]?.classes()).toContain('bg-brand-600');
+    });
 });

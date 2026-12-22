@@ -263,7 +263,8 @@
                 "hint": "A line under the row.",
                 "error": "One message for the whole row; wins over the hint.",
                 "mandatory": "The choice cannot be cleared by picking the chosen chip again.",
-                "disabled": "The whole row greyed out."
+                "disabled": "The whole row greyed out.",
+                "tone": "The tone of every chip, as UiChip's: `neutral` is Click's grain of a chart (days, weeks, months), whose chosen chip is a grey fill with bold words. Without it a chosen chip is brand."
             },
             "slots": {},
             "events": {

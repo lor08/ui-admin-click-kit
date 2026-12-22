@@ -188,10 +188,12 @@ export const manifest: KitEntry[] = [
             { name: 'error', type: 'string | null', default: 'null' },
             { name: 'mandatory', type: 'boolean', default: 'false' },
             { name: 'disabled', type: 'boolean', default: 'false' },
+            { name: 'tone', type: "'neutral' | 'brand' | 'success' | 'warning' | 'danger' | 'info' | 'purple'", default: 'undefined' },
         ],
         slots: [],
         events: ['update:modelValue'],
-        snippet: `<UiChipGroup v-model="form.priority" :label="t('tasks.form.priority')" :options="priorityOptions" :error="form.errors.priority" />`,
+        snippet: `<UiChipGroup v-model="form.priority" :label="t('tasks.form.priority')" :options="priorityOptions" :error="form.errors.priority" />
+<UiChipGroup v-model="filters.grain" :options="grainOptions" tone="neutral" mandatory />`,
     },
     {
         name: 'UiCheckbox',

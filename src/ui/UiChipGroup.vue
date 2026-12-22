@@ -2,6 +2,7 @@
 import UiChip from './UiChip.vue';
 import UiFieldError from './UiFieldError.vue';
 import UiHelpText from './UiHelpText.vue';
+import type { Tone } from './styles';
 import { useId } from 'vue';
 
 export interface UiChipOption {
@@ -13,7 +14,9 @@ export interface UiChipOption {
 /**
  * One choice out of a row of chips: a type, a priority, a size. Picking
  * the chosen chip again clears the choice, unless the choice
- * is `mandatory`.
+ * is `mandatory`. `tone` is the tone of every chip, as UiChip's: Click's
+ * grain of a chart (days, weeks, months) is a row of neutral chips whose
+ * chosen one is a grey fill with bold words.
  */
 const props = withDefaults(
     defineProps<{
@@ -24,8 +27,9 @@ const props = withDefaults(
         error?: string | null;
         mandatory?: boolean;
         disabled?: boolean;
+        tone?: Tone;
     }>(),
-    { label: undefined, hint: null, error: null, mandatory: false, disabled: false },
+    { label: undefined, hint: null, error: null, mandatory: false, disabled: false, tone: undefined },
 );
 
 const emit = defineEmits<{ 'update:modelValue': [value: string | null] }>();
@@ -53,6 +57,7 @@ function pick(value: string): void {
                 :key="option.value"
                 :active="option.value === props.modelValue"
                 :disabled="props.disabled || option.disabled"
+                :tone="props.tone"
                 :data-value="option.value"
                 @select="pick(option.value)"
             >
