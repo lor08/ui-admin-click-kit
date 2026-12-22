@@ -12,6 +12,8 @@ const t = useTrans();
             <UiButton>{{ t('ui_kit.samples.save') }}</UiButton>
             <UiButton variant="secondary">{{ t('ui_kit.samples.cancel') }}</UiButton>
             <UiButton variant="danger">{{ t('ui_kit.samples.delete') }}</UiButton>
+            <UiButton variant="warning">{{ t('ui_kit.samples.send_anyway') }}</UiButton>
+            <UiButton variant="warning-outline">{{ t('ui_kit.samples.held') }}</UiButton>
             <UiButton variant="ghost">{{ t('ui_kit.samples.more') }}</UiButton>
             <UiButton variant="link">{{ t('ui_kit.samples.open') }}</UiButton>
         </div>

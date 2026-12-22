@@ -406,7 +406,7 @@
             "purpose": "An action, or a link that looks like one.",
             "when": "Every clickable action with a word on it. `primary` once per screen, `secondary` beside it, `danger` for what cannot be undone, `ghost` and `link` for quiet actions in a row of text.",
             "props": {
-                "variant": "The weight of the action.",
+                "variant": "The weight of the action; `warning` and `warning-outline` for an allowed action that bends a rule.",
                 "size": "Height and text size; `sm` inside tables and cards.",
                 "href": "Renders the app's link instead of a button.",
                 "download": "With href: a file to save; a plain link the browser downloads, outside the app's router.",
@@ -1786,6 +1786,8 @@
         "card_ready": "Ready to send to Google.",
         "card_held": "Held: waiting for the review.",
         "card_blocked": "Blocked: no click id.",
-        "alert_neutral": "The period of the list is not the period of the bulk send."
+        "alert_neutral": "The period of the list is not the period of the bulk send.",
+        "send_anyway": "Send anyway",
+        "held": "Held"
     }
 }

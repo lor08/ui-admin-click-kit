@@ -307,7 +307,7 @@ export const manifest: KitEntry[] = [
         name: 'UiButton',
         group: 'buttons',
         props: [
-            { name: 'variant', type: "'primary' | 'secondary' | 'danger' | 'ghost' | 'link'", default: "'primary'" },
+            { name: 'variant', type: "'primary' | 'secondary' | 'danger' | 'warning' | 'warning-outline' | 'ghost' | 'link'", default: "'primary'" },
             { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'" },
             { name: 'href', type: 'string', default: 'undefined' },
             { name: 'download', type: 'boolean', default: 'false' },
