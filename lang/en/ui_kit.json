@@ -1067,7 +1067,8 @@
             "props": {
                 "title": "The heading of the block.",
                 "lead": "A line under the heading.",
-                "padding": "`none` for a table that fills the card."
+                "padding": "`none` for a table that fills the card, `sm` for Click's tight box.",
+                "tone": "The colour of the border: a verdict that is ready, held or blocked."
             },
             "slots": {
                 "default": "The content.",
@@ -1781,6 +1782,9 @@
         "modal_warning_title": "Remove ZIP 94518 from the campaign?",
         "modal_warning_body": "The campaign stops showing ads in this ZIP.",
         "modal_warning_confirm": "Remove",
-        "status_inherited": "Inherited"
+        "status_inherited": "Inherited",
+        "card_ready": "Ready to send to Google.",
+        "card_held": "Held: waiting for the review.",
+        "card_blocked": "Blocked: no click id."
     }
 }

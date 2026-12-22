@@ -22,6 +22,16 @@ describe('UiCard', () => {
     it('drops its padding for a table that fills it', () => {
         expect(mount(UiCard, { props: { padding: 'none' }, slots: { default: '<table />' } }).get('section > div').classes()).not.toContain('p-5');
         expect(mount(UiCard, { slots: { default: 'x' } }).get('section > div').classes()).toContain('p-5');
+        expect(mount(UiCard, { props: { padding: 'sm' }, slots: { default: 'x' } }).get('section > div').classes()).toEqual(['p-3']);
+    });
+
+    it('colours its border with its tone and keeps the plain line by default', () => {
+        const verdict = mount(UiCard, { props: { tone: 'success' }, slots: { default: 'Ready to send' } });
+        expect(verdict.get('section').classes()).toContain('border-success');
+        expect(verdict.get('section').classes()).not.toContain('border-line');
+        expect(verdict.attributes('data-tone')).toBe('success');
+
+        expect(mount(UiCard, { slots: { default: 'x' } }).get('section').classes()).toContain('border-line');
     });
 });
 

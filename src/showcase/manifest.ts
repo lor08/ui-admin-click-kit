@@ -899,7 +899,12 @@ toast.push({ tone: 'info', title: t('imports.started'), timeout: 0 });`,
     {
         name: 'UiCard',
         group: 'layout',
-        props: [{ name: 'title', type: 'string | null', default: 'null' }, { name: 'lead', type: 'string | null', default: 'null' }, { name: 'padding', type: "'md' | 'none'", default: "'md'" }],
+        props: [
+            { name: 'title', type: 'string | null', default: 'null' },
+            { name: 'lead', type: 'string | null', default: 'null' },
+            { name: 'padding', type: "'md' | 'sm' | 'none'", default: "'md'" },
+            { name: 'tone', type: "'neutral' | 'brand' | 'success' | 'warning' | 'danger' | 'info' | 'purple'", default: "'neutral'" },
+        ],
         slots: ['default', 'actions', 'footer'],
         events: [],
         snippet: `<UiCard :title="t('people.contacts.title')" padding="none">
