@@ -1045,10 +1045,10 @@
             "when": "Sections of a page, filter tokens, anchors further down the screen. The active one is marked; with `href` it navigates, without it emits `select`.",
             "props": {
                 "href": "Where it navigates: the app's link, or a plain anchor when it starts with #.",
-                "active": "The current one, painted in brand.",
+                "active": "The current one: filled in its tone, or in brand when the chip has no tone.",
                 "mono": "Monospace text, for a code name.",
                 "disabled": "Shown, not clickable (button only).",
-                "tone": "The colour of a chip that is not active: a state among neutral chips."
+                "tone": "The colour of the chip: a state among neutral chips. Once active the chip is filled in it, as Click's chosen grain (`neutral`: grey with bold words) or a chosen warning (solid amber); without a tone an active chip is brand."
             },
             "slots": {
                 "default": "The word."
@@ -1895,6 +1895,9 @@
         "combo_today": "today",
         "combo_start": "H-12 start",
         "combo_end": "end",
-        "note_applies_now": "The change applies at once in the ad account. It can be undone only by hand there."
+        "note_applies_now": "The change applies at once in the ad account. It can be undone only by hand there.",
+        "grain_week": "Weeks",
+        "grain_month": "Months",
+        "grain_day": "Days"
     }
 }

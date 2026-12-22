@@ -14,16 +14,30 @@ describe('UiChip', () => {
         expect(wrapper.emitted('select')).toHaveLength(1);
     });
 
-    it('wears its tone while not active, and the brand fill once active', () => {
+    it('wears its tone while not active, and the brand fill once active without a tone', () => {
         const warning = mount(UiChip, { props: { tone: 'warning' }, slots: { default: 'Held 3' } });
         expect(warning.classes()).toEqual(expect.arrayContaining(['bg-warning-surface', 'text-warning']));
         expect(warning.classes()).not.toContain('text-ink-muted');
 
-        const active = mount(UiChip, { props: { tone: 'warning', active: true } });
-        expect(active.classes()).toContain('bg-brand-600');
-        expect(active.classes()).not.toContain('bg-warning-surface');
+        const active = mount(UiChip, { props: { active: true } });
+        expect(active.classes()).toEqual(expect.arrayContaining(['bg-brand-600', 'text-surface']));
 
         expect(mount(UiChip).classes()).toContain('text-ink-muted');
+    });
+
+    it('fills a chosen chip in its own tone: grey with bold words for neutral, solid for a state', () => {
+        const grain = mount(UiChip, { props: { tone: 'neutral', active: true }, slots: { default: 'Weeks' } });
+        expect(grain.classes()).toEqual(expect.arrayContaining(['bg-line', 'text-ink', 'font-semibold']));
+        expect(grain.classes()).not.toContain('bg-brand-600');
+        expect(grain.classes()).not.toContain('text-ink-muted');
+        expect(grain.attributes('aria-pressed')).toBe('true');
+
+        const held = mount(UiChip, { props: { tone: 'warning', active: true } });
+        expect(held.classes()).toEqual(expect.arrayContaining(['bg-warning', 'text-surface']));
+        expect(held.classes()).not.toContain('bg-warning-surface');
+        expect(held.classes()).not.toContain('bg-brand-600');
+
+        expect(mount(UiChip, { props: { tone: 'neutral' } }).classes()).toEqual(expect.arrayContaining(['bg-surface', 'text-ink-muted']));
     });
 
     it("is the app's link with an href and a plain anchor for a hash", () => {

@@ -8,15 +8,18 @@ import { computed } from 'vue';
  * filter token, an anchor further down. `active` marks the current one.
  * With `href` it navigates (the app's link, or a plain anchor for a
  * hash); without it, it is a button that emits `select`. `tone` colours
- * a chip that is not active, as Click's chips of a state (a warning, a
- * failure) among the neutral ones.
+ * the chip, as Click's chips of a state (a warning, a failure) among the
+ * neutral ones, and an active chip with a tone is filled in it: Click's
+ * chosen grain or metric is a grey fill with bold words, a chosen
+ * warning a solid amber one. An active chip without a tone keeps the
+ * brand fill.
  */
 const props = withDefaults(defineProps<{ href?: string; active?: boolean; mono?: boolean; disabled?: boolean; tone?: Tone }>(), {
     href: undefined,
     active: false,
     mono: false,
     disabled: false,
-    tone: 'neutral',
+    tone: undefined,
 });
 
 const tones: Record<Tone, string> = {
@@ -29,13 +32,23 @@ const tones: Record<Tone, string> = {
     purple: 'border-purple/30 bg-purple-surface text-purple hover:border-purple',
 };
 
+const fills: Record<Tone, string> = {
+    neutral: 'border-line-strong bg-line font-semibold text-ink',
+    brand: 'border-brand-600 bg-brand-600 text-surface',
+    success: 'border-success bg-success text-surface',
+    warning: 'border-warning bg-warning text-surface',
+    danger: 'border-danger bg-danger text-surface',
+    info: 'border-info bg-info text-surface',
+    purple: 'border-purple bg-purple text-surface',
+};
+
 const emit = defineEmits<{ select: [] }>();
 
 const classes = computed(() => [
     'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium whitespace-nowrap transition-colors',
     'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600',
     props.mono ? 'font-mono' : '',
-    props.active ? 'border-brand-600 bg-brand-600 text-surface' : tones[props.tone],
+    props.active ? fills[props.tone ?? 'brand'] : tones[props.tone ?? 'neutral'],
     props.disabled ? 'cursor-not-allowed opacity-50' : '',
 ]);
 

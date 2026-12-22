@@ -35,6 +35,7 @@ const readable: [string, string][] = [
     ['ink', 'surface'],
     ['ink', 'canvas'],
     ['ink', 'surface-muted'],
+    ['ink', 'line'],
     ['ink-muted', 'surface'],
     ['ink-muted', 'canvas'],
     ['ink-muted', 'surface-muted'],

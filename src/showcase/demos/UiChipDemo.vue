@@ -6,6 +6,9 @@ import { ref } from 'vue';
 const t = useTrans();
 const picked = ref('draft');
 const statuses = ['draft', 'sent', 'active'];
+const grain = ref('week');
+const grains = ['week', 'month', 'day'];
+const held = ref(true);
 </script>
 
 <template>
@@ -13,6 +16,10 @@ const statuses = ['draft', 'sent', 'active'];
         <div class="flex flex-wrap gap-1.5">
             <UiChip v-for="status in statuses" :key="status" :active="picked === status" @select="picked = status">{{ t(`ui_kit.samples.status_${status}`) }}</UiChip>
             <UiChip disabled>{{ t('ui_kit.samples.disabled') }}</UiChip>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+            <UiChip v-for="option in grains" :key="option" tone="neutral" :active="grain === option" @select="grain = option">{{ t(`ui_kit.samples.grain_${option}`) }}</UiChip>
+            <UiChip tone="warning" :active="held" @select="held = !held">{{ t('ui_kit.samples.held') }}</UiChip>
         </div>
         <div class="flex flex-wrap gap-1.5">
             <UiChip tone="warning">{{ t('ui_kit.samples.held') }}</UiChip>
