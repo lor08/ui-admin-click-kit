@@ -552,7 +552,8 @@
                 "tone": "Good, bad or neutral; `purple` is what a record inherits from its parent level.",
                 "size": "`sm` inside dense tables.",
                 "dot": "A colored point before the word.",
-                "outline": "A border instead of a tinted background."
+                "outline": "A border instead of a tinted background.",
+                "solid": "A fill in the tone with words in the colour of the page: a counter that must be seen. Wins over `outline`."
             },
             "slots": {
                 "default": "The word."

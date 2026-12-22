@@ -25,4 +25,13 @@ describe('UiBadge', () => {
         expect(wrapper.classes()).not.toContain('bg-danger-surface');
         expect(wrapper.classes()).toContain('text-[11px]');
     });
+
+    it('fills itself with its tone when solid, its words and dot in the colour of the surface', () => {
+        const wrapper = mount(UiBadge, { props: { tone: 'warning', solid: true, dot: true }, slots: { default: '3' } });
+
+        expect(wrapper.classes()).toEqual(expect.arrayContaining(['bg-warning', 'text-surface']));
+        expect(wrapper.classes()).not.toContain('bg-warning-surface');
+        expect(wrapper.find('span[aria-hidden="true"]').classes()).toContain('bg-surface');
+        expect(mount(UiBadge, { props: { tone: 'danger', solid: true, outline: true } }).classes()).toContain('bg-danger');
+    });
 });

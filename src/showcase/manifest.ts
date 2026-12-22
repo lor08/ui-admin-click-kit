@@ -443,6 +443,7 @@ export const manifest: KitEntry[] = [
             { name: 'size', type: "'sm' | 'md'", default: "'md'" },
             { name: 'dot', type: 'boolean', default: 'false' },
             { name: 'outline', type: 'boolean', default: 'false' },
+            { name: 'solid', type: 'boolean', default: 'false' },
         ],
         slots: ['default'],
         events: [],

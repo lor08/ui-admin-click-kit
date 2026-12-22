@@ -20,6 +20,7 @@ const statuses: Array<[string, Tone]> = [
         <div class="flex flex-wrap gap-2"><UiBadge v-for="[key, tone] in statuses" :key="key" :tone="tone">{{ t(`ui_kit.samples.${key}`) }}</UiBadge></div>
         <div class="flex flex-wrap gap-2"><UiBadge v-for="[key, tone] in statuses" :key="key" :tone="tone" dot>{{ t(`ui_kit.samples.${key}`) }}</UiBadge></div>
         <div class="flex flex-wrap gap-2"><UiBadge v-for="[key, tone] in statuses" :key="key" :tone="tone" outline>{{ t(`ui_kit.samples.${key}`) }}</UiBadge></div>
+        <div class="flex flex-wrap gap-2"><UiBadge v-for="[key, tone] in statuses" :key="key" :tone="tone" solid>{{ t(`ui_kit.samples.${key}`) }}</UiBadge></div>
         <div class="flex flex-wrap gap-2"><UiBadge v-for="[key, tone] in statuses" :key="key" :tone="tone" size="sm" dot>{{ t(`ui_kit.samples.${key}`) }}</UiBadge></div>
     </div>
 </template>

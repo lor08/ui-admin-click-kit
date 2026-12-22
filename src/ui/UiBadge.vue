@@ -4,13 +4,16 @@ import { computed } from 'vue';
 
 /**
  * A short status word: the tone says whether it is good, bad or neutral,
- * `dot` draws the state as a colored point before the word.
+ * `dot` draws the state as a colored point before the word. `solid` fills
+ * the badge with its tone, as Click's counters that must be seen (the
+ * warnings, the failures waiting for someone).
  */
-const props = withDefaults(defineProps<{ tone?: Tone; size?: 'sm' | 'md'; dot?: boolean; outline?: boolean }>(), {
+const props = withDefaults(defineProps<{ tone?: Tone; size?: 'sm' | 'md'; dot?: boolean; outline?: boolean; solid?: boolean }>(), {
     tone: 'neutral',
     size: 'md',
     dot: false,
     outline: false,
+    solid: false,
 });
 
 const tones: Record<Tone, string> = {
@@ -43,16 +46,28 @@ const outlines: Record<Tone, string> = {
     purple: 'text-purple border-purple',
 };
 
+const solids: Record<Tone, string> = {
+    neutral: 'bg-ink-muted text-surface border-ink-muted',
+    brand: 'bg-brand-600 text-surface border-brand-600',
+    success: 'bg-success text-surface border-success',
+    warning: 'bg-warning text-surface border-warning',
+    danger: 'bg-danger text-surface border-danger',
+    info: 'bg-info text-surface border-info',
+    purple: 'bg-purple text-surface border-purple',
+};
+
+const dotsOnSolid = 'bg-surface';
+
 const classes = computed(() => [
     'inline-flex items-center gap-1.5 rounded-full border font-medium whitespace-nowrap',
     props.size === 'sm' ? 'px-1.5 py-px text-[11px]' : 'px-2 py-0.5 text-xs',
-    props.outline ? outlines[props.tone] : tones[props.tone],
+    props.solid ? solids[props.tone] : props.outline ? outlines[props.tone] : tones[props.tone],
 ]);
 </script>
 
 <template>
     <span :class="classes" :data-tone="props.tone">
-        <span v-if="props.dot" class="h-1.5 w-1.5 shrink-0 rounded-full" :class="dots[props.tone]" aria-hidden="true" />
+        <span v-if="props.dot" class="h-1.5 w-1.5 shrink-0 rounded-full" :class="props.solid ? dotsOnSolid : dots[props.tone]" aria-hidden="true" />
         <slot />
     </span>
 </template>
