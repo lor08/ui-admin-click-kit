@@ -158,6 +158,9 @@ const visibleRows = computed((): T[] => {
 
 const aligns = { left: 'text-left', right: 'text-right', center: 'text-center' } as const;
 
+/** A bold cell keeps a UiText in it at its own weight: the id or the note under a bold name, as Click's. */
+const strongCell = 'font-semibold [&_[data-test=text]]:font-normal';
+
 /** The label and the hint of a sort button stand one over the other, lined up as the column's cells. */
 const stacks = { left: 'items-start text-left', right: 'items-end text-right', center: 'items-center text-center' } as const;
 
@@ -417,7 +420,7 @@ function rowClasses(row: T): string[] {
                         v-for="(column, index) in props.columns"
                         :key="column.key"
                         class="align-top text-ink"
-                        :class="[padding, aligns[column.align ?? 'left'], column.strong ? 'font-semibold' : '', column.mono ? 'font-mono tabular-nums' : '', column.class, pinned(index, false), pinnedEnd(column, false)]"
+                        :class="[padding, aligns[column.align ?? 'left'], column.strong ? strongCell : '', column.mono ? 'font-mono tabular-nums' : '', column.class, pinned(index, false), pinnedEnd(column, false)]"
                     >
                         <slot :name="`cell-${column.key}`" :row="row">{{ cell(row, column.key) }}</slot>
                     </td>

@@ -458,7 +458,7 @@
             "purpose": "The list of a screen: columns, rows, a slot per cell, sorting, an empty state, a loading state.",
             "when": "Any list of records. With `sort` bound the parent orders the rows (the server, usually); without it the table orders what it was given.",
             "props": {
-                "columns": "The columns in order; `sortable` adds the sort button, `align` the text alignment, `class` extra classes on the cells, `pinEnd` pins a narrow column of row actions to the right edge while a wide table scrolls, `hideLabel` keeps the header for screen readers only; `hint` is a quieter second line of the header, lined up as the column's cells (a sort button's too), `strong` and `mono` put the cells in bold or in monospace with even figures.",
+                "columns": "The columns in order; `sortable` adds the sort button, `align` the text alignment, `class` extra classes on the cells, `pinEnd` pins a narrow column of row actions to the right edge while a wide table scrolls, `hideLabel` keeps the header for screen readers only; `hint` is a quieter second line of the header, lined up as the column's cells (a sort button's too), `strong` and `mono` put the cells in bold or in monospace with even figures; a UiText in a bold cell (the id under a name) keeps its own weight.",
                 "rows": "The rows, one object each.",
                 "rowKey": "The field that identifies a row.",
                 "empty": "The words when there are no rows; the kit default otherwise.",

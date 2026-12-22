@@ -4,6 +4,7 @@ import UiBadge from '../../ui/UiBadge.vue';
 import UiCheckbox from '../../ui/UiCheckbox.vue';
 import UiPagination from '../../ui/UiPagination.vue';
 import UiTable, { type UiTableColumn, type UiTableSort } from '../../ui/UiTable.vue';
+import UiText from '../../ui/UiText.vue';
 import type { Tone } from '../../ui/styles';
 import { useToast } from '../../ui/toast';
 import { useTrans } from '../words';
@@ -76,6 +77,7 @@ function reorder(from: number, to: number): void {
         keep-rows
         :row-label="(row) => row.owner"
     >
+        <template #cell-owner="{ row }">{{ row.owner }}<UiText block size="xs" mono>#{{ row.id }}</UiText></template>
         <template #cell-price="{ row }">${{ row.price }}</template>
         <template #detail="{ row }">{{ t('ui_kit.samples.table_detail', { name: row.owner }) }}</template>
     </UiTable>

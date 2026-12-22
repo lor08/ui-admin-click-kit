@@ -1,6 +1,7 @@
 import { flushPromises, mount } from '@vue/test-utils';
 import { describe, expect, it, vi } from 'vitest';
 import UiTable from '../../src/ui/UiTable.vue';
+import UiText from '../../src/ui/UiText.vue';
 
 const columns = [
     { key: 'name', label: 'Name', sortable: true },
@@ -247,6 +248,19 @@ describe('UiTable', () => {
         const upper = mount(UiTable, { props: { columns, rows, rowKey: 'id' } });
         expect(upper.get('thead').classes()).toContain('uppercase');
         expect(upper.get('[data-test="sort"]').classes()).toContain('uppercase');
+    });
+
+    it('keeps a UiText inside a bold cell at its own weight', () => {
+        const wrapper = mount(UiTable, {
+            props: { columns: [{ key: 'name', label: 'Campaign', strong: true }], rows, rowKey: 'id' },
+            slots: { 'cell-name': '<template #cell-name="{ row }">{{ row.name }}<UiText block size="xs">#{{ row.id }}</UiText></template>' },
+            global: { components: { UiText } },
+        });
+
+        const cell = wrapper.findAll('tbody td')[0]!;
+        expect(cell.text()).toBe('Bob#1');
+        expect(cell.classes()).toEqual(expect.arrayContaining(['font-semibold', '[&_[data-test=text]]:font-normal']));
+        expect(cell.get('[data-test="text"]').text()).toBe('#1');
     });
 
     it('lines the hint of a sort button up as the cells of its column', () => {
