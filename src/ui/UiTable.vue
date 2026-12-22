@@ -158,6 +158,9 @@ const visibleRows = computed((): T[] => {
 
 const aligns = { left: 'text-left', right: 'text-right', center: 'text-center' } as const;
 
+/** The label and the hint of a sort button stand one over the other, lined up as the column's cells. */
+const stacks = { left: 'items-start text-left', right: 'items-end text-right', center: 'items-center text-center' } as const;
+
 function ariaSort(column: UiTableColumn): 'ascending' | 'descending' | 'none' | undefined {
     if (!column.sortable) {
         return undefined;
@@ -328,7 +331,7 @@ function rowClasses(row: T): string[] {
                             data-test="sort"
                             @click="toggle(column)"
                         >
-                            <span :class="column.hint ? 'flex flex-col items-start text-left' : ''">
+                            <span :class="column.hint ? ['flex flex-col', stacks[column.align ?? 'left']] : ''">
                                 <slot :name="`header-${column.key}`" :column="column">{{ column.label }}</slot>
                                 <span v-if="column.hint" class="text-[11px] font-normal normal-case tracking-normal text-ink-muted" data-test="header-hint">{{ column.hint }}</span>
                             </span>

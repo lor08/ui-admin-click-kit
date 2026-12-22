@@ -249,6 +249,25 @@ describe('UiTable', () => {
         expect(upper.get('[data-test="sort"]').classes()).toContain('uppercase');
     });
 
+    it('lines the hint of a sort button up as the cells of its column', () => {
+        const wrapper = mount(UiTable, {
+            props: {
+                columns: [
+                    { key: 'name', label: 'Campaign', hint: 'name', sortable: true },
+                    { key: 'calls', label: 'Cost per CA', hint: 'spend÷quality', sortable: true, align: 'right' as const },
+                    { key: 'email', label: 'Share', hint: '%', sortable: true, align: 'center' as const },
+                ],
+                rows,
+                rowKey: 'id',
+            },
+        });
+
+        const stacks = wrapper.findAll('[data-test="header-hint"]').map((hint) => hint.element.parentElement!.className);
+        expect(stacks[0]).toContain('items-start text-left');
+        expect(stacks[1]).toContain('items-end text-right');
+        expect(stacks[2]).toContain('items-center text-center');
+    });
+
     it('says it is loading in one row of words, and keeps the rows dimmed under it when asked', () => {
         const replaced = mount(UiTable, { props: { columns, rows, rowKey: 'id', loading: true, loadingText: 'Loading…' } });
         expect(replaced.findAll('[data-test="loading"]').map((row) => row.text())).toEqual(['Loading…']);
