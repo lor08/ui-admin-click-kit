@@ -1035,7 +1035,7 @@
             "purpose": "Where the reader is: every crumb but the last is a link.",
             "when": "Inside UiPageHeader through its `breadcrumbs` prop; on its own only where there is no header.",
             "props": {
-                "items": "The crumbs in order; the last one has no `href`; `key` names the slot drawn after a crumb."
+                "items": "The crumbs in order; the last one has no `href`; `key` names the slot drawn after a crumb; `maxWidth` (a CSS length, \"280px\") cuts a long label with an ellipsis and shows it whole on hover, as Click's crumbs of a cabinet, a campaign and an ad group (220 to 280px)."
             },
             "slots": {
                 "crumb_key": "Right after the crumb whose `key` is `key`, with `item` and `current`: a picker beside the crumb (a UiDropdown)."
@@ -1919,6 +1919,9 @@
         "view": "View",
         "view_board": "Board",
         "view_list": "List",
-        "conflict_account": "Number in account #4821 (Seattle, main)"
+        "conflict_account": "Number in account #4821 (Seattle, main)",
+        "crumb_google": "Google Ads",
+        "crumb_cabinet": "Appl Repair Cities — Los Angeles, Orange County and Inland Empire",
+        "crumb_campaign": "Woodland Hills · Appliance repair · Search · Exact and phrase"
     }
 }

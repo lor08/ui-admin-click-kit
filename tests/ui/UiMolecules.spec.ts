@@ -69,6 +69,23 @@ describe('UiBreadcrumbs and UiPageHeader', () => {
         expect(wrapper.get('[aria-current="page"]').text()).toBe('Merge');
     });
 
+    it('cuts a crumb at its maximum width and keeps the whole label on hover', () => {
+        const long = 'Appl Repair Cities — Los Angeles, Orange County and Inland Empire';
+        const wrapper = mount(UiBreadcrumbs, { props: { items: [{ label: 'Google Ads', href: '/google' }, { label: long, href: '/google/36', maxWidth: '280px' }, { label: 'Woodland Hills', maxWidth: '260px' }] } });
+
+        const cabinet = wrapper.findAll('a')[1]!;
+        expect(cabinet.classes()).toEqual(expect.arrayContaining(['truncate', 'rounded']));
+        expect(cabinet.attributes('style')).toBe('max-width: 280px;');
+        expect(cabinet.attributes('title')).toBe(long);
+        expect(wrapper.get('[aria-current="page"]').attributes('style')).toBe('max-width: 260px;');
+        expect(wrapper.get('[aria-current="page"]').classes()).toEqual(expect.arrayContaining(['truncate', 'text-ink']));
+
+        const plain = wrapper.findAll('a')[0]!;
+        expect(plain.classes()).not.toContain('truncate');
+        expect(plain.attributes('style')).toBeUndefined();
+        expect(plain.attributes('title')).toBeUndefined();
+    });
+
     it('puts the page slot of a crumb key right after that crumb, in the header too', () => {
         const items = [{ label: 'Google Ads', href: '/google' }, { label: 'Appl Repair Cities', href: '/google/36', key: 'cabinet' }, { label: 'Woodland Hills', key: 'campaign' }];
         const crumbs = mount(UiBreadcrumbs, {

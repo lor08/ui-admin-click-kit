@@ -946,10 +946,11 @@ toast.push({ tone: 'info', title: t('imports.started'), timeout: 0 });`,
     {
         name: 'UiBreadcrumbs',
         group: 'navigation',
-        props: [{ name: 'items', type: '{ label: string; href?: string; key?: string }[]' }],
+        props: [{ name: 'items', type: '{ label: string; href?: string; key?: string; maxWidth?: string }[]' }],
         slots: ['crumb-<key>'],
         events: [],
-        snippet: `<UiBreadcrumbs :items="[{ label: t('projects.title'), href: '/projects' }, { label: project.name }]" />`,
+        snippet: `<UiBreadcrumbs :items="[{ label: t('projects.title'), href: '/projects' }, { label: project.name }]" />
+<UiBreadcrumbs :items="[{ label: 'Google Ads', href: '/google' }, { label: account.name, href: accountHref, maxWidth: '280px' }, { label: campaign.name, maxWidth: '260px' }]" />`,
     },
     {
         name: 'UiChip',
