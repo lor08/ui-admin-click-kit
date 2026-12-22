@@ -25,4 +25,16 @@ describe('UiText', () => {
         expect(wrapper.classes()).toContain(colour);
         expect(wrapper.classes()).not.toContain('text-ink-muted');
     });
+
+    it('puts a sign before the words in their colour, and none by default', () => {
+        const note = mount(UiText, { props: { block: true, icon: 'info' }, slots: { default: 'Applies at once.' } });
+        const sign = note.get('svg[data-icon="info"]');
+        expect(sign.attributes('aria-hidden')).toBe('true');
+        expect(note.element.firstElementChild).toBe(sign.element);
+        expect(note.classes()).toContain('text-ink-muted');
+        expect(note.text()).toBe('Applies at once.');
+
+        expect(mount(UiText, { props: { tone: 'warning', icon: 'warning' } }).find('svg[data-icon="warning"]').exists()).toBe(true);
+        expect(mount(UiText, { slots: { default: 'never' } }).find('svg').exists()).toBe(false);
+    });
 });

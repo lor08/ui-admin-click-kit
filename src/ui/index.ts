@@ -115,7 +115,7 @@ export type { UiSelectGroup, UiSelectOption } from './UiSelect.vue';
 export type { UiTabNavItem } from './UiTabNav.vue';
 export type { UiTableColumn, UiTableSort } from './UiTable.vue';
 export type { UiTab } from './UiTabs.vue';
-export type { TextTone } from './UiText.vue';
+export type { TextIcon, TextTone } from './UiText.vue';
 export * from './attrs';
 export * from './chart';
 export * from './clipboard';

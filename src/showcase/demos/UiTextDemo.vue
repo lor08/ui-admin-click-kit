@@ -16,5 +16,7 @@ const t = useTrans();
             <UiText tone="danger">{{ t('ui_kit.samples.text_down') }}</UiText>
         </p>
         <UiText block>{{ t('ui_kit.samples.roles_hint') }}</UiText>
+        <UiText block size="xs" icon="info">{{ t('ui_kit.samples.note_applies_now') }}</UiText>
+        <UiText block tone="warning" icon="warning">{{ t('ui_kit.samples.text_held') }}</UiText>
     </div>
 </template>

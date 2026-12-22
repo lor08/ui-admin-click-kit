@@ -592,7 +592,8 @@
                 "size": "Small or extra small.",
                 "mono": "Monospace, for a name from the code.",
                 "block": "A paragraph of its own instead of an inline run.",
-                "lines": "Keeps the line breaks of the text, as notes or a message are typed."
+                "lines": "Keeps the line breaks of the text, as notes or a message are typed.",
+                "icon": "A sign before the words, in their colour: `info` for Click's \"ⓘ\" before a note (a change that applies at once), `warning`, `success` or `danger` for a note of that kind."
             },
             "slots": {
                 "default": "The text."
@@ -1893,6 +1894,7 @@
         "combo_count": "CA",
         "combo_today": "today",
         "combo_start": "H-12 start",
-        "combo_end": "end"
+        "combo_end": "end",
+        "note_applies_now": "The change applies at once in the ad account. It can be undone only by hand there."
     }
 }
