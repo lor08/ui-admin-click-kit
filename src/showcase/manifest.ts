@@ -524,12 +524,14 @@ export const manifest: KitEntry[] = [
             { name: 'mono', type: 'boolean', default: 'false' },
             { name: 'block', type: 'boolean', default: 'false' },
             { name: 'lines', type: 'boolean', default: 'false' },
+            { name: 'nowrap', type: 'boolean', default: 'false' },
             { name: 'icon', type: "'info' | 'warning' | 'success' | 'danger' | null", default: 'null' },
         ],
         slots: ['default'],
         events: [],
         snippet: `<UiText v-if="row.roles.length === 0" tone="subtle">{{ t('people.no_roles') }}</UiText>
-<UiText block icon="info">{{ t('geo.confirm.applies_now') }}</UiText>`,
+<UiText block icon="info">{{ t('geo.confirm.applies_now') }}</UiText>
+<UiText mono nowrap>{{ row.phone_display }}</UiText>`,
     },
     {
         name: 'UiAvatar',

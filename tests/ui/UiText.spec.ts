@@ -37,4 +37,14 @@ describe('UiText', () => {
         expect(mount(UiText, { props: { tone: 'warning', icon: 'warning' } }).find('svg[data-icon="warning"]').exists()).toBe(true);
         expect(mount(UiText, { slots: { default: 'never' } }).find('svg').exists()).toBe(false);
     });
+
+    it('keeps a run on one line when nowrap, a mono one too, which otherwise breaks anywhere', () => {
+        const phone = mount(UiText, { props: { mono: true, nowrap: true }, slots: { default: '+1 (415) 555-0170' } });
+        expect(phone.classes()).toEqual(expect.arrayContaining(['font-mono', 'whitespace-nowrap']));
+        expect(phone.classes()).not.toContain('[overflow-wrap:anywhere]');
+        expect(phone.text()).toBe('+1 (415) 555-0170');
+
+        expect(mount(UiText, { props: { mono: true } }).classes()).not.toContain('whitespace-nowrap');
+        expect(mount(UiText, { props: { nowrap: true, lines: true } }).classes()).not.toContain('whitespace-pre-line');
+    });
 });

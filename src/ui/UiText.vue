@@ -11,14 +11,17 @@ export type TextIcon = 'info' | 'warning' | 'success' | 'danger';
  * it is a line of its own; the kit owns the colours and the font. The
  * status tones are Click's coloured words: a delta that is good or bad, a
  * piece of a KPI line, an error under a box. `icon` puts a sign before
- * the words in their own colour, as Click's "ⓘ" before a note.
+ * the words in their own colour, as Click's "ⓘ" before a note. A mono
+ * run breaks anywhere so a long id cannot widen its column; `nowrap`
+ * keeps any run on one line instead, as Click's phone number in a cell.
  */
-const props = withDefaults(defineProps<{ tone?: TextTone; size?: 'sm' | 'xs'; mono?: boolean; block?: boolean; lines?: boolean; icon?: TextIcon | null }>(), {
+const props = withDefaults(defineProps<{ tone?: TextTone; size?: 'sm' | 'xs'; mono?: boolean; block?: boolean; lines?: boolean; nowrap?: boolean; icon?: TextIcon | null }>(), {
     tone: 'muted',
     size: 'sm',
     mono: false,
     block: false,
     lines: false,
+    nowrap: false,
     icon: null,
 });
 
@@ -34,7 +37,7 @@ const tones: Record<TextTone, string> = {
 
 const icons = { info: Info, warning: TriangleAlert, success: CircleCheck, danger: CircleX } as const;
 
-const classes = computed(() => [tones[props.tone], props.size === 'xs' ? 'text-xs' : 'text-sm', props.mono ? 'font-mono [overflow-wrap:anywhere]' : '', props.lines ? 'whitespace-pre-line' : '']);
+const classes = computed(() => [tones[props.tone], props.size === 'xs' ? 'text-xs' : 'text-sm', props.mono ? 'font-mono' : '', props.nowrap ? 'whitespace-nowrap' : props.mono ? '[overflow-wrap:anywhere]' : '', props.lines && !props.nowrap ? 'whitespace-pre-line' : '']);
 </script>
 
 <template>

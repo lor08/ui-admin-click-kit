@@ -597,7 +597,8 @@
                 "mono": "Monospace, for a name from the code.",
                 "block": "A paragraph of its own instead of an inline run.",
                 "lines": "Keeps the line breaks of the text, as notes or a message are typed.",
-                "icon": "A sign before the words, in their colour: `info` for Click's \"ⓘ\" before a note (a change that applies at once), `warning`, `success` or `danger` for a note of that kind."
+                "icon": "A sign before the words, in their colour: `info` for Click's \"ⓘ\" before a note (a change that applies at once), `warning`, `success` or `danger` for a note of that kind.",
+                "nowrap": "The run stays on one line: a phone number or a date in a cell, as Click prints them. Without it a mono run breaks anywhere, so a long id cannot widen its column. Wins over `lines`."
             },
             "slots": {
                 "default": "The text."
