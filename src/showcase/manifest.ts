@@ -149,7 +149,7 @@ export const manifest: KitEntry[] = [
         group: 'general',
         props: [
             vModel('string'),
-            { name: 'options', type: '{ value: string; label: string; disabled?: boolean }[]' },
+            { name: 'options', type: '({ value: string; label: string; disabled?: boolean } | { label: string; options: { value: string; label: string; disabled?: boolean }[] })[]' },
             ...field,
             { name: 'placeholder', type: 'string', default: 'undefined' },
             { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'" },

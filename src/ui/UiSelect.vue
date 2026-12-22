@@ -11,11 +11,20 @@ export interface UiSelectOption {
     disabled?: boolean;
 }
 
-/** A native select over a fixed list of options; with a `label` it is the whole field, like UiInput. */
+/** Options under a caption that cannot be picked itself (Click's outcome filter: the options of each group). */
+export interface UiSelectGroup {
+    label: string;
+    options: UiSelectOption[];
+}
+
+/**
+ * A native select over a fixed list of options; with a `label` it is the
+ * whole field, like UiInput. An item with `options` is a group.
+ */
 const props = withDefaults(
     defineProps<{
         modelValue: string;
-        options: UiSelectOption[];
+        options: (UiSelectOption | UiSelectGroup)[];
         label?: string;
         hint?: string | null;
         error?: string | null;
@@ -46,6 +55,8 @@ const props = withDefaults(
 
 const emit = defineEmits<{ 'update:modelValue': [value: string] }>();
 
+const isGroup = (item: UiSelectOption | UiSelectGroup): item is UiSelectGroup => 'options' in item;
+
 defineOptions({ inheritAttrs: false });
 
 const { root: rootAttrs, control: controlAttrs } = splitAttrs(useAttrs());
@@ -67,7 +78,12 @@ const { root: rootAttrs, control: controlAttrs } = splitAttrs(useAttrs());
                 @change="emit('update:modelValue', ($event.target as HTMLSelectElement).value)"
             >
                 <option v-if="props.placeholder !== undefined" value="">{{ props.placeholder }}</option>
-                <option v-for="option in props.options" :key="option.value" :value="option.value" :disabled="option.disabled">{{ option.label }}</option>
+                <template v-for="item in props.options" :key="isGroup(item) ? `group:${item.label}` : item.value">
+                    <optgroup v-if="isGroup(item)" :label="item.label">
+                        <option v-for="option in item.options" :key="option.value" :value="option.value" :disabled="option.disabled">{{ option.label }}</option>
+                    </optgroup>
+                    <option v-else :value="item.value" :disabled="item.disabled">{{ item.label }}</option>
+                </template>
             </select>
             <ChevronDown class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" aria-hidden="true" />
         </div>

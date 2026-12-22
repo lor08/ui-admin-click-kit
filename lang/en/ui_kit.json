@@ -217,7 +217,7 @@
             "when": "One choice out of a known list (status, team, plan). Up to a few dozen options; a search over many records is a UiSearchInput with its own results.",
             "props": {
                 "modelValue": "The value of the chosen option; bind with v-model. An empty string is the placeholder.",
-                "options": "The options in order; `disabled` greys one out.",
+                "options": "The options in order; `disabled` greys one out, an item with `options` is a group under its caption.",
                 "label": "The caption above the control; given, the control is the whole field.",
                 "hint": "A line under the control; hidden while there is an error.",
                 "error": "The validation message.",
@@ -1795,6 +1795,10 @@
         "text_held": "3 held",
         "text_down": "−$40 (−4%)",
         "select_row": "Select row 12",
-        "copy_link_of": "Copy the link of :name"
+        "copy_link_of": "Copy the link of :name",
+        "outcome": "Outcome",
+        "any_outcome": "Any outcome",
+        "outcome_billable": "Billable",
+        "outcome_not_billable": "Not billable"
     }
 }

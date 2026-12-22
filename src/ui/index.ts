@@ -107,7 +107,7 @@ export type { UiChipOption } from './UiChipGroup.vue';
 export type { UiComboboxOption } from './UiCombobox.vue';
 export type { UiDescription } from './UiDescriptionList.vue';
 export type { UiRadioOption } from './UiRadioGroup.vue';
-export type { UiSelectOption } from './UiSelect.vue';
+export type { UiSelectGroup, UiSelectOption } from './UiSelect.vue';
 export type { UiTabNavItem } from './UiTabNav.vue';
 export type { UiTableColumn, UiTableSort } from './UiTable.vue';
 export type { UiTab } from './UiTabs.vue';
