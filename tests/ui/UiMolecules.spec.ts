@@ -69,6 +69,29 @@ describe('UiBreadcrumbs and UiPageHeader', () => {
         expect(wrapper.get('[aria-current="page"]').text()).toBe('Merge');
     });
 
+    it('puts the page slot of a crumb key right after that crumb, in the header too', () => {
+        const items = [{ label: 'Google Ads', href: '/google' }, { label: 'Appl Repair Cities', href: '/google/36', key: 'cabinet' }, { label: 'Woodland Hills', key: 'campaign' }];
+        const crumbs = mount(UiBreadcrumbs, {
+            props: { items },
+            slots: { 'crumb-cabinet': '<template #crumb-cabinet="{ item, current }"><button data-test="picker">{{ item.label }} ▾ {{ current }}</button></template>' },
+        });
+
+        const cabinet = crumbs.findAll('li')[1]!;
+        expect(cabinet.get('a').attributes('href')).toBe('/google/36');
+        expect(cabinet.get('a').element.nextElementSibling).toBe(cabinet.get('[data-test="picker"]').element);
+        expect(cabinet.get('[data-test="picker"]').text()).toBe('Appl Repair Cities ▾ false');
+        expect(crumbs.findAll('[data-test="picker"]')).toHaveLength(1);
+        expect(crumbs.get('[aria-current="page"]').text()).toBe('Woodland Hills');
+
+        const header = mount(UiPageHeader, {
+            props: { title: 'Woodland Hills', breadcrumbs: items },
+            slots: { 'crumb-campaign': '<template #crumb-campaign="{ item, current }"><span data-test="campaign-picker">{{ item.label }} {{ current }}</span></template>' },
+        });
+        expect(header.get('[data-test="campaign-picker"]').text()).toBe('Woodland Hills true');
+        expect(header.get('[data-test="campaign-picker"]').element.previousElementSibling?.getAttribute('aria-current')).toBe('page');
+        expect(header.findAll('[data-test="breadcrumbs"] a').map((a) => a.attributes('href'))).toEqual(['/google', '/google/36']);
+    });
+
     it('puts the title, the lead, the crumbs and the actions at the top of a page', () => {
         const wrapper = mount(UiPageHeader, {
             props: { title: 'Jane Doe', lead: 'Member since May', breadcrumbs: [{ label: 'People', href: '/people' }, { label: 'Jane Doe' }] },

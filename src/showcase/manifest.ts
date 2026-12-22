@@ -862,8 +862,8 @@ toast.push({ tone: 'info', title: t('imports.started'), timeout: 0 });`,
     {
         name: 'UiPageHeader',
         group: 'navigation',
-        props: [{ name: 'title', type: 'string' }, { name: 'lead', type: 'string | null', default: 'null' }, { name: 'breadcrumbs', type: '{ label: string; href?: string }[]', default: '[]' }],
-        slots: ['actions', 'meta', 'default'],
+        props: [{ name: 'title', type: 'string' }, { name: 'lead', type: 'string | null', default: 'null' }, { name: 'breadcrumbs', type: '{ label: string; href?: string; key?: string }[]', default: '[]' }],
+        slots: ['actions', 'meta', 'crumb-<key>', 'default'],
         events: [],
         snippet: `<UiPageHeader :title="project.name" :lead="t('projects.lead')" :breadcrumbs="[{ label: t('projects.title'), href: '/projects' }, { label: project.name }]">
     <template #actions><UiButton :href="\`/projects/\${project.id}/edit\`">{{ t('projects.edit') }}</UiButton></template>
@@ -872,8 +872,8 @@ toast.push({ tone: 'info', title: t('imports.started'), timeout: 0 });`,
     {
         name: 'UiBreadcrumbs',
         group: 'navigation',
-        props: [{ name: 'items', type: '{ label: string; href?: string }[]' }],
-        slots: [],
+        props: [{ name: 'items', type: '{ label: string; href?: string; key?: string }[]' }],
+        slots: ['crumb-<key>'],
         events: [],
         snippet: `<UiBreadcrumbs :items="[{ label: t('projects.title'), href: '/projects' }, { label: project.name }]" />`,
     },
@@ -991,13 +991,30 @@ toast.push({ tone: 'info', title: t('imports.started'), timeout: 0 });`,
         partOf: 'UiAppShell',
         props: [
             { name: 'label', type: 'string' },
-            { name: 'icon', type: 'Component' },
+            { name: 'icon', type: 'Component | null', default: 'null' },
             { name: 'href', type: 'string', default: 'undefined' },
             { name: 'activePrefix', type: 'string', default: 'undefined' },
         ],
         slots: [],
         events: ['click'],
         snippet: `<UiNavItem :label="t('nav.projects')" :icon="FolderOpen" href="/projects" active-prefix="/projects" />`,
+    },
+    {
+        name: 'UiNavGroup',
+        group: 'layout',
+        partOf: 'UiAppShell',
+        props: [
+            { name: 'label', type: 'string' },
+            { name: 'icon', type: 'Component | null', default: 'null' },
+            { name: 'activePrefixes', type: 'string[]', default: '[]' },
+            { name: 'defaultOpen', type: 'boolean', default: 'false' },
+        ],
+        slots: ['default'],
+        events: [],
+        snippet: `<UiNavGroup :label="t('nav.google_ads')" :icon="Megaphone" :active-prefixes="['/google-ads-overview', '/google-ads-geo']">
+    <UiNavItem :label="t('nav.google_ads_overview')" :icon="LayoutDashboard" href="/google-ads-overview" active-prefix="/google-ads-overview" />
+    <UiNavItem :label="t('nav.google_ads_geo')" :icon="Map" href="/google-ads-geo" active-prefix="/google-ads-geo" />
+</UiNavGroup>`,
     },
     {
         name: 'UiSidebarIdentity',

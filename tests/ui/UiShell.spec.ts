@@ -4,6 +4,7 @@ import { h, nextTick, ref } from 'vue';
 import UiAppShell from '../../src/ui/UiAppShell.vue';
 import UiAudioPlayer from '../../src/ui/UiAudioPlayer.vue';
 import UiAuthFrame from '../../src/ui/UiAuthFrame.vue';
+import UiNavGroup from '../../src/ui/UiNavGroup.vue';
 import UiNavItem from '../../src/ui/UiNavItem.vue';
 import UiSidebarIdentity from '../../src/ui/UiSidebarIdentity.vue';
 import UiSidebarSelect from '../../src/ui/UiSidebarSelect.vue';
@@ -38,6 +39,54 @@ describe('UiNavItem', () => {
         expect(wrapper.element.tagName).toBe('BUTTON');
         await wrapper.trigger('click');
         expect(wrapper.emitted('click')).toHaveLength(1);
+    });
+});
+
+describe('UiNavGroup', () => {
+    it('opens by itself and lights up while the path is under it, and opens and closes on its heading', async () => {
+        const path = ref('/google-ads-overview');
+        configureUiKit({ currentPath: () => path.value });
+        const wrapper = mount({
+            components: { UiNavGroup, UiNavItem },
+            setup: () => ({ Icon }),
+            template: `
+                <UiNavGroup label="Google Ads" :icon="Icon" :active-prefixes="['/google-ads-overview', '/google-ads-geo']">
+                    <UiNavItem label="Overview" href="/google-ads-overview" active-prefix="/google-ads-overview" />
+                    <UiNavItem label="Geo report" :icon="Icon" href="/google-ads-geo" active-prefix="/google-ads-geo" />
+                </UiNavGroup>`,
+        });
+        await flushPromises();
+        const trigger = wrapper.get('[data-test="nav-group-trigger"]');
+
+        expect(trigger.text()).toBe('Google Ads');
+        expect(trigger.attributes('aria-expanded')).toBe('true');
+        expect(trigger.attributes('data-within')).toBe('true');
+        const items = wrapper.get('[data-test="nav-group-items"]');
+        expect(items.attributes('role')).toBe('group');
+        expect(items.attributes('aria-label')).toBe('Google Ads');
+        expect(items.findAll('a').map((a) => [a.text(), a.attributes('aria-current') ?? null])).toEqual([['Overview', 'page'], ['Geo report', null]]);
+        expect(items.findAll('a')[0]?.find('svg').exists()).toBe(false);
+
+        await trigger.trigger('click');
+        await flushPromises();
+        expect(trigger.attributes('aria-expanded')).toBe('false');
+        expect(wrapper.get('[data-test="nav-group-items"]').attributes('hidden')).toBeDefined();
+        expect(wrapper.find('a').exists()).toBe(false);
+    });
+
+    it('stays closed and quiet elsewhere until the path comes under it', async () => {
+        const path = ref('/meta-dashboard');
+        configureUiKit({ currentPath: () => path.value });
+        const wrapper = mount(UiNavGroup, { props: { label: 'Google Ads', activePrefixes: ['/google-ads-geo'] }, slots: { default: '<a href="/google-ads-geo">Geo</a>' } });
+        const trigger = wrapper.get('[data-test="nav-group-trigger"]');
+
+        expect(trigger.attributes('aria-expanded')).toBe('false');
+        expect(trigger.attributes('data-within')).toBeUndefined();
+
+        path.value = '/google-ads-geo/map';
+        await flushPromises();
+        expect(trigger.attributes('aria-expanded')).toBe('true');
+        expect(wrapper.get('[data-test="nav-group-items"] a').text()).toBe('Geo');
     });
 });
 

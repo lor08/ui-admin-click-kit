@@ -71,6 +71,7 @@ export { default as UiMap } from './UiMap.vue';
 export { default as UiMediaFile } from './UiMediaFile.vue';
 export { default as UiModal } from './UiModal.vue';
 export { default as UiMultiSelect } from './UiMultiSelect.vue';
+export { default as UiNavGroup } from './UiNavGroup.vue';
 export { default as UiNavItem } from './UiNavItem.vue';
 export { default as UiPageHeader } from './UiPageHeader.vue';
 export { default as UiPagination } from './UiPagination.vue';

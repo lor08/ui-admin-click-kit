@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import UiAppShell from '../../ui/UiAppShell.vue';
 import UiCard from '../../ui/UiCard.vue';
+import UiNavGroup from '../../ui/UiNavGroup.vue';
 import UiNavItem from '../../ui/UiNavItem.vue';
 import UiSidebarIdentity from '../../ui/UiSidebarIdentity.vue';
 import UiSidebarSelect from '../../ui/UiSidebarSelect.vue';
 import { useToast } from '../../ui/toast';
 import { kitPath } from '../../ui/kit';
 import { useTrans } from '../words';
-import { FileText, LayoutDashboard, ListTodo, LogOut } from '@lucide/vue';
+import { FileText, FolderOpen, LayoutDashboard, ListTodo, LogOut } from '@lucide/vue';
 import { ref } from 'vue';
 
 const t = useTrans();
@@ -27,7 +28,10 @@ const languages = [
             <template #nav>
                 <UiNavItem :label="t('ui_kit.samples.tab_nav_overview')" :icon="LayoutDashboard" :href="here" :active-prefix="here" />
                 <UiNavItem :label="t('ui_kit.samples.tab_nav_tasks')" :icon="ListTodo" @click="toast.info(t('ui_kit.samples.tab_nav_tasks'))" />
-                <UiNavItem :label="t('ui_kit.samples.tab_nav_files')" :icon="FileText" @click="toast.info(t('ui_kit.samples.tab_nav_files'))" />
+                <UiNavGroup :label="t('ui_kit.samples.nav_group')" :icon="FolderOpen">
+                    <UiNavItem :label="t('ui_kit.samples.tab_nav_files')" :icon="FileText" @click="toast.info(t('ui_kit.samples.tab_nav_files'))" />
+                    <UiNavItem :label="t('ui_kit.samples.tab_nav_tasks')" @click="toast.info(t('ui_kit.samples.tab_nav_tasks'))" />
+                </UiNavGroup>
             </template>
             <template #footer="{ closeMenu }">
                 <UiSidebarIdentity name="Jane Doe" :caption="t('ui_kit.samples.role_admin')" />
