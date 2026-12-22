@@ -258,7 +258,7 @@
             "when": "A pick that the reader makes by eye from a dozen or two short names, as the request guide picks a type, a problem and a brand. Picking the chosen chip again clears it. A few options with descriptions are a UiRadioGroup; a long list is a UiSelect.",
             "props": {
                 "modelValue": "The value of the chosen chip, or null; bind with v-model.",
-                "options": "The chips; `disabled` greys one out (a problem that does not fit the type), `tone` paints one in its own tone over the group's (Click's \"No property\" in amber among the grey properties).",
+                "options": "The chips; `disabled` greys one out (a problem that does not fit the type), `tone` paints one in its own tone over the group's, `warn` keeps one like its neighbours until it is chosen and then fills it pale amber (Click's \"No property\" among the grey properties).",
                 "label": "The legend of the row.",
                 "hint": "A line under the row.",
                 "error": "One message for the whole row; wins over the hint.",
@@ -1053,7 +1053,8 @@
                 "active": "The current one: filled in its tone, or in brand when the chip has no tone.",
                 "mono": "Monospace text, for a code name.",
                 "disabled": "Shown, not clickable (button only).",
-                "tone": "The colour of the chip: a state among neutral chips. Once active the chip is filled in it, as Click's chosen grain (`neutral`: grey with bold words) or a chosen warning (solid amber); without a tone an active chip is brand."
+                "tone": "The colour of the chip: a state among neutral chips. Once active the chip is filled in it, as Click's chosen grain (`neutral`: grey with bold words) or a chosen warning (solid amber); without a tone an active chip is brand.",
+                "warn": "Click's `is-warn` segment: the chip looks like its neighbours until it is active, then it is a pale amber fill with dark amber bold words over its tone's fill, as \"No property\" among a cabinet's properties."
             },
             "slots": {
                 "default": "The word."

@@ -11,6 +11,8 @@ export interface UiChipOption {
     disabled?: boolean;
     /** The tone of this chip, over the group's: one state among plain choices. */
     tone?: Tone;
+    /** Looks like the others until chosen, then a pale amber fill with dark amber bold words: Click's `is-warn` segment. */
+    warn?: boolean;
 }
 
 /**
@@ -19,8 +21,9 @@ export interface UiChipOption {
  * is `mandatory`. `tone` is the tone of every chip, as UiChip's: Click's
  * grain of a chart (days, weeks, months) is a row of neutral chips whose
  * chosen one is a grey fill with bold words. An option's own `tone` wins
- * over the group's, as Click's "No property" in amber among the grey
- * properties of a cabinet.
+ * over the group's; an option's `warn` keeps it like its neighbours
+ * until it is chosen and then fills it pale amber, as Click's "No
+ * property" among the grey properties of a cabinet.
  */
 const props = withDefaults(
     defineProps<{
@@ -62,6 +65,7 @@ function pick(value: string): void {
                 :active="option.value === props.modelValue"
                 :disabled="props.disabled || option.disabled"
                 :tone="option.tone ?? props.tone"
+                :warn="option.warn"
                 :data-value="option.value"
                 @select="pick(option.value)"
             >

@@ -18,7 +18,7 @@ const properties: UiChipOption[] = [
     { value: 'all', label: t('ui_kit.samples.chip_property_all') },
     { value: 'seattle', label: t('ui_kit.samples.chip_property_seattle') },
     { value: 'tacoma', label: t('ui_kit.samples.chip_property_tacoma') },
-    { value: 'unmapped', label: t('ui_kit.samples.chip_property_none'), tone: 'warning' },
+    { value: 'unmapped', label: t('ui_kit.samples.chip_property_none'), warn: true },
 ];
 </script>
 

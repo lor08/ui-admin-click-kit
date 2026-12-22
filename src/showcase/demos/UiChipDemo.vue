@@ -9,6 +9,7 @@ const statuses = ['draft', 'sent', 'active'];
 const grain = ref('week');
 const grains = ['week', 'month', 'day'];
 const held = ref(true);
+const unmapped = ref(false);
 </script>
 
 <template>
@@ -20,6 +21,7 @@ const held = ref(true);
         <div class="flex flex-wrap gap-1.5">
             <UiChip v-for="option in grains" :key="option" tone="neutral" :active="grain === option" @select="grain = option">{{ t(`ui_kit.samples.grain_${option}`) }}</UiChip>
             <UiChip tone="warning" :active="held" @select="held = !held">{{ t('ui_kit.samples.held') }}</UiChip>
+            <UiChip tone="neutral" warn :active="unmapped" @select="unmapped = !unmapped">{{ t('ui_kit.samples.chip_property_none') }}</UiChip>
         </div>
         <div class="flex flex-wrap gap-1.5">
             <UiChip tone="warning">{{ t('ui_kit.samples.held') }}</UiChip>

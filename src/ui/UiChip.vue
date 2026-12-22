@@ -12,14 +12,17 @@ import { computed } from 'vue';
  * neutral ones, and an active chip with a tone is filled in it: Click's
  * chosen grain or metric is a grey fill with bold words, a chosen
  * warning a solid amber one. An active chip without a tone keeps the
- * brand fill.
+ * brand fill. `warn` is Click's `is-warn` segment: the chip looks like its
+ * neighbours until it is chosen, then it is a pale amber fill with dark
+ * amber bold words, as "No property" among a cabinet's properties.
  */
-const props = withDefaults(defineProps<{ href?: string; active?: boolean; mono?: boolean; disabled?: boolean; tone?: Tone }>(), {
+const props = withDefaults(defineProps<{ href?: string; active?: boolean; mono?: boolean; disabled?: boolean; tone?: Tone; warn?: boolean }>(), {
     href: undefined,
     active: false,
     mono: false,
     disabled: false,
     tone: undefined,
+    warn: false,
 });
 
 const tones: Record<Tone, string> = {
@@ -42,13 +45,15 @@ const fills: Record<Tone, string> = {
     purple: 'border-purple bg-purple text-surface',
 };
 
+const warnFill = 'border-warning-fill/50 bg-warning-subtle font-semibold text-on-warning-subtle';
+
 const emit = defineEmits<{ select: [] }>();
 
 const classes = computed(() => [
     'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium whitespace-nowrap transition-colors',
     'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600',
     props.mono ? 'font-mono' : '',
-    props.active ? fills[props.tone ?? 'brand'] : tones[props.tone ?? 'neutral'],
+    props.active ? (props.warn ? warnFill : fills[props.tone ?? 'brand']) : tones[props.tone ?? 'neutral'],
     props.disabled ? 'cursor-not-allowed opacity-50' : '',
 ]);
 

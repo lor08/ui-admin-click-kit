@@ -40,6 +40,17 @@ describe('UiChip', () => {
         expect(mount(UiChip, { props: { tone: 'neutral' } }).classes()).toEqual(expect.arrayContaining(['bg-surface', 'text-ink-muted']));
     });
 
+    it("looks like its neighbours until active with warn, then a pale amber fill with dark amber bold words, as Click's is-warn", () => {
+        const idle = mount(UiChip, { props: { tone: 'neutral', warn: true }, slots: { default: 'No property' } });
+        expect(idle.classes()).toEqual(mount(UiChip, { props: { tone: 'neutral' } }).classes());
+
+        const picked = mount(UiChip, { props: { tone: 'neutral', warn: true, active: true }, slots: { default: 'No property' } });
+        expect(picked.classes()).toEqual(expect.arrayContaining(['bg-warning-subtle', 'border-warning-fill/50', 'text-on-warning-subtle', 'font-semibold']));
+        expect(picked.classes()).not.toContain('bg-line');
+        expect(picked.classes()).not.toContain('bg-warning');
+        expect(picked.attributes('aria-pressed')).toBe('true');
+    });
+
     it("is the app's link with an href and a plain anchor for a hash", () => {
         const link = mount(UiChip, { props: { href: '/ui-kit/buttons', active: true } });
         expect(link.element.tagName).toBe('A');

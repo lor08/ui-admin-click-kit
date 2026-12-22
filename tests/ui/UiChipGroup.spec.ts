@@ -68,4 +68,22 @@ describe('UiChipGroup', () => {
         expect(chips[2]?.classes()).not.toContain('bg-line');
         expect(chips[1]?.classes()).toEqual(expect.arrayContaining(['bg-surface', 'text-ink-muted']));
     });
+
+    it('keeps a warn option like its neighbours until it is chosen, then fills it pale amber', async () => {
+        const properties = [
+            { value: 'all', label: 'All' },
+            { value: '12', label: 'Seattle' },
+            { value: 'unmapped', label: 'No property', warn: true },
+        ];
+        const wrapper = mount(UiChipGroup, { props: { modelValue: 'all', options: properties, tone: 'neutral', mandatory: true } });
+        const chips = () => wrapper.findAll('button');
+
+        expect(chips()[2]?.classes()).toEqual(chips()[1]?.classes());
+
+        await chips()[2]?.trigger('click');
+        expect(wrapper.emitted('update:modelValue')?.[0]).toEqual(['unmapped']);
+        await wrapper.setProps({ modelValue: 'unmapped' });
+        expect(chips()[2]?.classes()).toEqual(expect.arrayContaining(['bg-warning-subtle', 'text-on-warning-subtle', 'font-semibold']));
+        expect(chips()[0]?.classes()).toEqual(expect.arrayContaining(['bg-surface', 'text-ink-muted']));
+    });
 });

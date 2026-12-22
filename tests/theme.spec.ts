@@ -59,6 +59,7 @@ const readable: [string, string][] = [
     ['warning', 'surface'],
     ['on-warning-fill', 'warning-fill'],
     ['on-warning-fill', 'warning-fill-hover'],
+    ['on-warning-subtle', 'warning-subtle'],
 ];
 
 describe('the theme', () => {

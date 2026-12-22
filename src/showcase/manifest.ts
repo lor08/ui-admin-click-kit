@@ -182,7 +182,7 @@ export const manifest: KitEntry[] = [
         group: 'general',
         props: [
             vModel('string | null'),
-            { name: 'options', type: '{ value: string; label: string; disabled?: boolean; tone?: Tone }[]' },
+            { name: 'options', type: '{ value: string; label: string; disabled?: boolean; tone?: Tone; warn?: boolean }[]' },
             { name: 'label', type: 'string', default: 'undefined' },
             { name: 'hint', type: 'string | null', default: 'null' },
             { name: 'error', type: 'string | null', default: 'null' },
@@ -194,7 +194,7 @@ export const manifest: KitEntry[] = [
         events: ['update:modelValue'],
         snippet: `<UiChipGroup v-model="form.priority" :label="t('tasks.form.priority')" :options="priorityOptions" :error="form.errors.priority" />
 <UiChipGroup v-model="filters.grain" :options="grainOptions" tone="neutral" mandatory />
-<UiChipGroup v-model="filters.property" :options="[...propertyOptions, { value: 'unmapped', label: t('overview.no_property'), tone: 'warning' }]" tone="neutral" mandatory />`,
+<UiChipGroup v-model="filters.property" :options="[...propertyOptions, { value: 'unmapped', label: t('overview.no_property'), warn: true }]" tone="neutral" mandatory />`,
     },
     {
         name: 'UiCheckbox',
@@ -968,6 +968,7 @@ toast.push({ tone: 'info', title: t('imports.started'), timeout: 0 });`,
             { name: 'mono', type: 'boolean', default: 'false' },
             { name: 'disabled', type: 'boolean', default: 'false' },
             { name: 'tone', type: "'neutral' | 'brand' | 'success' | 'warning' | 'danger' | 'info' | 'purple'", default: 'undefined' },
+            { name: 'warn', type: 'boolean', default: 'false' },
         ],
         slots: ['default'],
         events: ['select'],

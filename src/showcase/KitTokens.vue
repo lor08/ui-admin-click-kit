@@ -43,6 +43,7 @@ const colors = [
     ['success', 'bg-success'],
     ['warning', 'bg-warning'],
     ['warning-fill', 'bg-warning-fill'],
+    ['warning-subtle', 'bg-warning-subtle'],
     ['danger', 'bg-danger'],
     ['info', 'bg-info'],
     ['purple', 'bg-purple'],
