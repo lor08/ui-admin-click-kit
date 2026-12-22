@@ -1181,7 +1181,9 @@
                 "label": "The words of the line.",
                 "icon": "The icon before the label; inside a UiNavGroup it may be left out.",
                 "href": "The screen it opens; none makes it a button.",
-                "activePrefix": "The path under which the line is the current one."
+                "activePrefix": "The path under which the line is the current one.",
+                "muted": "Draws the icon pale, the label as readable as the others': a section that is not finished or not launched yet. The current line keeps its fill, its icon a little less pale.",
+                "note": "Why the line is muted, in a few words: shown on hover and read to a screen reader as the line's description."
             },
             "slots": {},
             "events": {
@@ -1558,7 +1560,9 @@
                 "label": "The heading of the group; it also names the list of its lines.",
                 "icon": "An icon before the heading.",
                 "activePrefixes": "The paths of its screens: while the page's path is one of them or under one, the group is open and its heading lit.",
-                "defaultOpen": "Open at first even when the page is elsewhere."
+                "defaultOpen": "Open at first even when the page is elsewhere.",
+                "muted": "Draws the heading's icon pale, as UiNavItem's `muted`: a whole section not finished or not launched. Its lines keep their own look.",
+                "note": "Why the group is muted: shown on hover over the heading and read to a screen reader as its description."
             },
             "slots": {
                 "default": "The lines of the group: UiNavItem, or a UiNavGroup a level down."
@@ -1930,6 +1934,8 @@
         "chip_property_all": "All",
         "chip_property_seattle": "Seattle",
         "chip_property_tacoma": "Tacoma",
-        "chip_property_none": "No property"
+        "chip_property_none": "No property",
+        "nav_soon": "Reports",
+        "nav_soon_note": "Not launched yet"
     }
 }

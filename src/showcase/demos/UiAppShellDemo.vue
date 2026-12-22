@@ -8,7 +8,7 @@ import UiSidebarSelect from '../../ui/UiSidebarSelect.vue';
 import { useToast } from '../../ui/toast';
 import { kitPath } from '../../ui/kit';
 import { useTrans } from '../words';
-import { FileText, FolderOpen, LayoutDashboard, ListTodo, LogOut } from '@lucide/vue';
+import { ChartColumn, FileText, FolderOpen, LayoutDashboard, ListTodo, LogOut } from '@lucide/vue';
 import { ref } from 'vue';
 
 const t = useTrans();
@@ -32,6 +32,7 @@ const languages = [
                     <UiNavItem :label="t('ui_kit.samples.tab_nav_files')" :icon="FileText" @click="toast.info(t('ui_kit.samples.tab_nav_files'))" />
                     <UiNavItem :label="t('ui_kit.samples.tab_nav_tasks')" @click="toast.info(t('ui_kit.samples.tab_nav_tasks'))" />
                 </UiNavGroup>
+                <UiNavItem :label="t('ui_kit.samples.nav_soon')" :icon="ChartColumn" muted :note="t('ui_kit.samples.nav_soon_note')" @click="toast.info(t('ui_kit.samples.nav_soon_note'))" />
             </template>
             <template #footer="{ closeMenu }">
                 <UiSidebarIdentity name="Jane Doe" :caption="t('ui_kit.samples.role_admin')" />

@@ -40,6 +40,32 @@ describe('UiNavItem', () => {
         await wrapper.trigger('click');
         expect(wrapper.emitted('click')).toHaveLength(1);
     });
+
+    it('draws a muted line with a pale icon and its words whole, and gives its note on hover and to a screen reader', () => {
+        const path = ref('/reports');
+        configureUiKit({ currentPath: () => path.value });
+        const plain = mount(UiNavItem, { props: { label: 'Projects', icon: Icon, href: '/projects', activePrefix: '/projects' } });
+        const muted = mount(UiNavItem, { props: { label: 'Leads', icon: Icon, href: '/leads', activePrefix: '/leads', muted: true, note: 'Not launched yet' } });
+        const current = mount(UiNavItem, { props: { label: 'Reports', icon: Icon, href: '/reports', activePrefix: '/reports', muted: true } });
+
+        expect(plain.get('[data-test="nav-icon"]').classes()).not.toContain('opacity-40');
+        expect(plain.attributes('title')).toBeUndefined();
+        expect(plain.attributes('aria-describedby')).toBeUndefined();
+        expect(plain.attributes('data-muted')).toBeUndefined();
+
+        expect(muted.attributes('data-muted')).toBe('true');
+        expect(muted.get('[data-test="nav-icon"]').classes()).toContain('opacity-40');
+        expect(muted.get('span.truncate').text()).toBe('Leads');
+        expect(muted.get('span.truncate').classes()).not.toContain('opacity-40');
+        expect(muted.attributes('title')).toBe('Not launched yet');
+        const note = muted.get(`#${muted.attributes('aria-describedby')}`);
+        expect(note.text()).toBe('Not launched yet');
+        expect(note.attributes('hidden')).toBeDefined();
+
+        expect(current.attributes('aria-current')).toBe('page');
+        expect(current.get('[data-test="nav-icon"]').classes()).toContain('opacity-60');
+        expect(current.attributes('title')).toBeUndefined();
+    });
 });
 
 describe('UiNavGroup', () => {
@@ -87,6 +113,20 @@ describe('UiNavGroup', () => {
         await flushPromises();
         expect(trigger.attributes('aria-expanded')).toBe('true');
         expect(wrapper.get('[data-test="nav-group-items"] a').text()).toBe('Geo');
+    });
+
+    it('draws a muted heading with a pale icon and gives its note on hover and to a screen reader', () => {
+        const plain = mount(UiNavGroup, { props: { label: 'Google Ads', icon: Icon } });
+        const muted = mount(UiNavGroup, { props: { label: 'Meta', icon: Icon, muted: true, note: 'Not finished yet' }, slots: { default: '<a href="/meta">Leads</a>' } });
+        const trigger = muted.get('[data-test="nav-group-trigger"]');
+
+        expect(plain.get('[data-test="nav-icon"]').classes()).not.toContain('opacity-40');
+        expect(plain.get('[data-test="nav-group-trigger"]').attributes('aria-describedby')).toBeUndefined();
+        expect(trigger.attributes('data-muted')).toBe('true');
+        expect(trigger.get('[data-test="nav-icon"]').classes()).toContain('opacity-40');
+        expect(trigger.get('span.grow').text()).toBe('Meta');
+        expect(trigger.attributes('title')).toBe('Not finished yet');
+        expect(muted.get(`#${trigger.attributes('aria-describedby')}`).text()).toBe('Not finished yet');
     });
 });
 
