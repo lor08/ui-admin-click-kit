@@ -788,7 +788,7 @@
             "purpose": "A message that stays on the page.",
             "when": "Something the reader should know while on this screen: a limit, a refusal, a warning about test mode. For the result of an action that just happened, raise a toast.",
             "props": {
-                "variant": "The kind of message; `danger` is announced as an alert.",
+                "variant": "The kind of message; `danger` is announced as an alert, `neutral` is a grey note, neither good nor bad news.",
                 "title": "A bold first line.",
                 "dismissible": "A cross that emits `dismiss`; the page hides the alert."
             },
@@ -1785,6 +1785,7 @@
         "status_inherited": "Inherited",
         "card_ready": "Ready to send to Google.",
         "card_held": "Held: waiting for the review.",
-        "card_blocked": "Blocked: no click id."
+        "card_blocked": "Blocked: no click id.",
+        "alert_neutral": "The period of the list is not the period of the bulk send."
     }
 }

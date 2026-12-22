@@ -4,9 +4,13 @@ import { useTrans } from './kit';
 import { CircleCheck, CircleX, Info, TriangleAlert } from '@lucide/vue';
 import { computed } from 'vue';
 
-type Variant = 'info' | 'warning' | 'success' | 'danger';
+type Variant = 'info' | 'warning' | 'success' | 'danger' | 'neutral';
 
-/** A message that stays on the page until the page changes or the reader dismisses it; a passing notice is a toast. */
+/**
+ * A message that stays on the page until the page changes or the reader
+ * dismisses it; a passing notice is a toast. `neutral` is Click's grey
+ * note: a remark that is neither good nor bad news.
+ */
 const props = withDefaults(defineProps<{ variant?: Variant; title?: string | null; dismissible?: boolean }>(), {
     variant: 'info',
     title: null,
@@ -22,9 +26,10 @@ const variants: Record<Variant, string> = {
     warning: 'border-warning/30 bg-warning-surface text-warning',
     success: 'border-success/30 bg-success-surface text-success',
     danger: 'border-danger/30 bg-danger-surface text-danger',
+    neutral: 'border-line bg-surface-muted text-ink',
 };
 
-const icons = { info: Info, warning: TriangleAlert, success: CircleCheck, danger: CircleX } as const;
+const icons = { info: Info, warning: TriangleAlert, success: CircleCheck, danger: CircleX, neutral: Info } as const;
 
 const classes = computed(() => ['flex gap-3 rounded-control border px-4 py-3 text-sm', variants[props.variant]]);
 </script>

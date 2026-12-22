@@ -673,7 +673,7 @@ export const manifest: KitEntry[] = [
     {
         name: 'UiAlert',
         group: 'feedback',
-        props: [{ name: 'variant', type: "'info' | 'warning' | 'success' | 'danger'", default: "'info'" }, { name: 'title', type: 'string | null', default: 'null' }, { name: 'dismissible', type: 'boolean', default: 'false' }],
+        props: [{ name: 'variant', type: "'info' | 'warning' | 'success' | 'danger' | 'neutral'", default: "'info'" }, { name: 'title', type: 'string | null', default: 'null' }, { name: 'dismissible', type: 'boolean', default: 'false' }],
         slots: ['default'],
         events: ['dismiss'],
         snippet: `<UiAlert v-if="notFound" variant="danger">{{ notFound }}</UiAlert>`,

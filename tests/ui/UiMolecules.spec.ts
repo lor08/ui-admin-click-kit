@@ -49,6 +49,15 @@ describe('UiAlert', () => {
         expect(mount(UiAlert, { props: { variant: 'success' } }).attributes('role')).toBe('status');
         expect(mount(UiAlert).find('button').exists()).toBe(false);
     });
+
+    it("is Click's grey note when neutral, a status with its icon", () => {
+        const wrapper = mount(UiAlert, { props: { variant: 'neutral' }, slots: { default: 'The period is not the bulk send.' } });
+
+        expect(wrapper.attributes('role')).toBe('status');
+        expect(wrapper.attributes('data-variant')).toBe('neutral');
+        expect(wrapper.classes()).toEqual(expect.arrayContaining(['bg-surface-muted', 'border-line', 'text-ink']));
+        expect(wrapper.find('svg[aria-hidden="true"]').exists()).toBe(true);
+    });
 });
 
 describe('UiBreadcrumbs and UiPageHeader', () => {
