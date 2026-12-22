@@ -44,6 +44,7 @@ const colors = [
     ['warning', 'bg-warning'],
     ['danger', 'bg-danger'],
     ['info', 'bg-info'],
+    ['purple', 'bg-purple'],
     ['sidebar', 'bg-sidebar'],
     ['chart-neutral', 'bg-chart-neutral'],
     ['chart-brand', 'bg-chart-brand'],
@@ -51,6 +52,7 @@ const colors = [
     ['chart-warning', 'bg-chart-warning'],
     ['chart-danger', 'bg-chart-danger'],
     ['chart-info', 'bg-chart-info'],
+    ['chart-purple', 'bg-chart-purple'],
 ] as const;
 </script>
 

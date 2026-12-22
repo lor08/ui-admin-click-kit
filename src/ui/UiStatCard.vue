@@ -39,6 +39,7 @@ const chipTones: Record<Tone, string> = {
     warning: 'border-warning/30 bg-warning-surface text-warning',
     danger: 'border-danger/30 bg-danger-surface text-danger',
     info: 'border-info/30 bg-info-surface text-info',
+    purple: 'border-purple/30 bg-purple-surface text-purple',
 };
 
 const valueTones: Record<Tone, string> = {
@@ -48,6 +49,7 @@ const valueTones: Record<Tone, string> = {
     warning: 'text-warning',
     danger: 'text-danger',
     info: 'text-info',
+    purple: 'text-purple',
 };
 
 const link = kitLink();

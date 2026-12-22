@@ -19,4 +19,5 @@ export function controlState(invalid: boolean): string {
         : 'border-line hover:border-line-strong focus-visible:outline-brand-600';
 }
 
-export type Tone = 'neutral' | 'brand' | 'success' | 'warning' | 'danger' | 'info';
+/** `purple` is Click's colour of what a record inherits from its parent level (a setting of the campaign shown on its ad group). */
+export type Tone = 'neutral' | 'brand' | 'success' | 'warning' | 'danger' | 'info' | 'purple';

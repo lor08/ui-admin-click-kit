@@ -11,6 +11,7 @@ const statuses: Array<[string, Tone]> = [
     ['status_past_due', 'warning'],
     ['status_canceled', 'danger'],
     ['status_new', 'brand'],
+    ['status_inherited', 'purple'],
 ];
 </script>
 

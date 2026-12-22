@@ -35,6 +35,9 @@
     --color-warning-surface: #fffbeb;
     --color-info: #0e7490;
     --color-info-surface: #ecfeff;
+    /* Click's colour of what a record inherits from its parent level. */
+    --color-purple: #6b21a8;
+    --color-purple-surface: #f3e8ff;
 
     /*
      * The fills of chart marks, one per tone. Steps apart from the text tones
@@ -48,6 +51,7 @@
     --color-chart-warning: #d97706;
     --color-chart-danger: #991b1b;
     --color-chart-info: #0891b2;
+    --color-chart-purple: #7c3aed;
 
     /* The dark rail on the left of the admin. */
     --color-sidebar: #1b2230;
@@ -170,6 +174,8 @@
         --color-warning-surface: #2d2209;
         --color-info: #22d3ee;
         --color-info-surface: #0b2830;
+        --color-purple: #d8b4fe;
+        --color-purple-surface: #2a1740;
 
         --color-chart-neutral: #8b93a1;
         --color-chart-brand: #5b8cff;
@@ -177,6 +183,7 @@
         --color-chart-warning: #cf8f0a;
         --color-chart-danger: #e5484d;
         --color-chart-info: #0ea5c6;
+        --color-chart-purple: #a78bfa;
     }
 }
 
@@ -208,6 +215,8 @@
     --color-warning-surface: #2d2209;
     --color-info: #22d3ee;
     --color-info-surface: #0b2830;
+    --color-purple: #d8b4fe;
+    --color-purple-surface: #2a1740;
 
     --color-chart-neutral: #8b93a1;
     --color-chart-brand: #5b8cff;
@@ -215,4 +224,5 @@
     --color-chart-warning: #cf8f0a;
     --color-chart-danger: #e5484d;
     --color-chart-info: #0ea5c6;
+    --color-chart-purple: #a78bfa;
 }

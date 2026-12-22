@@ -549,7 +549,7 @@
             "purpose": "A short status word in a tone.",
             "when": "The state of a record in a list or a card (active, failed, draft). `dot` draws the state as a point before the word.",
             "props": {
-                "tone": "Good, bad or neutral.",
+                "tone": "Good, bad or neutral; `purple` is what a record inherits from its parent level.",
                 "size": "`sm` inside dense tables.",
                 "dot": "A colored point before the word.",
                 "outline": "A border instead of a tinted background."
@@ -1779,6 +1779,7 @@
         "modal_warning": "With a warning",
         "modal_warning_title": "Remove ZIP 94518 from the campaign?",
         "modal_warning_body": "The campaign stops showing ads in this ZIP.",
-        "modal_warning_confirm": "Remove"
+        "modal_warning_confirm": "Remove",
+        "status_inherited": "Inherited"
     }
 }

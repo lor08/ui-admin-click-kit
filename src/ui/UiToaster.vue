@@ -45,9 +45,10 @@ const tones: Record<Tone, string> = {
     warning: 'border-warning/30 bg-warning-surface text-warning',
     danger: 'border-danger/30 bg-danger-surface text-danger',
     info: 'border-info/30 bg-info-surface text-info',
+    purple: 'border-purple/30 bg-purple-surface text-purple',
 };
 
-const icons: Record<Tone, typeof Info | null> = { neutral: null, brand: Info, success: CircleCheck, warning: TriangleAlert, danger: CircleX, info: Info };
+const icons: Record<Tone, typeof Info | null> = { neutral: null, brand: Info, success: CircleCheck, warning: TriangleAlert, danger: CircleX, info: Info, purple: Info };
 
 function roleOf(toast: Toast): 'alert' | 'status' {
     return toast.tone === 'danger' ? 'alert' : 'status';

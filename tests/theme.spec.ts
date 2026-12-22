@@ -48,6 +48,7 @@ const readable: [string, string][] = [
     ['danger', 'danger-surface'],
     ['warning', 'warning-surface'],
     ['info', 'info-surface'],
+    ['purple', 'purple-surface'],
     ['danger', 'surface'],
 ];
 

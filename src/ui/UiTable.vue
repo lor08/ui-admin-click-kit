@@ -218,6 +218,7 @@ const tints: Record<Tone, string> = {
     warning: 'bg-warning-surface hover:bg-warning/10',
     danger: 'bg-danger-surface hover:bg-danger/10',
     info: 'bg-info-surface hover:bg-info/10',
+    purple: 'bg-purple-surface hover:bg-purple/10',
 };
 
 /** The tone paints the background; a muted row keeps it and only dims the text. */

@@ -20,6 +20,7 @@ const tones: Record<Tone, string> = {
     warning: 'bg-warning-surface text-warning border-warning/30',
     danger: 'bg-danger-surface text-danger border-danger/30',
     info: 'bg-info-surface text-info border-info/30',
+    purple: 'bg-purple-surface text-purple border-purple/30',
 };
 
 const dots: Record<Tone, string> = {
@@ -29,6 +30,7 @@ const dots: Record<Tone, string> = {
     warning: 'bg-warning',
     danger: 'bg-danger',
     info: 'bg-info',
+    purple: 'bg-purple',
 };
 
 const outlines: Record<Tone, string> = {
@@ -38,6 +40,7 @@ const outlines: Record<Tone, string> = {
     warning: 'text-warning border-warning',
     danger: 'text-danger border-danger',
     info: 'text-info border-info',
+    purple: 'text-purple border-purple',
 };
 
 const classes = computed(() => [

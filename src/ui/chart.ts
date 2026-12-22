@@ -24,6 +24,7 @@ export const chartFills: Record<Tone, string> = {
     warning: 'bg-chart-warning',
     danger: 'bg-chart-danger',
     info: 'bg-chart-info',
+    purple: 'bg-chart-purple',
 };
 
 export function rowTotal(row: UiBarChartRow, series: UiBarChartSeries[]): number {
@@ -102,6 +103,7 @@ export const chartStrokes: Record<Tone, string> = {
     warning: 'stroke-chart-warning',
     danger: 'stroke-chart-danger',
     info: 'stroke-chart-info',
+    purple: 'stroke-chart-purple',
 };
 
 /** The soft fill under a line per tone. */
@@ -112,6 +114,7 @@ export const chartAreas: Record<Tone, string> = {
     warning: 'fill-chart-warning/15',
     danger: 'fill-chart-danger/15',
     info: 'fill-chart-info/15',
+    purple: 'fill-chart-purple/15',
 };
 
 /** The rule of a reference line per tone. */
@@ -122,6 +125,7 @@ export const chartRules: Record<Tone, string> = {
     warning: 'border-chart-warning',
     danger: 'border-chart-danger',
     info: 'border-chart-info',
+    purple: 'border-chart-purple',
 };
 
 /** The value of a series at a point, `null` where the line has a gap. */

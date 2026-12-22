@@ -10,6 +10,13 @@ describe('UiBadge', () => {
         expect(mount(UiBadge, { props: { tone: 'info' } }).classes()).toContain('text-info');
     });
 
+    it("wears Click's purple for what a record inherits", () => {
+        const wrapper = mount(UiBadge, { props: { tone: 'purple' }, slots: { default: 'inherited' } });
+
+        expect(wrapper.attributes('data-tone')).toBe('purple');
+        expect(wrapper.classes()).toEqual(expect.arrayContaining(['bg-purple-surface', 'text-purple']));
+    });
+
     it('draws a dot, an outline and a small size on request', () => {
         const wrapper = mount(UiBadge, { props: { tone: 'danger', dot: true, outline: true, size: 'sm' }, slots: { default: 'missed' } });
 
