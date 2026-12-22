@@ -182,7 +182,7 @@ export const manifest: KitEntry[] = [
         group: 'general',
         props: [
             vModel('string | null'),
-            { name: 'options', type: '{ value: string; label: string; disabled?: boolean }[]' },
+            { name: 'options', type: '{ value: string; label: string; disabled?: boolean; tone?: Tone }[]' },
             { name: 'label', type: 'string', default: 'undefined' },
             { name: 'hint', type: 'string | null', default: 'null' },
             { name: 'error', type: 'string | null', default: 'null' },
@@ -193,7 +193,8 @@ export const manifest: KitEntry[] = [
         slots: [],
         events: ['update:modelValue'],
         snippet: `<UiChipGroup v-model="form.priority" :label="t('tasks.form.priority')" :options="priorityOptions" :error="form.errors.priority" />
-<UiChipGroup v-model="filters.grain" :options="grainOptions" tone="neutral" mandatory />`,
+<UiChipGroup v-model="filters.grain" :options="grainOptions" tone="neutral" mandatory />
+<UiChipGroup v-model="filters.property" :options="[...propertyOptions, { value: 'unmapped', label: t('overview.no_property'), tone: 'warning' }]" tone="neutral" mandatory />`,
     },
     {
         name: 'UiCheckbox',

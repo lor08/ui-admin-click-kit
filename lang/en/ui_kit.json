@@ -258,7 +258,7 @@
             "when": "A pick that the reader makes by eye from a dozen or two short names, as the request guide picks a type, a problem and a brand. Picking the chosen chip again clears it. A few options with descriptions are a UiRadioGroup; a long list is a UiSelect.",
             "props": {
                 "modelValue": "The value of the chosen chip, or null; bind with v-model.",
-                "options": "The chips; `disabled` greys one out (a problem that does not fit the type).",
+                "options": "The chips; `disabled` greys one out (a problem that does not fit the type), `tone` paints one in its own tone over the group's (Click's \"No property\" in amber among the grey properties).",
                 "label": "The legend of the row.",
                 "hint": "A line under the row.",
                 "error": "One message for the whole row; wins over the hint.",
@@ -1926,6 +1926,10 @@
         "crumb_google": "Google Ads",
         "crumb_cabinet": "Appl Repair Cities — Los Angeles, Orange County and Inland Empire",
         "crumb_campaign": "Woodland Hills · Appliance repair · Search · Exact and phrase",
-        "button_flush_cell": "Customer"
+        "button_flush_cell": "Customer",
+        "chip_property_all": "All",
+        "chip_property_seattle": "Seattle",
+        "chip_property_tacoma": "Tacoma",
+        "chip_property_none": "No property"
     }
 }

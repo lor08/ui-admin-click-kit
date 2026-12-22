@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import UiChipGroup from '../../ui/UiChipGroup.vue';
+import UiChipGroup, { type UiChipOption } from '../../ui/UiChipGroup.vue';
 import { useTrans } from '../words';
 import { ref } from 'vue';
 
@@ -13,6 +13,13 @@ const types = [
 ];
 const grain = ref<string | null>('week');
 const grains = ['day', 'week', 'month'].map((value) => ({ value, label: t(`ui_kit.samples.grain_${value}`) }));
+const property = ref<string | null>('unmapped');
+const properties: UiChipOption[] = [
+    { value: 'all', label: t('ui_kit.samples.chip_property_all') },
+    { value: 'seattle', label: t('ui_kit.samples.chip_property_seattle') },
+    { value: 'tacoma', label: t('ui_kit.samples.chip_property_tacoma') },
+    { value: 'unmapped', label: t('ui_kit.samples.chip_property_none'), tone: 'warning' },
+];
 </script>
 
 <template>
@@ -20,5 +27,6 @@ const grains = ['day', 'week', 'month'].map((value) => ({ value, label: t(`ui_ki
         <UiChipGroup v-model="type" :label="t('ui_kit.samples.chip_priority')" :hint="t('ui_kit.samples.chip_type_hint')" :options="types" />
         <UiChipGroup v-model="type" :options="types" :error="t('ui_kit.samples.team_error')" />
         <UiChipGroup v-model="grain" :options="grains" tone="neutral" mandatory />
+        <UiChipGroup v-model="property" :options="properties" tone="neutral" mandatory />
     </div>
 </template>

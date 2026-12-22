@@ -53,4 +53,19 @@ describe('UiChipGroup', () => {
 
         expect(wrapper.findAll('button')[0]?.classes()).toContain('bg-brand-600');
     });
+
+    it("paints an option in its own tone over the group's", () => {
+        const properties = [
+            { value: 'all', label: 'All' },
+            { value: '12', label: 'Seattle' },
+            { value: 'unmapped', label: 'No property', tone: 'warning' as const },
+        ];
+        const wrapper = mount(UiChipGroup, { props: { modelValue: 'unmapped', options: properties, tone: 'neutral' } });
+        const chips = wrapper.findAll('button');
+
+        expect(chips[2]?.text()).toBe('No property');
+        expect(chips[2]?.classes()).toEqual(expect.arrayContaining(['bg-warning', 'border-warning']));
+        expect(chips[2]?.classes()).not.toContain('bg-line');
+        expect(chips[1]?.classes()).toEqual(expect.arrayContaining(['bg-surface', 'text-ink-muted']));
+    });
 });
