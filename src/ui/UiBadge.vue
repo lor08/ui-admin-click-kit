@@ -6,14 +6,17 @@ import { computed } from 'vue';
  * A short status word: the tone says whether it is good, bad or neutral,
  * `dot` draws the state as a colored point before the word. `solid` fills
  * the badge with its tone, as Click's counters that must be seen (the
- * warnings, the failures waiting for someone).
+ * warnings, the failures waiting for someone). `wrap` lets longer words
+ * break onto more lines in a narrow cell, with square corners, as Click's
+ * conflict of a number in Spend Mapping.
  */
-const props = withDefaults(defineProps<{ tone?: Tone; size?: 'sm' | 'md'; dot?: boolean; outline?: boolean; solid?: boolean }>(), {
+const props = withDefaults(defineProps<{ tone?: Tone; size?: 'sm' | 'md'; dot?: boolean; outline?: boolean; solid?: boolean; wrap?: boolean }>(), {
     tone: 'neutral',
     size: 'md',
     dot: false,
     outline: false,
     solid: false,
+    wrap: false,
 });
 
 const tones: Record<Tone, string> = {
@@ -59,7 +62,8 @@ const solids: Record<Tone, string> = {
 const dotsOnSolid = 'bg-surface';
 
 const classes = computed(() => [
-    'inline-flex items-center gap-1.5 rounded-full border font-medium whitespace-nowrap',
+    'inline-flex gap-1.5 border font-medium',
+    props.wrap ? 'items-baseline rounded text-left break-words' : 'items-center rounded-full whitespace-nowrap',
     props.size === 'sm' ? 'px-1.5 py-px text-[11px]' : 'px-2 py-0.5 text-xs',
     props.solid ? solids[props.tone] : props.outline ? outlines[props.tone] : tones[props.tone],
 ]);

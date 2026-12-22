@@ -34,4 +34,14 @@ describe('UiBadge', () => {
         expect(wrapper.find('span[aria-hidden="true"]').classes()).toContain('bg-surface');
         expect(mount(UiBadge, { props: { tone: 'danger', solid: true, outline: true } }).classes()).toContain('bg-danger');
     });
+
+    it('stays on one line unless it may wrap, then breaks its words with square corners', () => {
+        const line = mount(UiBadge, { slots: { default: 'Number in account #4821' } });
+        expect(line.classes()).toEqual(expect.arrayContaining(['whitespace-nowrap', 'rounded-full']));
+
+        const wrapped = mount(UiBadge, { props: { tone: 'danger', wrap: true }, slots: { default: 'Number in account #4821' } });
+        expect(wrapped.classes()).toEqual(expect.arrayContaining(['break-words', 'rounded', 'text-danger']));
+        expect(wrapped.classes()).not.toContain('whitespace-nowrap');
+        expect(wrapped.classes()).not.toContain('rounded-full');
+    });
 });

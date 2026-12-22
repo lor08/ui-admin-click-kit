@@ -565,7 +565,8 @@
                 "size": "`sm` inside dense tables.",
                 "dot": "A colored point before the word.",
                 "outline": "A border instead of a tinted background.",
-                "solid": "A fill in the tone with words in the colour of the page: a counter that must be seen. Wins over `outline`."
+                "solid": "A fill in the tone with words in the colour of the page: a counter that must be seen. Wins over `outline`.",
+                "wrap": "Longer words break onto more lines in a narrow cell, with square corners: Click's conflict of a number in Spend Mapping. A status word stays on one line without it."
             },
             "slots": {
                 "default": "The word."
@@ -1917,6 +1918,7 @@
         "grain_day": "Days",
         "view": "View",
         "view_board": "Board",
-        "view_list": "List"
+        "view_list": "List",
+        "conflict_account": "Number in account #4821 (Seattle, main)"
     }
 }

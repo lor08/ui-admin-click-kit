@@ -470,10 +470,12 @@ export const manifest: KitEntry[] = [
             { name: 'dot', type: 'boolean', default: 'false' },
             { name: 'outline', type: 'boolean', default: 'false' },
             { name: 'solid', type: 'boolean', default: 'false' },
+            { name: 'wrap', type: 'boolean', default: 'false' },
         ],
         slots: ['default'],
         events: [],
-        snippet: `<UiBadge :tone="tones[row.status]" dot>{{ t(\`projects.statuses.\${row.status}\`) }}</UiBadge>`,
+        snippet: `<UiBadge :tone="tones[row.status]" dot>{{ t(\`projects.statuses.\${row.status}\`) }}</UiBadge>
+<UiBadge v-for="conflict in row.phone_conflicts" :key="conflict.other_id" tone="danger" size="sm" wrap>{{ conflictLabel(conflict) }}</UiBadge>`,
     },
     {
         name: 'UiBoard',
