@@ -1596,6 +1596,21 @@
             "events": {
                 "update_hidden": "The keys of the hidden series after a click on the legend."
             }
+        },
+        "UiSegmentedControl": {
+            "purpose": "One choice out of two or three ways to show the same thing, as joined buttons.",
+            "when": "A switch of the view of one screen, as Click's Board and List of the hypotheses: the chosen button is filled, the others are outlined, all joined into one control. A choice of what data to show is UiChip or UiTabs; a choice inside a form is UiRadioGroup.",
+            "props": {
+                "modelValue": "The value of the chosen button; bind with v-model.",
+                "options": "The buttons in their order; `disabled` greys one out.",
+                "label": "What the group chooses, for a screen reader.",
+                "size": "Height and text size; `sm` is Click's btn-group-sm.",
+                "disabled": "Every button greyed out."
+            },
+            "slots": {},
+            "events": {
+                "update_modelValue": "When another button is chosen; pressing the chosen one says nothing."
+            }
         }
     },
     "samples": {
@@ -1898,6 +1913,9 @@
         "note_applies_now": "The change applies at once in the ad account. It can be undone only by hand there.",
         "grain_week": "Weeks",
         "grain_month": "Months",
-        "grain_day": "Days"
+        "grain_day": "Days",
+        "view": "View",
+        "view_board": "Board",
+        "view_list": "List"
     }
 }

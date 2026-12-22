@@ -13,6 +13,7 @@ import UiMediaFileDemo from './demos/UiMediaFileDemo.vue';
 import UiBrandIconDemo from './demos/UiBrandIconDemo.vue';
 import UiBreadcrumbsDemo from './demos/UiBreadcrumbsDemo.vue';
 import UiButtonDemo from './demos/UiButtonDemo.vue';
+import UiSegmentedControlDemo from './demos/UiSegmentedControlDemo.vue';
 import UiCardDemo from './demos/UiCardDemo.vue';
 import UiCheckboxDemo from './demos/UiCheckboxDemo.vue';
 import UiCheckboxGroupDemo from './demos/UiCheckboxGroupDemo.vue';
@@ -99,6 +100,7 @@ export const demos: Record<string, Component> = {
     UiFieldError: UiFieldErrorDemo,
     UiForm: UiFormDemo,
     UiButton: UiButtonDemo,
+    UiSegmentedControl: UiSegmentedControlDemo,
     UiIconButton: UiIconButtonDemo,
     UiBrandIcon: UiBrandIconDemo,
     UiTable: UiTableDemo,

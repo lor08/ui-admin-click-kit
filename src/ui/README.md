@@ -40,6 +40,7 @@ One primary action per screen, secondary ones beside it, danger for what cannot 
 | Component | Purpose | When to use |
 |---|---|---|
 | `UiButton` | An action, or a link that looks like one. | Every clickable action with a word on it. `primary` once per screen, `secondary` beside it, `danger` for what cannot be undone, `ghost` and `link` for quiet actions in a row of text. |
+| `UiSegmentedControl` | One choice out of two or three ways to show the same thing, as joined buttons. | A switch of the view of one screen, as Click's Board and List of the hypotheses: the chosen button is filled, the others are outlined, all joined into one control. A choice of what data to show is UiChip or UiTabs; a choice inside a form is UiRadioGroup. |
 | `UiIconButton` | A square button with one icon and a label for assistive tech. | Row actions in a table, closing a dialog, toggles in a header. The `label` is what a screen reader says and the tooltip shows; never leave it generic. |
 | `UiBrandIcon` | The logo of another company in its own colours, for now Google's G. | In the `icon` slot of a UiButton that signs in with that company ("Sign in with Google"); the word on the button names it, so the icon is decorative. Elsewhere the kit draws lucide icons in the colour of the text. |
 

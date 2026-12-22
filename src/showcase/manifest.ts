@@ -328,6 +328,20 @@ export const manifest: KitEntry[] = [
 </UiButton>`,
     },
     {
+        name: 'UiSegmentedControl',
+        group: 'buttons',
+        props: [
+            vModel('string'),
+            { name: 'options', type: '{ value: string; label: string; disabled?: boolean }[]' },
+            { name: 'label', type: 'string', default: 'undefined' },
+            { name: 'size', type: "'sm' | 'md'", default: "'sm'" },
+            { name: 'disabled', type: 'boolean', default: 'false' },
+        ],
+        slots: [],
+        events: ['update:modelValue'],
+        snippet: `<UiSegmentedControl v-model="view" :label="t('hypotheses.view')" :options="[{ value: 'board', label: t('hypotheses.views.board') }, { value: 'list', label: t('hypotheses.views.list') }]" />`,
+    },
+    {
         name: 'UiIconButton',
         group: 'buttons',
         props: [
