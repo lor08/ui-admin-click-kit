@@ -26,8 +26,10 @@ const props = withDefaults(
         wrap?: boolean;
         /** No box of the size, no height and no side padding: a link that sits in a table cell or a line of text where its words start, as Click's `btn-link p-0`. */
         flush?: boolean;
+        /** The words in a monospace face at 13px in place of the size's text: an id or a phone number as a link, as Click's `btn-link font-monospace`. */
+        mono?: boolean;
     }>(),
-    { variant: 'primary', href: undefined, download: false, newTab: false, type: 'button', size: 'md', block: false, disabled: false, loading: false, wrap: false, flush: false },
+    { variant: 'primary', href: undefined, download: false, newTab: false, type: 'button', size: 'md', block: false, disabled: false, loading: false, wrap: false, flush: false, mono: false },
 );
 
 const variants: Record<ButtonVariant, string> = {
@@ -58,7 +60,7 @@ const classes = computed(() => [
     'focus-visible:outline-2 focus-visible:outline-offset-2',
     'disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50',
     props.flush ? '' : boxes[props.size],
-    texts[props.size],
+    props.mono ? 'font-mono text-[13px]' : texts[props.size],
     variants[props.variant],
     props.block ? 'w-full' : '',
 ]);

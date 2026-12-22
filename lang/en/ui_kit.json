@@ -418,7 +418,8 @@
                 "disabled": "Not clickable, greyed out.",
                 "loading": "The request is running: disabled, with a spinner in place of the icon.",
                 "wrap": "The words break into lines and start at the left, for a link that is a whole sentence; by default a button keeps to one line.",
-                "flush": "No height and no side padding of the size: a link in a table cell or a line of text starts where its words start, as Click's links in cells. Mostly with `link`."
+                "flush": "No height and no side padding of the size: a link in a table cell or a line of text starts where its words start, as Click's links in cells. Mostly with `link`.",
+                "mono": "The words in a monospace face at 13px instead of the size's text: an id or a phone number as a link, as Click prints them. Mostly with `link` and `flush`."
             },
             "slots": {
                 "default": "The word on the button.",

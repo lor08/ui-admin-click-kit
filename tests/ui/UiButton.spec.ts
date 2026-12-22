@@ -83,4 +83,13 @@ describe('UiButton', () => {
         expect(flush.classes()).not.toContain('h-8');
         expect(flush.text()).toBe('CA-1042');
     });
+
+    it('writes its words in a 13px monospace face when mono, in place of the size\'s text', () => {
+        const phone = mount(UiButton, { props: { variant: 'link', size: 'sm', flush: true, mono: true }, slots: { default: '(415) 555-0170' } });
+        expect(phone.classes()).toEqual(expect.arrayContaining(['font-mono', 'text-[13px]', 'hover:underline']));
+        expect(phone.classes()).not.toContain('text-xs');
+        expect(phone.text()).toBe('(415) 555-0170');
+
+        expect(mount(UiButton, { props: { variant: 'link', size: 'sm' } }).classes()).not.toContain('font-mono');
+    });
 });

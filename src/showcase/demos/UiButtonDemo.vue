@@ -37,6 +37,10 @@ const t = useTrans();
                 <UiButton variant="link" size="sm" flush>CA-1042</UiButton>
             </div>
             <div class="grid justify-items-start gap-1">
+                <UiText size="xs">{{ t('ui_kit.samples.phone') }}</UiText>
+                <UiButton variant="link" size="sm" flush mono>(415) 555-0170</UiButton>
+            </div>
+            <div class="grid justify-items-start gap-1">
                 <UiText size="xs">{{ t('ui_kit.samples.button_flush_cell') }}</UiText>
                 <UiButton variant="link" size="sm">CA-1042</UiButton>
             </div>

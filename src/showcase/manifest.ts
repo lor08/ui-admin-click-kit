@@ -322,6 +322,7 @@ export const manifest: KitEntry[] = [
             { name: 'loading', type: 'boolean', default: 'false' },
             { name: 'wrap', type: 'boolean', default: 'false' },
             { name: 'flush', type: 'boolean', default: 'false' },
+            { name: 'mono', type: 'boolean', default: 'false' },
         ],
         slots: ['default', 'icon', 'trailing'],
         events: [],
@@ -329,7 +330,8 @@ export const manifest: KitEntry[] = [
     <template #icon><Plus class="h-4 w-4" /></template>
     {{ t('projects.create') }}
 </UiButton>
-<UiButton variant="link" size="sm" flush @click="openCustomer(row.id)">{{ row.compact_id }}</UiButton>`,
+<UiButton variant="link" size="sm" flush @click="openCustomer(row.id)">{{ row.compact_id }}</UiButton>
+<UiButton variant="link" size="sm" flush mono @click="openPhone(row.phone)">{{ row.phone_display }}</UiButton>`,
     },
     {
         name: 'UiSegmentedControl',
