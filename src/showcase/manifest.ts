@@ -321,13 +321,15 @@ export const manifest: KitEntry[] = [
             { name: 'disabled', type: 'boolean', default: 'false' },
             { name: 'loading', type: 'boolean', default: 'false' },
             { name: 'wrap', type: 'boolean', default: 'false' },
+            { name: 'flush', type: 'boolean', default: 'false' },
         ],
         slots: ['default', 'icon', 'trailing'],
         events: [],
         snippet: `<UiButton :loading="form.processing" @click="save">
     <template #icon><Plus class="h-4 w-4" /></template>
     {{ t('projects.create') }}
-</UiButton>`,
+</UiButton>
+<UiButton variant="link" size="sm" flush @click="openCustomer(row.id)">{{ row.compact_id }}</UiButton>`,
     },
     {
         name: 'UiSegmentedControl',

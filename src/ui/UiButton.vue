@@ -24,8 +24,10 @@ const props = withDefaults(
         loading?: boolean;
         /** The words break into lines and start at the left: a link that is a whole sentence. */
         wrap?: boolean;
+        /** No box of the size, no height and no side padding: a link that sits in a table cell or a line of text where its words start, as Click's `btn-link p-0`. */
+        flush?: boolean;
     }>(),
-    { variant: 'primary', href: undefined, download: false, newTab: false, type: 'button', size: 'md', block: false, disabled: false, loading: false, wrap: false },
+    { variant: 'primary', href: undefined, download: false, newTab: false, type: 'button', size: 'md', block: false, disabled: false, loading: false, wrap: false, flush: false },
 );
 
 const variants: Record<ButtonVariant, string> = {
@@ -38,10 +40,16 @@ const variants: Record<ButtonVariant, string> = {
     link: 'h-auto px-0 py-0 text-brand-600 underline-offset-4 hover:underline focus-visible:outline-brand-600',
 };
 
-const sizes: Record<ButtonSize, string> = {
-    sm: 'h-8 px-3 text-xs',
-    md: 'h-9 px-4 text-sm',
-    lg: 'h-10 px-5 text-sm',
+const boxes: Record<ButtonSize, string> = {
+    sm: 'h-8 px-3',
+    md: 'h-9 px-4',
+    lg: 'h-10 px-5',
+};
+
+const texts: Record<ButtonSize, string> = {
+    sm: 'text-xs',
+    md: 'text-sm',
+    lg: 'text-sm',
 };
 
 const classes = computed(() => [
@@ -49,7 +57,8 @@ const classes = computed(() => [
     props.wrap ? 'justify-start text-left' : 'justify-center whitespace-nowrap',
     'focus-visible:outline-2 focus-visible:outline-offset-2',
     'disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50',
-    sizes[props.size],
+    props.flush ? '' : boxes[props.size],
+    texts[props.size],
     variants[props.variant],
     props.block ? 'w-full' : '',
 ]);

@@ -72,4 +72,15 @@ describe('UiButton', () => {
         expect(mount(UiButton, { props: { variant: 'ghost' } }).classes()).toContain('text-brand-600');
         expect(mount(UiButton, { props: { variant: 'link' } }).classes()).toContain('hover:underline');
     });
+
+    it("keeps the size's box unless flush, then only its words' size", () => {
+        const boxed = mount(UiButton, { props: { variant: 'link', size: 'sm' }, slots: { default: 'CA-1042' } });
+        expect(boxed.classes()).toEqual(expect.arrayContaining(['h-8', 'px-3', 'text-xs']));
+
+        const flush = mount(UiButton, { props: { variant: 'link', size: 'sm', flush: true }, slots: { default: 'CA-1042' } });
+        expect(flush.classes()).toEqual(expect.arrayContaining(['text-xs', 'px-0', 'hover:underline']));
+        expect(flush.classes()).not.toContain('px-3');
+        expect(flush.classes()).not.toContain('h-8');
+        expect(flush.text()).toBe('CA-1042');
+    });
 });

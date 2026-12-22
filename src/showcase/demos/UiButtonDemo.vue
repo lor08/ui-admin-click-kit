@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import UiButton from '../../ui/UiButton.vue';
+import UiText from '../../ui/UiText.vue';
 import { useTrans } from '../words';
 import { Pencil, Plus, Trash2 } from '@lucide/vue';
 
@@ -29,6 +30,16 @@ const t = useTrans();
             <UiButton variant="secondary"><template #icon><Pencil class="h-4 w-4" /></template>{{ t('ui_kit.samples.edit') }}</UiButton>
             <UiButton variant="danger" size="sm"><template #icon><Trash2 class="h-4 w-4" /></template>{{ t('ui_kit.samples.delete') }}</UiButton>
             <UiButton href="/people" variant="secondary">href</UiButton>
+        </div>
+        <div class="flex flex-wrap gap-8">
+            <div class="grid justify-items-start gap-1">
+                <UiText size="xs">{{ t('ui_kit.samples.button_flush_cell') }}</UiText>
+                <UiButton variant="link" size="sm" flush>CA-1042</UiButton>
+            </div>
+            <div class="grid justify-items-start gap-1">
+                <UiText size="xs">{{ t('ui_kit.samples.button_flush_cell') }}</UiText>
+                <UiButton variant="link" size="sm">CA-1042</UiButton>
+            </div>
         </div>
         <UiButton variant="secondary" block>{{ t('ui_kit.samples.block') }}</UiButton>
     </div>

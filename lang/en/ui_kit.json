@@ -417,7 +417,8 @@
                 "block": "Full width of the container.",
                 "disabled": "Not clickable, greyed out.",
                 "loading": "The request is running: disabled, with a spinner in place of the icon.",
-                "wrap": "The words break into lines and start at the left, for a link that is a whole sentence; by default a button keeps to one line."
+                "wrap": "The words break into lines and start at the left, for a link that is a whole sentence; by default a button keeps to one line.",
+                "flush": "No height and no side padding of the size: a link in a table cell or a line of text starts where its words start, as Click's links in cells. Mostly with `link`."
             },
             "slots": {
                 "default": "The word on the button.",
@@ -1922,6 +1923,7 @@
         "conflict_account": "Number in account #4821 (Seattle, main)",
         "crumb_google": "Google Ads",
         "crumb_cabinet": "Appl Repair Cities — Los Angeles, Orange County and Inland Empire",
-        "crumb_campaign": "Woodland Hills · Appliance repair · Search · Exact and phrase"
+        "crumb_campaign": "Woodland Hills · Appliance repair · Search · Exact and phrase",
+        "button_flush_cell": "Customer"
     }
 }
