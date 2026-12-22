@@ -496,7 +496,8 @@
                 "loading": "A spinner in place of the clear button.",
                 "debounce": "Milliseconds of silence before `search`; 0 fires on every keystroke.",
                 "autofocus": "Takes the focus when the page opens.",
-                "id": "The id of the control."
+                "id": "The id of the control.",
+                "disabled": "Greyed out and closed to typing; the cross is gone."
             },
             "slots": {},
             "events": {
@@ -517,7 +518,8 @@
                 "debounce": "Milliseconds of silence before `search`.",
                 "message": "A line above the options: the text is too short, nothing was found.",
                 "id": "The id of the control.",
-                "prefer": "Which option Enter takes when the options change: the first that passes, else the first. Enter waits while `loading`."
+                "prefer": "Which option Enter takes when the options change: the first that passes, else the first. Enter waits while `loading`.",
+                "disabled": "Greys the box out and keeps the list shut: while the page saves, or for a reader without the right."
             },
             "slots": {
                 "option": "One option, given `option` and whether it is `active`."

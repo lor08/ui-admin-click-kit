@@ -18,7 +18,8 @@ export interface UiComboboxOption {
  * each one in the `option` slot; `message` is a line above them (too
  * short, nothing found). Escape clears, a click outside closes. The list
  * floats over the page in a popover, so a dialog's scrolling body does
- * not cut it.
+ * not cut it. `disabled` greys the box out and keeps the list shut, as
+ * Click's picker while it saves or for a reader without the right.
  */
 const props = withDefaults(
     defineProps<{
@@ -38,8 +39,9 @@ const props = withDefaults(
          * match found", not the "Create" row above it).
          */
         prefer?: (option: T) => boolean;
+        disabled?: boolean;
     }>(),
-    { label: undefined, placeholder: undefined, loading: false, debounce: 250, message: null, id: undefined, prefer: undefined },
+    { label: undefined, placeholder: undefined, loading: false, debounce: 250, message: null, id: undefined, prefer: undefined, disabled: false },
 );
 
 // The attributes the parent gives (data-test, class) go on the box: the popover renders no element of its own.
@@ -55,7 +57,7 @@ const active = ref(-1);
 const listId = useId();
 
 const optionId = (option: T): string => `${listId}-${option.key}`;
-const shown = computed(() => open.value && (props.options.length > 0 || Boolean(props.message)));
+const shown = computed(() => open.value && !props.disabled && (props.options.length > 0 || Boolean(props.message)));
 const activeId = computed(() => {
     const option = active.value >= 0 ? props.options[active.value] : undefined;
     return option ? optionId(option) : undefined;
@@ -126,6 +128,7 @@ function onOutside(event: Event): void {
                     :label="props.label"
                     :loading="props.loading"
                     :debounce="props.debounce"
+                    :disabled="props.disabled"
                     role="combobox"
                     :aria-expanded="shown ? 'true' : 'false'"
                     :aria-controls="listId"

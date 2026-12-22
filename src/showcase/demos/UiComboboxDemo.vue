@@ -31,5 +31,8 @@ const message = computed(() => (q.value.trim().length < 3 ? t('ui_kit.samples.co
             </template>
         </UiCombobox>
         <UiText v-if="picked" tone="subtle" size="sm">{{ picked }}</UiText>
+        <UiCombobox model-value="Jane Doe" :options="[]" :label="t('ui_kit.samples.combobox_label')" disabled>
+            <template #option>-</template>
+        </UiCombobox>
     </div>
 </template>

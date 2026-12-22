@@ -74,6 +74,28 @@ describe('UiCombobox', () => {
         wrapper.unmount();
     });
 
+    it('greys out its box and keeps the list shut while disabled', async () => {
+        const wrapper = mount(UiCombobox, {
+            props: { modelValue: '', options, label: 'Channel', disabled: true },
+            slots: { option: '<template #option="{ option }">{{ option.name }}</template>' },
+            attachTo: document.body,
+        });
+        const input = wrapper.get('input');
+        expect(input.attributes('disabled')).toBeDefined();
+
+        await wrapper.setProps({ modelValue: 'ann' });
+        await flushPromises();
+        expect(input.attributes('aria-expanded')).toBe('false');
+        expect(body().find('[data-test="combobox-list"]').exists()).toBe(false);
+        expect(wrapper.find('[data-test="clear"]').exists()).toBe(false);
+
+        await wrapper.setProps({ disabled: false });
+        await flushPromises();
+        expect(input.attributes('disabled')).toBeUndefined();
+        expect(shownOptions()).toEqual(['Create "ann"', 'Jane Doe', '12 Elm Street']);
+        wrapper.unmount();
+    });
+
     it('shows its message above the options', async () => {
         const wrapper = mount(UiCombobox, { props: { modelValue: 'an', options: [], label: 'Find a person', message: 'Type at least three characters.' }, attachTo: document.body });
         await wrapper.setProps({ modelValue: 'an ' });

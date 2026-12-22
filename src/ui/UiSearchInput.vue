@@ -23,8 +23,10 @@ const props = withDefaults(
         debounce?: number;
         autofocus?: boolean;
         id?: string;
+        /** Greyed out and closed to typing; the cross is gone. */
+        disabled?: boolean;
     }>(),
-    { placeholder: undefined, label: undefined, size: 'md', loading: false, debounce: 300, autofocus: false, id: undefined },
+    { placeholder: undefined, label: undefined, size: 'md', loading: false, debounce: 300, autofocus: false, id: undefined, disabled: false },
 );
 
 const emit = defineEmits<{ 'update:modelValue': [value: string]; search: [value: string]; clear: [] }>();
@@ -90,6 +92,7 @@ onBeforeUnmount(cancel);
             :size="props.size"
             :placeholder="props.placeholder ?? t('ui.search')"
             :autofocus="props.autofocus"
+            :disabled="props.disabled"
             autocomplete="off"
             :aria-label="props.label ?? props.placeholder ?? t('ui.search')"
             class="[&_input]:pr-9 [&_input::-webkit-search-cancel-button]:hidden"
@@ -100,7 +103,7 @@ onBeforeUnmount(cancel);
         </UiInput>
         <span v-if="props.loading" class="absolute inset-y-0 right-3 flex items-center text-ink-muted"><UiSpinner size="sm" /></span>
         <button
-            v-else-if="props.modelValue !== ''"
+            v-else-if="props.modelValue !== '' && !props.disabled"
             type="button"
             class="absolute inset-y-0 right-2 my-auto flex h-6 w-6 items-center justify-center rounded text-ink-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-brand-600"
             :aria-label="t('ui.clear')"
