@@ -20,6 +20,7 @@ export { default as UiCheckboxGroup } from './UiCheckboxGroup.vue';
 export { default as UiChip } from './UiChip.vue';
 export { default as UiChipGroup } from './UiChipGroup.vue';
 export { default as UiCodeBlock } from './UiCodeBlock.vue';
+export { default as UiComboChart } from './UiComboChart.vue';
 export { default as UiCombobox } from './UiCombobox.vue';
 export { default as UiConfirmDialog } from './UiConfirmDialog.vue';
 export { default as UiCopyField } from './UiCopyField.vue';

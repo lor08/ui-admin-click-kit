@@ -1576,6 +1576,25 @@
                 "open": "The card clicked or entered.",
                 "move": "A card should go to the column `to`; the parent saves it and moves it in `columns`."
             }
+        },
+        "UiComboChart": {
+            "purpose": "Bars and lines over shared buckets, on one scale or two: money as lines, counts as bars, spans and markers over them.",
+            "when": "A dashboard chart that puts measures of different units side by side over time, as Click's Google Ads timeseries: spend and cost per CA against the money scale, the CA counts as bars (stacked or side by side) against a second one, today's bucket shaded, a hypothesis as a span between its start and end. One measure over time is a UiLineChart; how a count splits is a UiBarChart.",
+            "props": {
+                "series": "The measures in legend order: `kind` line or bar, a `tone` or one of ten numbered `color`s, the `axis` it reads against, a `stack` for bars that pile up; lines may be `dashed`, filled (`area`) and curved (`smooth`).",
+                "points": "The buckets along the x axis with the value of each series; `partial` fades the bars of a bucket still filling.",
+                "axes": "The name over each scale and how its numbers read.",
+                "bands": "Shaded spans from one bucket to another, with a word on top: today, a hypothesis that ran.",
+                "markers": "Vertical lines at buckets with a word: a start (dashed) or an end.",
+                "labelStride": "Every how many buckets a label is printed, the last always (7 for the days of a month); the kit picks one for the width without it.",
+                "hidden": "The series the legend has hidden (v-model:hidden); the chart keeps its own without it.",
+                "label": "What the chart shows; it names the chart for assistive tech and captions its table.",
+                "empty": "What the chart says when no series has a value.",
+                "height": "The height of the plot in pixels; the width is the container's."
+            },
+            "events": {
+                "update_hidden": "The keys of the hidden series after a click on the legend."
+            }
         }
     },
     "samples": {
@@ -1862,6 +1881,18 @@
         "board_ended": "Ended",
         "board_card_bids": "Raise bids on calls after 6 pm",
         "board_card_zips": "Add the ZIPs south of the bay",
-        "board_card_calls": "Call-only ads in Concord"
+        "board_card_calls": "Call-only ads in Concord",
+        "combo_label": "Spend and CA, November",
+        "combo_day": "November :day",
+        "combo_spend": "Spend",
+        "combo_cpa": "Cost/CA",
+        "combo_quality": "CA quality",
+        "combo_anyway": "Qualified anyway",
+        "combo_converted": "Converted",
+        "combo_money": "Spend $",
+        "combo_count": "CA",
+        "combo_today": "today",
+        "combo_start": "H-12 start",
+        "combo_end": "end"
     }
 }

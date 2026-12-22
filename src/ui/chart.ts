@@ -154,3 +154,130 @@ export function lineRuns(values: (number | null)[]): number[][] {
 
     return runs;
 }
+
+/** The ten colours of a UiComboChart's series beyond the tones, by number (1 to 10). */
+export type ChartColor = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
+
+export const seriesFills: Record<ChartColor, string> = {
+    1: 'bg-chart-series-1',
+    2: 'bg-chart-series-2',
+    3: 'bg-chart-series-3',
+    4: 'bg-chart-series-4',
+    5: 'bg-chart-series-5',
+    6: 'bg-chart-series-6',
+    7: 'bg-chart-series-7',
+    8: 'bg-chart-series-8',
+    9: 'bg-chart-series-9',
+    10: 'bg-chart-series-10',
+};
+
+export const seriesStrokes: Record<ChartColor, string> = {
+    1: 'stroke-chart-series-1',
+    2: 'stroke-chart-series-2',
+    3: 'stroke-chart-series-3',
+    4: 'stroke-chart-series-4',
+    5: 'stroke-chart-series-5',
+    6: 'stroke-chart-series-6',
+    7: 'stroke-chart-series-7',
+    8: 'stroke-chart-series-8',
+    9: 'stroke-chart-series-9',
+    10: 'stroke-chart-series-10',
+};
+
+export const seriesAreas: Record<ChartColor, string> = {
+    1: 'fill-chart-series-1/15',
+    2: 'fill-chart-series-2/15',
+    3: 'fill-chart-series-3/15',
+    4: 'fill-chart-series-4/15',
+    5: 'fill-chart-series-5/15',
+    6: 'fill-chart-series-6/15',
+    7: 'fill-chart-series-7/15',
+    8: 'fill-chart-series-8/15',
+    9: 'fill-chart-series-9/15',
+    10: 'fill-chart-series-10/15',
+};
+
+/** The tinted ground of a band of a UiComboChart per tone: a span of time to see at a glance. */
+export const chartBands: Record<Tone, string> = {
+    neutral: 'bg-chart-neutral/15',
+    brand: 'bg-chart-brand/15',
+    success: 'bg-chart-success/15',
+    warning: 'bg-chart-warning/15',
+    danger: 'bg-chart-danger/15',
+    info: 'bg-chart-info/15',
+    purple: 'bg-chart-purple/15',
+};
+
+/** One measure of a UiComboChart: a line or a bar, on the left scale or the right one. */
+export interface UiComboChartSeries {
+    key: string;
+    label: string;
+    kind: 'line' | 'bar';
+    /** A tone, or `color`, one of ten numbered colours for more series than the tones tell apart. */
+    tone?: Tone;
+    color?: ChartColor;
+    /** The scale the series reads against; `right` opens a second scale on the right (counts beside money). */
+    axis?: 'left' | 'right';
+    /** Bars with the same stack pile up in one column; bars without one stand side by side. */
+    stack?: string;
+    /** Lines: dashed (a plan, a second measure of the same thing), filled to zero, curved through the points. */
+    dashed?: boolean;
+    area?: boolean;
+    smooth?: boolean;
+}
+
+/** One bucket of the x axis; `partial` marks one still filling (today), whose bars are drawn faded. */
+export interface UiComboChartPoint extends UiLineChartPoint {
+    partial?: boolean;
+}
+
+/** A scale of a UiComboChart: its name over it and how its numbers read. */
+export interface UiComboChartAxis {
+    label?: string;
+    format?: (value: number) => string;
+}
+
+/** A shaded span of buckets, `from` to `to` (keys of points, both included): today's bucket, a hypothesis that ran. */
+export interface UiComboChartBand {
+    from: string;
+    to: string;
+    label?: string;
+    tone?: Tone;
+}
+
+/** A vertical line at a bucket: the start or the end of something. */
+export interface UiComboChartMarker {
+    key: string;
+    label: string;
+    tone?: Tone;
+    dashed?: boolean;
+}
+
+/**
+ * A path through points of the 0..100 box, straight or curved. The curve
+ * passes through every point, its control points kept between the
+ * heights of the two points they join so it never swings past them.
+ */
+export function chartPath(points: [number, number][], smooth: boolean): string {
+    const [first, ...rest] = points;
+    if (first === undefined) {
+        return '';
+    }
+    if (!smooth || points.length < 3) {
+        return `M${points.map(([x, y]) => `${x} ${y}`).join('L')}`;
+    }
+    const clamp = (value: number, a: number, b: number): number => Math.min(Math.max(value, Math.min(a, b)), Math.max(a, b));
+    let path = `M${first[0]} ${first[1]}`;
+    rest.forEach((point, index) => {
+        const from = points[index]!;
+        const before = points[index - 1] ?? from;
+        const after = points[index + 2] ?? point;
+        const c1x = from[0] + (point[0] - before[0]) / 6;
+        const c1y = clamp(from[1] + (point[1] - before[1]) / 6, from[1], point[1]);
+        const c2x = point[0] - (after[0] - from[0]) / 6;
+        const c2y = clamp(point[1] - (after[1] - from[1]) / 6, from[1], point[1]);
+        path += `C${c1x} ${c1y} ${c2x} ${c2y} ${point[0]} ${point[1]}`;
+    });
+
+    return path;
+}

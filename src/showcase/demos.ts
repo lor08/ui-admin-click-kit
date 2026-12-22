@@ -30,6 +30,7 @@ import UiDropdownDemo from './demos/UiDropdownDemo.vue';
 import UiEmptyStateDemo from './demos/UiEmptyStateDemo.vue';
 import UiFieldErrorDemo from './demos/UiFieldErrorDemo.vue';
 import UiFileInputDemo from './demos/UiFileInputDemo.vue';
+import UiComboChartDemo from './demos/UiComboChartDemo.vue';
 import UiComboboxDemo from './demos/UiComboboxDemo.vue';
 import UiFilterBarDemo from './demos/UiFilterBarDemo.vue';
 import UiFormDemo from './demos/UiFormDemo.vue';
@@ -103,6 +104,7 @@ export const demos: Record<string, Component> = {
     UiTable: UiTableDemo,
     UiSearchInput: UiSearchInputDemo,
     UiFileInput: UiFileInputDemo,
+    UiComboChart: UiComboChartDemo,
     UiCombobox: UiComboboxDemo,
     UiFilterBar: UiFilterBarDemo,
     UiBadge: UiBadgeDemo,

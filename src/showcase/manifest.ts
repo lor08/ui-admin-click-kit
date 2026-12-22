@@ -579,6 +579,40 @@ export const manifest: KitEntry[] = [
 />`,
     },
     {
+        name: 'UiComboChart',
+        group: 'data',
+        props: [
+            {
+                name: 'series',
+                type: "{ key: string; label: string; kind: 'line' | 'bar'; tone?: Tone; color?: 1..10; axis?: 'left' | 'right'; stack?: string; dashed?: boolean; area?: boolean; smooth?: boolean }[]",
+            },
+            { name: 'points', type: '{ key: string; label: string; values: Record<string, number | null>; hint?: string; partial?: boolean }[]' },
+            { name: 'axes', type: '{ left?: { label?: string; format?: (value: number) => string }; right?: { label?: string; format?: (value: number) => string } }', default: '{}' },
+            { name: 'bands', type: '{ from: string; to: string; label?: string; tone?: Tone }[]', default: '[]' },
+            { name: 'markers', type: '{ key: string; label: string; tone?: Tone; dashed?: boolean }[]', default: '[]' },
+            { name: 'labelStride', type: 'number', default: 'undefined' },
+            { name: 'hidden', type: 'string[]', default: 'undefined' },
+            { name: 'label', type: 'string', default: 'undefined' },
+            { name: 'empty', type: 'string', default: 'undefined' },
+            { name: 'height', type: 'number', default: '240' },
+        ],
+        slots: [],
+        events: ['update:hidden'],
+        snippet: `<UiComboChart
+    :label="t('google.chart.title')"
+    :series="[
+        { key: 'spend', label: t('google.chart.spend'), kind: 'line', color: 1, smooth: true },
+        { key: 'quality', label: t('google.chart.ca_quality'), kind: 'bar', axis: 'right', color: 5, stack: 'google' },
+        { key: 'anyway', label: t('google.chart.qualified_anyway'), kind: 'bar', axis: 'right', color: 2, stack: 'google' },
+    ]"
+    :points="props.buckets"
+    :axes="{ left: { label: 'Spend $', format: money }, right: { label: 'CA' } }"
+    :bands="[{ from: today, to: today, label: t('google.chart.today') }]"
+    :markers="[{ key: started, label: t('google.chart.started', { id: 'H-12' }), tone: 'brand', dashed: true }]"
+    :label-stride="7"
+/>`,
+    },
+    {
         name: 'UiTimelineBar',
         group: 'data',
         props: [
