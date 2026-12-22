@@ -3,7 +3,7 @@ import UiSpinner from './UiSpinner.vue';
 import { kitLink } from './kit';
 import { computed } from 'vue';
 
-/** `warning` and `warning-outline` are Click's btn-warning and btn-outline-warning: an action that is allowed but bends a rule (send despite a hold, rewrite history). */
+/** `warning` and `warning-outline` are Click's btn-warning and btn-outline-warning, Bootstrap's amber with black words: an action that is allowed but bends a rule (send despite a hold, rewrite history). */
 export type ButtonVariant = 'primary' | 'secondary' | 'danger' | 'warning' | 'warning-outline' | 'ghost' | 'link';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
@@ -32,8 +32,8 @@ const variants: Record<ButtonVariant, string> = {
     primary: 'bg-brand-600 text-surface hover:bg-brand-700 focus-visible:outline-brand-600',
     secondary: 'border border-line bg-surface text-ink hover:bg-canvas focus-visible:outline-brand-600',
     danger: 'bg-danger text-surface hover:opacity-90 focus-visible:outline-danger',
-    warning: 'bg-warning text-surface hover:opacity-90 focus-visible:outline-warning',
-    'warning-outline': 'border border-warning bg-surface text-warning hover:bg-warning-surface focus-visible:outline-warning',
+    warning: 'border border-warning-fill bg-warning-fill text-on-warning-fill hover:border-warning-fill-hover hover:bg-warning-fill-hover focus-visible:outline-warning-fill',
+    'warning-outline': 'border border-warning-fill bg-transparent text-warning-fill hover:bg-warning-fill hover:text-on-warning-fill focus-visible:outline-warning-fill',
     ghost: 'text-brand-600 hover:bg-brand-50 focus-visible:outline-brand-600',
     link: 'h-auto px-0 py-0 text-brand-600 underline-offset-4 hover:underline focus-visible:outline-brand-600',
 };

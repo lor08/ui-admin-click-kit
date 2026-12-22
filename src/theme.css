@@ -33,6 +33,10 @@
     --color-danger-surface: #fef2f2;
     --color-warning: #b45309;
     --color-warning-surface: #fffbeb;
+    /* Click's Bootstrap warning button: amber with black words in both themes, darker on hover. */
+    --color-warning-fill: #ffc107;
+    --color-warning-fill-hover: #ffca2c;
+    --color-on-warning-fill: #000000;
     --color-info: #0e7490;
     --color-info-surface: #ecfeff;
     /* Click's colour of what a record inherits from its parent level. */
@@ -187,6 +191,9 @@
         --color-danger-surface: #2f1517;
         --color-warning: #fbbf24;
         --color-warning-surface: #2d2209;
+        --color-warning-fill: #ffc107;
+        --color-warning-fill-hover: #ffca2c;
+        --color-on-warning-fill: #000000;
         --color-info: #22d3ee;
         --color-info-surface: #0b2830;
         --color-purple: #d8b4fe;
@@ -238,6 +245,9 @@
     --color-danger-surface: #2f1517;
     --color-warning: #fbbf24;
     --color-warning-surface: #2d2209;
+    --color-warning-fill: #ffc107;
+    --color-warning-fill-hover: #ffca2c;
+    --color-on-warning-fill: #000000;
     --color-info: #22d3ee;
     --color-info-surface: #0b2830;
     --color-purple: #d8b4fe;

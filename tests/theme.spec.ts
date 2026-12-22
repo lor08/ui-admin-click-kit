@@ -57,6 +57,8 @@ const readable: [string, string][] = [
     ['purple', 'purple-surface'],
     ['danger', 'surface'],
     ['warning', 'surface'],
+    ['on-warning-fill', 'warning-fill'],
+    ['on-warning-fill', 'warning-fill-hover'],
 ];
 
 describe('the theme', () => {

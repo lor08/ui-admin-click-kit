@@ -58,13 +58,14 @@ describe('UiButton', () => {
         expect(wrapper.text()).toBe('Send');
     });
 
-    it("renders Click's warning buttons, filled and outlined", () => {
+    it("renders Click's warning buttons, Bootstrap's amber with black words, filled and outlined", () => {
         const filled = mount(UiButton, { props: { variant: 'warning' }, slots: { default: 'Send anyway' } });
-        expect(filled.classes()).toEqual(expect.arrayContaining(['bg-warning', 'text-surface']));
+        expect(filled.classes()).toEqual(expect.arrayContaining(['bg-warning-fill', 'text-on-warning-fill', 'hover:bg-warning-fill-hover']));
+        expect(filled.classes()).not.toContain('text-surface');
 
         const outlined = mount(UiButton, { props: { variant: 'warning-outline' } });
-        expect(outlined.classes()).toEqual(expect.arrayContaining(['border-warning', 'text-warning', 'bg-surface']));
-        expect(outlined.classes()).not.toContain('bg-warning');
+        expect(outlined.classes()).toEqual(expect.arrayContaining(['border-warning-fill', 'text-warning-fill', 'bg-transparent', 'hover:bg-warning-fill', 'hover:text-on-warning-fill']));
+        expect(outlined.classes()).not.toContain('bg-warning-fill');
     });
 
     it('renders ghost and link variants without a background', () => {
