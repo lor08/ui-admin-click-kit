@@ -14,6 +14,14 @@ describe('UiText', () => {
         expect(code.text()).toBe('projects.view');
     });
 
+    it("writes at 13px on request, Click's size of a plain number in a table, and only at that size", () => {
+        const phone = mount(UiText, { props: { size: '13', mono: true, nowrap: true }, slots: { default: '+1 415 555 0170' } });
+
+        expect(phone.classes()).toEqual(expect.arrayContaining(['text-[13px]', 'font-mono', 'whitespace-nowrap']));
+        expect(phone.classes()).not.toContain('text-sm');
+        expect(phone.classes()).not.toContain('text-xs');
+    });
+
     it.each([
         ['success', 'text-success'],
         ['warning', 'text-warning'],

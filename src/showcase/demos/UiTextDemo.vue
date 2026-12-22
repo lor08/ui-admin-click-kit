@@ -13,6 +13,7 @@ const t = useTrans();
         <div class="max-w-28 space-y-1">
             <UiText mono block>+1 (415) 555-0170</UiText>
             <UiText mono nowrap block>+1 (415) 555-0170</UiText>
+            <UiText mono nowrap block size="13">+1 (415) 555-0170</UiText>
         </div>
         <p>
             <UiText tone="success">{{ t('ui_kit.samples.text_up') }}</UiText> ·

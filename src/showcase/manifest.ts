@@ -521,7 +521,7 @@ export const manifest: KitEntry[] = [
         group: 'data',
         props: [
             { name: 'tone', type: "'default' | 'muted' | 'subtle' | 'success' | 'warning' | 'danger' | 'info'", default: "'muted'" },
-            { name: 'size', type: "'sm' | 'xs'", default: "'sm'" },
+            { name: 'size', type: "'sm' | 'xs' | '13'", default: "'sm'" },
             { name: 'mono', type: 'boolean', default: 'false' },
             { name: 'block', type: 'boolean', default: 'false' },
             { name: 'lines', type: 'boolean', default: 'false' },
@@ -532,7 +532,7 @@ export const manifest: KitEntry[] = [
         events: [],
         snippet: `<UiText v-if="row.roles.length === 0" tone="subtle">{{ t('people.no_roles') }}</UiText>
 <UiText block icon="info">{{ t('geo.confirm.applies_now') }}</UiText>
-<UiText mono nowrap>{{ row.phone_display }}</UiText>`,
+<UiText mono nowrap size="13">{{ row.phone_display }}</UiText>`,
     },
     {
         name: 'UiAvatar',

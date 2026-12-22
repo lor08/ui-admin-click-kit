@@ -4,6 +4,7 @@ import { computed } from 'vue';
 
 export type TextTone = 'default' | 'muted' | 'subtle' | 'success' | 'warning' | 'danger' | 'info';
 export type TextIcon = 'info' | 'warning' | 'success' | 'danger';
+export type TextSize = 'sm' | 'xs' | '13';
 
 /**
  * A run of secondary text: a note beside a value, the placeholder of an
@@ -14,8 +15,10 @@ export type TextIcon = 'info' | 'warning' | 'success' | 'danger';
  * the words in their own colour, as Click's "ⓘ" before a note. A mono
  * run breaks anywhere so a long id cannot widen its column; `nowrap`
  * keeps any run on one line instead, as Click's phone number in a cell.
+ * `size` is 14px (`sm`), 12px (`xs`) or 13px (`13`), Click's size of a
+ * plain number in a table, as `.sm-phone` beside a 13px mono link.
  */
-const props = withDefaults(defineProps<{ tone?: TextTone; size?: 'sm' | 'xs'; mono?: boolean; block?: boolean; lines?: boolean; nowrap?: boolean; icon?: TextIcon | null }>(), {
+const props = withDefaults(defineProps<{ tone?: TextTone; size?: TextSize; mono?: boolean; block?: boolean; lines?: boolean; nowrap?: boolean; icon?: TextIcon | null }>(), {
     tone: 'muted',
     size: 'sm',
     mono: false,
@@ -35,9 +38,11 @@ const tones: Record<TextTone, string> = {
     info: 'text-info',
 };
 
+const sizes: Record<TextSize, string> = { sm: 'text-sm', xs: 'text-xs', '13': 'text-[13px]' };
+
 const icons = { info: Info, warning: TriangleAlert, success: CircleCheck, danger: CircleX } as const;
 
-const classes = computed(() => [tones[props.tone], props.size === 'xs' ? 'text-xs' : 'text-sm', props.mono ? 'font-mono' : '', props.nowrap ? 'whitespace-nowrap' : props.mono ? '[overflow-wrap:anywhere]' : '', props.lines && !props.nowrap ? 'whitespace-pre-line' : '']);
+const classes = computed(() => [tones[props.tone], sizes[props.size], props.mono ? 'font-mono' : '', props.nowrap ? 'whitespace-nowrap' : props.mono ? '[overflow-wrap:anywhere]' : '', props.lines && !props.nowrap ? 'whitespace-pre-line' : '']);
 </script>
 
 <template>

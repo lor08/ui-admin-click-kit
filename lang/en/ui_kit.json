@@ -593,7 +593,7 @@
             "when": "Wherever a page would otherwise colour a span itself: \"no roles\" in a cell, \"never\" for a date, a permission name in monospace, a line of explanation that belongs to no control (that one is UiHelpText).",
             "props": {
                 "tone": "`muted` for secondary words, `subtle` for a placeholder, `default` for body text in a mono or small run; `success`, `warning`, `danger` and `info` for words that are good or bad news (a delta, an error under a box).",
-                "size": "Small or extra small.",
+                "size": "Small (`sm`, 14px), extra small (`xs`, 12px) or `13`, 13px: Click's plain number in a table (`.sm-phone`), the size of a mono UiButton link beside it.",
                 "mono": "Monospace, for a name from the code.",
                 "block": "A paragraph of its own instead of an inline run.",
                 "lines": "Keeps the line breaks of the text, as notes or a message are typed.",
