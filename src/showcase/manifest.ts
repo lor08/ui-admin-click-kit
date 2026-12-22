@@ -324,6 +324,7 @@ export const manifest: KitEntry[] = [
             { name: 'wrap', type: 'boolean', default: 'false' },
             { name: 'flush', type: 'boolean', default: 'false' },
             { name: 'mono', type: 'boolean', default: 'false' },
+            { name: 'inherit', type: 'boolean', default: 'false' },
         ],
         slots: ['default', 'icon', 'trailing'],
         events: [],
@@ -332,7 +333,8 @@ export const manifest: KitEntry[] = [
     {{ t('projects.create') }}
 </UiButton>
 <UiButton variant="link" size="sm" flush @click="openCustomer(row.id)">{{ row.compact_id }}</UiButton>
-<UiButton variant="link" size="sm" flush mono @click="openPhone(row.phone)">{{ row.phone_display }}</UiButton>`,
+<UiButton variant="link" size="sm" flush mono @click="openPhone(row.phone)">{{ row.phone_display }}</UiButton>
+<UiButton variant="link" flush inherit :href="cell.leads_href" new-tab>{{ cell.leads }}</UiButton>`,
     },
     {
         name: 'UiSegmentedControl',

@@ -92,4 +92,17 @@ describe('UiButton', () => {
 
         expect(mount(UiButton, { props: { variant: 'link', size: 'sm' } }).classes()).not.toContain('font-mono');
     });
+
+    it("takes the colour and weight of the text around it with inherit, as Click's report cells, and only as a link", () => {
+        const figure = mount(UiButton, { props: { variant: 'link', flush: true, inherit: true, href: '/leads?week=7' }, slots: { default: '42' } });
+        expect(figure.classes()).toEqual(expect.arrayContaining(['text-inherit', '[font-weight:inherit]', 'px-0']));
+        expect(figure.classes()).not.toContain('text-brand-600');
+        expect(figure.classes()).not.toContain('hover:underline');
+        expect(figure.classes()).not.toContain('font-medium');
+        expect(figure.attributes('href')).toBe('/leads?week=7');
+
+        const plain = mount(UiButton, { props: { variant: 'link' } });
+        expect(plain.classes()).toEqual(expect.arrayContaining(['text-brand-600', 'hover:underline', 'font-medium']));
+        expect(mount(UiButton, { props: { inherit: true } }).classes()).toEqual(expect.arrayContaining(['bg-brand-600', 'font-medium']));
+    });
 });

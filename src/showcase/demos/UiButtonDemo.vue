@@ -44,6 +44,10 @@ const t = useTrans();
                 <UiText size="xs">{{ t('ui_kit.samples.button_flush_cell') }}</UiText>
                 <UiButton variant="link" size="sm">CA-1042</UiButton>
             </div>
+            <div class="grid justify-items-start gap-1">
+                <UiText size="xs">{{ t('ui_kit.samples.button_inherit_cell') }}</UiText>
+                <span class="text-sm text-ink"><UiButton variant="link" flush inherit>42</UiButton> / <span class="font-semibold"><UiButton variant="link" flush inherit>7</UiButton></span></span>
+            </div>
         </div>
         <UiButton variant="secondary" block>{{ t('ui_kit.samples.block') }}</UiButton>
     </div>

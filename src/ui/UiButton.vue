@@ -28,8 +28,10 @@ const props = withDefaults(
         flush?: boolean;
         /** The words in a monospace face at 13px in place of the size's text: an id or a phone number as a link, as Click's `btn-link font-monospace`. */
         mono?: boolean;
+        /** With `variant="link"`: the colour and weight of the text around it and no underline, as Click's report cells link a figure with `color: inherit; text-decoration: none`. */
+        inherit?: boolean;
     }>(),
-    { variant: 'primary', href: undefined, download: false, newTab: false, type: 'button', size: 'md', block: false, disabled: false, loading: false, wrap: false, flush: false, mono: false },
+    { variant: 'primary', href: undefined, download: false, newTab: false, type: 'button', size: 'md', block: false, disabled: false, loading: false, wrap: false, flush: false, mono: false, inherit: false },
 );
 
 const variants: Record<ButtonVariant, string> = {
@@ -41,6 +43,8 @@ const variants: Record<ButtonVariant, string> = {
     ghost: 'text-brand-600 hover:bg-brand-50 focus-visible:outline-brand-600',
     link: 'h-auto px-0 py-0 text-brand-600 underline-offset-4 hover:underline focus-visible:outline-brand-600',
 };
+
+const inheritedLink = 'h-auto px-0 py-0 text-inherit [font-weight:inherit] focus-visible:outline-current';
 
 const boxes: Record<ButtonSize, string> = {
     sm: 'h-8 px-3',
@@ -55,13 +59,13 @@ const texts: Record<ButtonSize, string> = {
 };
 
 const classes = computed(() => [
-    'inline-flex shrink-0 items-center gap-2 rounded-control font-medium transition-colors',
+    'inline-flex shrink-0 items-center gap-2 rounded-control transition-colors',
     props.wrap ? 'justify-start text-left' : 'justify-center whitespace-nowrap',
     'focus-visible:outline-2 focus-visible:outline-offset-2',
     'disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50',
     props.flush ? '' : boxes[props.size],
     props.mono ? 'font-mono text-[13px]' : texts[props.size],
-    variants[props.variant],
+    props.inherit && props.variant === 'link' ? inheritedLink : ['font-medium', variants[props.variant]],
     props.block ? 'w-full' : '',
 ]);
 
