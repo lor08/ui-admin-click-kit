@@ -32,4 +32,22 @@ describe('UiCheckbox', () => {
         expect(wrapper.get('input').attributes('aria-invalid')).toBe('true');
         expect(wrapper.get('[data-test="error"]').text()).toBe('You must accept.');
     });
+
+    it('is a bare box named for assistive tech when its label is hidden', () => {
+        const wrapper = mount(UiCheckbox, { props: { modelValue: false, label: 'Select row 12', hideLabel: true } });
+
+        expect(wrapper.get('[data-test="checkbox-label"]').classes()).toContain('sr-only');
+        expect(wrapper.get('label').attributes('for')).toBe(wrapper.get('input').attributes('id'));
+        expect(wrapper.get('label').text()).toBe('Select row 12');
+    });
+
+    it('puts aria-label and data attributes on the input and class on the wrapper', () => {
+        const wrapper = mount(UiCheckbox, { props: { modelValue: true, label: '', hideLabel: true }, attrs: { 'aria-label': 'Select call 7', 'data-row': '7', class: 'mx-auto' } });
+
+        expect(wrapper.get('input').attributes('aria-label')).toBe('Select call 7');
+        expect(wrapper.get('input').attributes('data-row')).toBe('7');
+        expect(wrapper.attributes('aria-label')).toBeUndefined();
+        expect(wrapper.classes()).toContain('mx-auto');
+        expect(wrapper.get('input').classes()).not.toContain('mx-auto');
+    });
 });

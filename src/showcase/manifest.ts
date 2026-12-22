@@ -205,10 +205,12 @@ export const manifest: KitEntry[] = [
             { name: 'disabled', type: 'boolean', default: 'false' },
             { name: 'indeterminate', type: 'boolean', default: 'false' },
             { name: 'mono', type: 'boolean', default: 'false' },
+            { name: 'hideLabel', type: 'boolean', default: 'false' },
         ],
         slots: [],
         events: ['update:modelValue'],
-        snippet: `<UiCheckbox v-model="form.primary" :label="t('people.form.primary')" :description="t('people.form.primary_hint')" />`,
+        snippet: `<UiCheckbox v-model="form.primary" :label="t('people.form.primary')" :description="t('people.form.primary_hint')" />
+<UiCheckbox :model-value="selected.has(row.id)" :label="t('calls.select_row', { id: row.id })" hide-label @update:model-value="toggle(row.id)" />`,
     },
     {
         name: 'UiCheckboxGroup',

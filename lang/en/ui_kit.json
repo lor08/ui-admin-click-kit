@@ -281,7 +281,8 @@
                 "id": "The id of the box; generated when absent.",
                 "disabled": "Greyed out.",
                 "indeterminate": "Some, not all, of what the box stands for is checked (the box of a group).",
-                "mono": "The label in monospace, for a name from the code."
+                "mono": "The label in monospace, for a name from the code.",
+                "hideLabel": "The label is read out but not shown: the bare box of a table row."
             },
             "slots": {},
             "events": {
@@ -1791,6 +1792,7 @@
         "held": "Held",
         "text_up": "+$120 (+9%)",
         "text_held": "3 held",
-        "text_down": "−$40 (−4%)"
+        "text_down": "−$40 (−4%)",
+        "select_row": "Select row 12"
     }
 }
