@@ -1,25 +1,34 @@
 <script setup lang="ts">
 import UiIconButton from './UiIconButton.vue';
 import { useTrans } from './kit';
-import { X } from '@lucide/vue';
+import { CircleCheck, CircleX, Info, TriangleAlert, X } from '@lucide/vue';
 import { DialogClose, DialogContent, DialogDescription, DialogOverlay, DialogPortal, DialogRoot, DialogTitle } from 'reka-ui';
 
-type Size = 'sm' | 'md' | 'lg' | 'xl';
+type Size = 'sm' | 'md' | 'lg' | 'xl' | '2xl';
+type Icon = 'info' | 'warning' | 'success' | 'danger';
 
 /**
  * A dialog over the page: focus is trapped inside, Escape and the backdrop
  * ask to close, focus returns to where it was. The parent owns `open`.
+ * `icon` puts a sign before the title (Click's confirmations: a warning
+ * before the question, a tick on the result); the `meta` slot is a row of
+ * badges above the title, as Click's entity card names its level and
+ * status there.
  */
-const props = withDefaults(defineProps<{ open: boolean; title: string; description?: string | null; size?: Size }>(), {
+const props = withDefaults(defineProps<{ open: boolean; title: string; description?: string | null; size?: Size; icon?: Icon | null }>(), {
     description: null,
     size: 'md',
+    icon: null,
 });
 
 const emit = defineEmits<{ close: [] }>();
 
 const t = useTrans();
 
-const sizes: Record<Size, string> = { sm: 'max-w-sm', md: 'max-w-lg', lg: 'max-w-2xl', xl: 'max-w-4xl' };
+const sizes: Record<Size, string> = { sm: 'max-w-sm', md: 'max-w-lg', lg: 'max-w-2xl', xl: 'max-w-4xl', '2xl': 'max-w-[80rem]' };
+
+const icons = { info: Info, warning: TriangleAlert, success: CircleCheck, danger: CircleX } as const;
+const iconTones: Record<Icon, string> = { info: 'text-info', warning: 'text-warning', success: 'text-success', danger: 'text-danger' };
 
 function onOpenChange(open: boolean): void {
     if (!open) {
@@ -54,7 +63,11 @@ function focusFirstControl(event: Event): void {
             >
                 <header class="flex items-start justify-between gap-4 px-6 pt-6">
                     <div class="min-w-0">
-                        <DialogTitle class="text-base font-semibold text-ink">{{ props.title }}</DialogTitle>
+                        <div v-if="$slots.meta" class="mb-1 flex flex-wrap items-center gap-1.5" data-test="modal-meta"><slot name="meta" /></div>
+                        <DialogTitle class="flex items-start gap-2 text-base font-semibold text-ink">
+                            <component :is="icons[props.icon]" v-if="props.icon" class="mt-0.5 h-5 w-5 shrink-0" :class="iconTones[props.icon]" aria-hidden="true" :data-icon="props.icon" />
+                            <span>{{ props.title }}</span>
+                        </DialogTitle>
                         <DialogDescription v-if="props.description" class="mt-1 text-sm text-ink-muted">{{ props.description }}</DialogDescription>
                     </div>
                     <DialogClose as-child>

@@ -44,4 +44,34 @@ describe('UiModal', () => {
 
         wrapper.unmount();
     });
+
+    it('puts a sign before the title in the tone it names, badges above it, and opens 1280px wide', async () => {
+        const wrapper = mount(UiModal, { props: { open: true, title: 'Remove ZIP?', icon: 'warning', size: '2xl' }, slots: { meta: '<span class="badge">Campaign</span>' }, attachTo: document.body });
+        await new Promise((resolve) => setTimeout(resolve, 0));
+
+        const dialog = document.querySelector('[role="dialog"]') as HTMLElement;
+        const title = document.getElementById(dialog.getAttribute('aria-labelledby') ?? '') as HTMLElement;
+        expect(title.textContent?.trim()).toBe('Remove ZIP?');
+        const sign = title.querySelector('svg[data-icon="warning"]');
+        expect(sign?.getAttribute('aria-hidden')).toBe('true');
+        expect(sign?.getAttribute('class')).toContain('text-warning');
+        expect(dialog.querySelector('[data-test="modal-meta"] .badge')?.textContent).toBe('Campaign');
+        expect(dialog.className).toContain('max-w-[80rem]');
+
+        wrapper.unmount();
+    });
+
+    it('draws no sign and no badge row unless asked', async () => {
+        const wrapper = mount(UiModal, { props: { open: true, title: 'Rename' }, attachTo: document.body });
+        await new Promise((resolve) => setTimeout(resolve, 0));
+
+        const dialog = document.querySelector('[role="dialog"]') as HTMLElement;
+        const title = document.getElementById(dialog.getAttribute('aria-labelledby') ?? '') as HTMLElement;
+        const found = [title.querySelector('svg'), dialog.querySelector('[data-test="modal-meta"]')];
+        const width = dialog.className.includes('max-w-lg');
+        wrapper.unmount();
+
+        expect(found).toEqual([null, null]);
+        expect(width).toBe(true);
+    });
 });

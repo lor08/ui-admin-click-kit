@@ -691,8 +691,14 @@ toast.push({ tone: 'info', title: t('imports.started'), timeout: 0 });`,
     {
         name: 'UiModal',
         group: 'feedback',
-        props: [{ name: 'open', type: 'boolean' }, { name: 'title', type: 'string' }, { name: 'description', type: 'string | null', default: 'null' }, { name: 'size', type: "'sm' | 'md' | 'lg' | 'xl'", default: "'md'" }],
-        slots: ['default', 'footer'],
+        props: [
+            { name: 'open', type: 'boolean' },
+            { name: 'title', type: 'string' },
+            { name: 'description', type: 'string | null', default: 'null' },
+            { name: 'size', type: "'sm' | 'md' | 'lg' | 'xl' | '2xl'", default: "'md'" },
+            { name: 'icon', type: "'info' | 'warning' | 'success' | 'danger' | null", default: 'null' },
+        ],
+        slots: ['default', 'meta', 'footer'],
         events: ['close'],
         snippet: `<UiModal :open="contactOpen" :title="t('people.contacts.add')" @close="contactOpen = false">
     <UiInput v-model="form.value" :label="t('people.contacts.value')" :error="form.errors.value" />

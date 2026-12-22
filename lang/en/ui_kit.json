@@ -812,11 +812,13 @@
                 "open": "Shown or not; the parent flips it on `close`.",
                 "title": "The heading, which also names the dialog for assistive tech.",
                 "description": "A line under the heading.",
-                "size": "The width."
+                "size": "The width; `2xl` is Click's wide card of 1280px.",
+                "icon": "A sign before the title in its tone: a warning before a question, a tick on a result."
             },
             "slots": {
                 "default": "The body; the first control gets the focus.",
-                "footer": "The buttons, right-aligned."
+                "footer": "The buttons, right-aligned.",
+                "meta": "A row above the title for badges: the level and the status of the record."
             },
             "events": {
                 "close": "Escape, the backdrop or the cross: the parent sets `open` to false."
@@ -1771,6 +1773,12 @@
         "dock_pressed": "Pressed",
         "phone_link_caller": "The caller:",
         "stat_delta": "+12 against last month",
-        "stat_formula": "paid / all members"
+        "stat_formula": "paid / all members",
+        "modal_2xl": "Wide",
+        "modal_badge": "Campaign",
+        "modal_warning": "With a warning",
+        "modal_warning_title": "Remove ZIP 94518 from the campaign?",
+        "modal_warning_body": "The campaign stops showing ads in this ZIP.",
+        "modal_warning_confirm": "Remove"
     }
 }
