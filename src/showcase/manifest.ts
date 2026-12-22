@@ -332,6 +332,7 @@ export const manifest: KitEntry[] = [
         group: 'buttons',
         props: [
             { name: 'label', type: 'string' },
+            { name: 'tooltip', type: 'string | null', default: 'null' },
             { name: 'variant', type: "'ghost' | 'secondary' | 'primary' | 'danger'", default: "'ghost'" },
             { name: 'size', type: "'sm' | 'md'", default: "'md'" },
             { name: 'href', type: 'string', default: 'undefined' },

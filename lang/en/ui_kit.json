@@ -435,7 +435,8 @@
                 "href": "Renders the app's link instead of a button.",
                 "type": "`submit` inside a form.",
                 "disabled": "Not clickable.",
-                "pressed": "Marks a toggle on or off (aria-pressed)."
+                "pressed": "Marks a toggle on or off (aria-pressed).",
+                "tooltip": "The words of the tooltip when they differ from the label; without it the tooltip shows the label."
             },
             "slots": {
                 "default": "The icon."
@@ -1793,6 +1794,7 @@
         "text_up": "+$120 (+9%)",
         "text_held": "3 held",
         "text_down": "−$40 (−4%)",
-        "select_row": "Select row 12"
+        "select_row": "Select row 12",
+        "copy_link_of": "Copy the link of :name"
     }
 }

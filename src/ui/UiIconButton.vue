@@ -5,10 +5,17 @@ import { computed } from 'vue';
 type Variant = 'ghost' | 'secondary' | 'primary' | 'danger';
 type Size = 'sm' | 'md';
 
-/** A square button holding one icon; the label is what a screen reader and the tooltip say. */
+/**
+ * A square button holding one icon; the label is what a screen reader
+ * says and, unless `tooltip` gives other words, what the tooltip shows
+ * (Click names a row's button "Open campaign Woodland Hills" for the
+ * reader and shows "Open" on hover).
+ */
 const props = withDefaults(
     defineProps<{
         label: string;
+        /** The words of the tooltip when they differ from the label. */
+        tooltip?: string | null;
         variant?: Variant;
         size?: Size;
         href?: string;
@@ -17,7 +24,7 @@ const props = withDefaults(
         /** Marks the button pressed, for a toggle. */
         pressed?: boolean;
     }>(),
-    { variant: 'ghost', size: 'md', href: undefined, type: 'button', disabled: false, pressed: undefined },
+    { tooltip: null, variant: 'ghost', size: 'md', href: undefined, type: 'button', disabled: false, pressed: undefined },
 );
 
 const variants: Record<Variant, string> = {
@@ -38,10 +45,11 @@ const classes = computed(() => [
 ]);
 
 const link = kitLink();
+const hint = computed(() => props.tooltip ?? props.label);
 </script>
 
 <template>
-    <component :is="link" v-if="props.href" :class="classes" :href="props.href" :aria-label="props.label" :title="props.label">
+    <component :is="link" v-if="props.href" :class="classes" :href="props.href" :aria-label="props.label" :title="hint">
         <slot />
     </component>
     <button
@@ -50,7 +58,7 @@ const link = kitLink();
         :type="props.type"
         :disabled="props.disabled"
         :aria-label="props.label"
-        :title="props.label"
+        :title="hint"
         :aria-pressed="props.pressed === undefined ? undefined : props.pressed ? 'true' : 'false'"
     >
         <slot />

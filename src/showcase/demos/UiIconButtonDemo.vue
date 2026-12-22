@@ -16,6 +16,7 @@ const pinned = ref(false);
         <UiIconButton :label="t('ui_kit.samples.delete')" variant="danger"><Trash2 /></UiIconButton>
         <UiIconButton :label="t('ui_kit.samples.edit')" size="sm" variant="secondary"><Pencil /></UiIconButton>
         <UiIconButton :label="t('ui_kit.samples.pin')" :pressed="pinned" @click="pinned = !pinned"><Pin /></UiIconButton>
+        <UiIconButton :label="t('ui_kit.samples.copy_link_of', { name: 'PRJ-0001' })" :tooltip="t('ui_kit.samples.copy')"><Copy /></UiIconButton>
         <UiIconButton :label="t('ui_kit.samples.delete')" disabled><Trash2 /></UiIconButton>
     </div>
 </template>
