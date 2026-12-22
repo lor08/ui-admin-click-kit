@@ -85,4 +85,40 @@ describe('UiDropdown', () => {
         wrapper.unmount();
         open.mockRestore();
     });
+
+    it('opens from code, scrolls past its max height, marks the active item and says when it closes', async () => {
+        const changed = vi.fn();
+        const wrapper = mount(
+            {
+                components: { UiDropdown, UiDropdownItem },
+                data: () => ({ open: false }),
+                methods: { changed },
+                template: `
+                    <UiDropdown v-model:open="open" max-height="12rem" @update:open="changed">
+                        <template #trigger><button>Campaign</button></template>
+                        <UiDropdownItem>Concord</UiDropdownItem>
+                        <UiDropdownItem active>Woodland Hills</UiDropdownItem>
+                    </UiDropdown>`,
+            },
+            { attachTo: document.body },
+        );
+        expect(document.querySelector('[role="menu"]')).toBeNull();
+
+        await wrapper.setData({ open: true });
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        const menu = document.querySelector('[data-test="menu"]') as HTMLElement;
+        expect(menu.style.maxHeight).toBe('12rem');
+        expect(menu.className).toContain('overflow-y-auto');
+        const items = [...document.querySelectorAll('[role="menuitem"]')] as HTMLElement[];
+        expect(items.map((item) => item.getAttribute('aria-current'))).toEqual([null, 'true']);
+        expect(items[1]?.className).toContain('bg-brand-600');
+        expect(items[0]?.className).not.toContain('bg-brand-600');
+
+        menu.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        expect(changed).toHaveBeenCalledWith(false);
+        expect(document.querySelector('[role="menu"]')).toBeNull();
+
+        wrapper.unmount();
+    });
 });

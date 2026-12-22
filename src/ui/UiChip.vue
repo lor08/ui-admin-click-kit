@@ -1,19 +1,33 @@
 <script setup lang="ts">
 import { kitLink } from './kit';
+import type { Tone } from './styles';
 import { computed } from 'vue';
 
 /**
  * A small rounded label the reader can pick: a section of a page, a
  * filter token, an anchor further down. `active` marks the current one.
  * With `href` it navigates (the app's link, or a plain anchor for a
- * hash); without it, it is a button that emits `select`.
+ * hash); without it, it is a button that emits `select`. `tone` colours
+ * a chip that is not active, as Click's chips of a state (a warning, a
+ * failure) among the neutral ones.
  */
-const props = withDefaults(defineProps<{ href?: string; active?: boolean; mono?: boolean; disabled?: boolean }>(), {
+const props = withDefaults(defineProps<{ href?: string; active?: boolean; mono?: boolean; disabled?: boolean; tone?: Tone }>(), {
     href: undefined,
     active: false,
     mono: false,
     disabled: false,
+    tone: 'neutral',
 });
+
+const tones: Record<Tone, string> = {
+    neutral: 'border-line bg-surface text-ink-muted hover:border-line-strong hover:text-ink',
+    brand: 'border-brand-200 bg-brand-50 text-brand-700 hover:border-brand-500',
+    success: 'border-success/30 bg-success-surface text-success hover:border-success',
+    warning: 'border-warning/30 bg-warning-surface text-warning hover:border-warning',
+    danger: 'border-danger/30 bg-danger-surface text-danger hover:border-danger',
+    info: 'border-info/30 bg-info-surface text-info hover:border-info',
+    purple: 'border-purple/30 bg-purple-surface text-purple hover:border-purple',
+};
 
 const emit = defineEmits<{ select: [] }>();
 
@@ -21,7 +35,7 @@ const classes = computed(() => [
     'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium whitespace-nowrap transition-colors',
     'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600',
     props.mono ? 'font-mono' : '',
-    props.active ? 'border-brand-600 bg-brand-600 text-surface' : 'border-line bg-surface text-ink-muted hover:border-line-strong hover:text-ink',
+    props.active ? 'border-brand-600 bg-brand-600 text-surface' : tones[props.tone],
     props.disabled ? 'cursor-not-allowed opacity-50' : '',
 ]);
 

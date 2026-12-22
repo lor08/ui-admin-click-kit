@@ -954,13 +954,17 @@
             "when": "Several actions behind one button (row actions, the account menu). The trigger is one element in the `trigger` slot; the items are UiDropdownItem.",
             "props": {
                 "align": "Which edge of the trigger the menu lines up with.",
-                "side": "Which side of the trigger the menu opens on."
+                "side": "Which side of the trigger the menu opens on.",
+                "open": "Bound with `v-model:open`, the parent knows when it opens (to load the items) and can close it.",
+                "maxHeight": "A CSS height past which the list scrolls; the active item scrolls into view on opening."
             },
             "slots": {
                 "trigger": "The element that opens the menu (one element).",
                 "default": "UiDropdownItem and UiDropdownSeparator children."
             },
-            "events": {}
+            "events": {
+                "update_open": "The menu opened or closed."
+            }
         },
         "UiDropdownItem": {
             "purpose": "One line of a menu: a link or an action.",
@@ -969,7 +973,8 @@
                 "href": "Where the item navigates.",
                 "newTab": "With `href`: opens it in a new tab outside the app's router (a screen of another app).",
                 "tone": "`danger` for sign out, delete and the like.",
-                "disabled": "Shown, not pickable."
+                "disabled": "Shown, not pickable.",
+                "active": "The current choice of a picker menu, filled with the brand colour."
             },
             "slots": {
                 "default": "The word.",
@@ -1031,7 +1036,8 @@
                 "href": "Where it navigates: the app's link, or a plain anchor when it starts with #.",
                 "active": "The current one, painted in brand.",
                 "mono": "Monospace text, for a code name.",
-                "disabled": "Shown, not clickable (button only)."
+                "disabled": "Shown, not clickable (button only).",
+                "tone": "The colour of a chip that is not active: a state among neutral chips."
             },
             "slots": {
                 "default": "The word."
@@ -1055,7 +1061,8 @@
             "props": {
                 "title": "The heading, which is also the toggle.",
                 "lead": "A line under the heading.",
-                "defaultOpen": "Opens the block on the first render."
+                "defaultOpen": "Opens the block on the first render.",
+                "open": "Bound with `v-model:open`, the parent opens and closes it from code; unbound, it keeps its own state."
             },
             "slots": {
                 "default": "The content, shown while open.",
@@ -1801,6 +1808,7 @@
         "outcome": "Outcome",
         "any_outcome": "Any outcome",
         "outcome_billable": "Billable",
-        "outcome_not_billable": "Not billable"
+        "outcome_not_billable": "Not billable",
+        "disclosure_toggle": "Open or close the table below from code"
     }
 }

@@ -6,15 +6,21 @@ import { CollapsibleContent, CollapsibleRoot, CollapsibleTrigger } from 'reka-ui
  * A block that opens and closes under its own title, as a screen hides a
  * secondary table in `<details>`. Closed by default unless `defaultOpen`; `update:open`
  * tells the parent when it changes. The `meta` slot sits beside the title
- * (a count, a badge) and stays visible while closed.
+ * (a count, a badge) and stays visible while closed. Bound with
+ * `v-model:open` the parent opens it from code (Click opens the drift
+ * table when a link above points at it); left unbound it keeps its own state.
  */
-const props = withDefaults(defineProps<{ title: string; lead?: string | null; defaultOpen?: boolean }>(), { lead: null, defaultOpen: false });
+const props = withDefaults(defineProps<{ title: string; lead?: string | null; defaultOpen?: boolean; open?: boolean }>(), {
+    lead: null,
+    defaultOpen: false,
+    open: undefined,
+});
 
 const emit = defineEmits<{ 'update:open': [open: boolean] }>();
 </script>
 
 <template>
-    <CollapsibleRoot :default-open="props.defaultOpen" class="rounded-card border border-line bg-surface" data-test="disclosure" @update:open="(value: boolean) => emit('update:open', value)">
+    <CollapsibleRoot :default-open="props.defaultOpen" :open="props.open" class="rounded-card border border-line bg-surface" data-test="disclosure" @update:open="(value: boolean) => emit('update:open', value)">
         <CollapsibleTrigger
             class="group flex w-full items-start justify-between gap-3 rounded-card px-5 py-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
             data-test="disclosure-trigger"

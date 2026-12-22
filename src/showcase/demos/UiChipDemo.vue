@@ -15,6 +15,11 @@ const statuses = ['draft', 'sent', 'active'];
             <UiChip disabled>{{ t('ui_kit.samples.disabled') }}</UiChip>
         </div>
         <div class="flex flex-wrap gap-1.5">
+            <UiChip tone="warning">{{ t('ui_kit.samples.held') }}</UiChip>
+            <UiChip tone="danger">{{ t('ui_kit.samples.status_canceled') }}</UiChip>
+            <UiChip tone="purple">{{ t('ui_kit.samples.status_inherited') }}</UiChip>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
             <UiChip href="/people">{{ t('ui_kit.samples.crumb_people') }}</UiChip>
             <UiChip href="#UiChip" mono>UiChip</UiChip>
         </div>

@@ -1,4 +1,4 @@
-import { mount } from '@vue/test-utils';
+import { flushPromises, mount } from '@vue/test-utils';
 import { describe, expect, it, vi } from 'vitest';
 import UiDisclosure from '../../src/ui/UiDisclosure.vue';
 
@@ -28,5 +28,24 @@ describe('UiDisclosure', () => {
 
         expect(wrapper.get('[data-test="disclosure-trigger"]').attributes('aria-expanded')).toBe('true');
         expect(wrapper.find('[data-test="inside"]').exists()).toBe(true);
+    });
+
+    it('opens and closes from code when its open state is bound', async () => {
+        const wrapper = mount(UiDisclosure, { props: { title: 'Drift', open: false }, slots: { default: '<table data-test="inside" />' } });
+        const trigger = wrapper.get('[data-test="disclosure-trigger"]');
+        expect(trigger.attributes('aria-expanded')).toBe('false');
+
+        await wrapper.setProps({ open: true });
+        await flushPromises();
+        expect(trigger.attributes('aria-expanded')).toBe('true');
+        expect(wrapper.find('[data-test="inside"]').exists()).toBe(true);
+
+        await trigger.trigger('click');
+        expect(wrapper.emitted('update:open')).toEqual([[false]]);
+        expect(trigger.attributes('aria-expanded')).toBe('true');
+
+        await wrapper.setProps({ open: false });
+        await flushPromises();
+        expect(wrapper.find('[data-test="inside"]').exists()).toBe(false);
     });
 });
