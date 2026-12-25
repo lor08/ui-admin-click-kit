@@ -274,6 +274,29 @@ describe('UiTable', () => {
         }
     });
 
+    it("sets a totals column and a totals row's first cell on the light ground, as Click's dashboards, over the pinned cell's own", () => {
+        const wrapper = mount(UiTable, {
+            props: {
+                columns: [
+                    { key: 'name', label: 'Channel' },
+                    { key: 'calls', label: 'Sat', shaded: true },
+                    { key: 'id', label: 'Total', light: true },
+                ],
+                rows,
+                rowKey: 'id',
+                stickyFirst: true,
+                lightFirstCell: (row: object) => (row as { id: number }).id === 2,
+            },
+        });
+
+        const headers = wrapper.findAll('th');
+        expect(headers.map((th) => ['bg-canvas', 'bg-shade', 'bg-light'].filter((ground) => th.classes().includes(ground)))).toEqual([['bg-canvas'], ['bg-shade'], ['bg-light']]);
+        const grounds = wrapper.findAll('tbody tr').map((tr) => tr.findAll('td').map((td) => ['bg-surface', 'bg-shade', 'bg-light'].filter((ground) => td.classes().includes(ground))));
+        expect(grounds[0]).toEqual([['bg-surface'], ['bg-shade'], ['bg-light']]);
+        expect(grounds[1]).toEqual([['bg-light'], ['bg-shade'], ['bg-light']]);
+        expect(wrapper.findAll('tbody tr')[1]!.findAll('td')[0]!.classes()).toEqual(expect.arrayContaining(['sticky', 'left-0']));
+    });
+
     it('keeps a UiText inside a bold cell at its own weight', () => {
         const wrapper = mount(UiTable, {
             props: { columns: [{ key: 'name', label: 'Campaign', strong: true }], rows, rowKey: 'id' },

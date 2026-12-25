@@ -392,7 +392,7 @@ export const manifest: KitEntry[] = [
         name: 'UiTable',
         group: 'data',
         props: [
-            { name: 'columns', type: "{ key: string; label: string; sortable?: boolean; align?: 'left' | 'right' | 'center'; class?: string; pinEnd?: boolean; hideLabel?: boolean; hint?: string; strong?: boolean; mono?: boolean; shaded?: boolean }[]" },
+            { name: 'columns', type: "{ key: string; label: string; sortable?: boolean; align?: 'left' | 'right' | 'center'; class?: string; pinEnd?: boolean; hideLabel?: boolean; hint?: string; strong?: boolean; mono?: boolean; shaded?: boolean; light?: boolean }[]" },
             { name: 'rows', type: 'T[]' },
             { name: 'rowKey', type: 'string' },
             { name: 'empty', type: 'string', default: 'undefined' },
@@ -405,6 +405,7 @@ export const manifest: KitEntry[] = [
             { name: 'rowTone', type: "(row: T) => 'neutral' | 'brand' | 'success' | 'warning' | 'danger' | 'info' | 'purple' | null", default: 'undefined' },
             { name: 'pulseRow', type: '(row: T) => boolean', default: 'undefined' },
             { name: 'stickyFirst', type: 'boolean', default: 'false' },
+            { name: 'lightFirstCell', type: '(row) => boolean', default: 'undefined' },
             { name: 'reorderable', type: 'boolean', default: 'false' },
             { name: 'rowLabel', type: '(row: T) => string', default: 'undefined' },
             { name: 'headerCase', type: "'upper' | 'normal'", default: "'upper'" },

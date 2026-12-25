@@ -23,6 +23,8 @@
     --color-line-strong: #cbd0d8;
     /* A column set apart from its neighbours: Click's weekend days, Bootstrap's gray-200. */
     --color-shade: #e9ecef;
+    /* A column or a cell of totals: Click's `bg-light`, Bootstrap's gray-100. */
+    --color-light: #f8f9fa;
     --color-ink: #1f2430;
     --color-ink-muted: #6b7280;
     --color-ink-subtle: #9aa1ad;
@@ -186,6 +188,7 @@
         --color-line: #2a313c;
         --color-line-strong: #3b4351;
         --color-shade: #262c36;
+        --color-light: #1b2028;
         --color-ink: #e6e9ef;
         --color-ink-muted: #a4abb8;
         --color-ink-subtle: #7f8796;
@@ -243,6 +246,7 @@
     --color-line: #2a313c;
     --color-line-strong: #3b4351;
     --color-shade: #262c36;
+    --color-light: #1b2028;
     --color-ink: #e6e9ef;
     --color-ink-muted: #a4abb8;
     --color-ink-subtle: #7f8796;

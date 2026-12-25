@@ -23,6 +23,8 @@ export interface UiTableColumn {
     mono?: boolean;
     /** The header and every cell on a grey ground: a column set apart from its neighbours, as Click's dashboards of days shade the weekends. */
     shaded?: boolean;
+    /** The header and every cell on the light ground: a column of totals, as Click's dashboards set their Total column on `bg-light`. */
+    light?: boolean;
 }
 
 export interface UiTableSort {
@@ -67,6 +69,8 @@ const props = withDefaults(
         pulseRow?: (row: T) => boolean;
         /** The first column stays in place while a wide table scrolls sideways, so every row keeps its name (a dashboard of days). For tables without row tints. */
         stickyFirst?: boolean;
+        /** Which rows put their first cell on the light ground: a row of totals that names itself on `bg-light`, as Click's dashboards do. */
+        lightFirstCell?: (row: T) => boolean;
         /** A handle before each row moves it, by drag and drop or the arrow keys; the parent gets `reorder` and orders `rows` itself. */
         reorderable?: boolean;
         /** The name of a row the labels of its handle and its chevron say, for a screen reader ("Move Anna"); the row key without it. */
@@ -93,6 +97,7 @@ const props = withDefaults(
         rowTone: undefined,
         pulseRow: undefined,
         stickyFirst: false,
+        lightFirstCell: undefined,
         reorderable: false,
         rowLabel: undefined,
         headerCase: 'upper',
@@ -275,8 +280,23 @@ async function moveByKey(row: T, delta: number): Promise<void> {
 
 const handleLabel = (row: T): string => t('ui.table.move', { row: props.rowLabel?.(row) ?? keyOf(row) });
 
-/** The first column of a stickyFirst table: pinned to the left edge, on its own background so the scrolled cells pass under it. */
-const pinned = (index: number, head: boolean): string => (props.stickyFirst && index === 0 ? `sticky left-0 z-10 ${head ? 'bg-canvas' : 'bg-surface'} shadow-[1px_0_0_var(--color-line)]` : '');
+/** The first column of a stickyFirst table: pinned to the left edge (its own background comes from `ground`, so the scrolled cells pass under it). */
+const pinned = (index: number): string => (props.stickyFirst && index === 0 ? 'sticky left-0 z-10 shadow-[1px_0_0_var(--color-line)]' : '');
+
+/** One background per cell, so two grounds never compete: a column's shade or light, a light first cell, a pinned cell's own. */
+function ground(column: UiTableColumn, index: number, row: T | null): string {
+    if (column.shaded) {
+        return 'bg-shade';
+    }
+    if (column.light || (row !== null && index === 0 && props.lightFirstCell?.(row) === true)) {
+        return 'bg-light';
+    }
+    if (props.stickyFirst && index === 0) {
+        return row === null ? 'bg-canvas' : 'bg-surface';
+    }
+
+    return '';
+}
 
 /** A pinEnd column: on the row's own background (it inherits the row's tint and hover), with a line on its left edge. */
 const pinnedEnd = (column: UiTableColumn, head: boolean): string =>
@@ -324,7 +344,7 @@ function rowClasses(row: T): string[] {
                         v-for="(column, index) in props.columns"
                         :key="column.key"
                         scope="col"
-                        :class="[padding, aligns[column.align ?? 'left'], column.shaded ? 'bg-shade' : '', column.class, pinned(index, true), pinnedEnd(column, true)]"
+                        :class="[padding, aligns[column.align ?? 'left'], ground(column, index, null), column.class, pinned(index), pinnedEnd(column, true)]"
                         :data-shaded="column.shaded ? 'true' : undefined"
                         :aria-sort="ariaSort(column)"
                     >
@@ -423,7 +443,7 @@ function rowClasses(row: T): string[] {
                         v-for="(column, index) in props.columns"
                         :key="column.key"
                         class="align-top text-ink"
-                        :class="[padding, aligns[column.align ?? 'left'], column.strong ? strongCell : '', column.mono ? 'font-mono tabular-nums' : '', column.shaded ? 'bg-shade' : '', column.class, pinned(index, false), pinnedEnd(column, false)]"
+                        :class="[padding, aligns[column.align ?? 'left'], column.strong ? strongCell : '', column.mono ? 'font-mono tabular-nums' : '', ground(column, index, row), column.class, pinned(index), pinnedEnd(column, false)]"
                     >
                         <slot :name="`cell-${column.key}`" :row="row">{{ cell(row, column.key) }}</slot>
                     </td>

@@ -29,10 +29,10 @@ const pulseRow = (row: SampleRow): boolean => toggles.pulsing && row.status === 
 const sort = ref<UiTableSort>({ key: 'since', direction: 'desc' });
 const page = ref(3);
 const rows = computed(() => (toggles.empty ? [] : sampleRows));
-// Click's report tables: headers as written with a second line, bold names, monospace money, a shaded column.
+// Click's report tables: headers as written with a second line, bold names, monospace money, a shaded column, a light totals column.
 const reportColumns: UiTableColumn[] = [
     { key: 'owner', label: t('ui_kit.samples.col_owner'), strong: true },
-    { key: 'plan', label: t('ui_kit.samples.col_plan') },
+    { key: 'plan', label: t('ui_kit.samples.col_plan'), light: true },
     { key: 'price', label: t('ui_kit.samples.col_price'), hint: t('ui_kit.samples.col_price_hint'), align: 'right', mono: true, sortable: true, shaded: true },
 ];
 const reportLoading = ref(false);
