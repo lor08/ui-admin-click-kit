@@ -874,7 +874,7 @@ toast.push({ tone: 'info', title: t('imports.started'), timeout: 0 });`,
     {
         name: 'UiTabs',
         group: 'navigation',
-        props: [{ name: 'tabs', type: '{ value: string; label: string; count?: number | null; disabled?: boolean }[]' }, vModel('string')],
+        props: [{ name: 'tabs', type: '{ value: string; label: string; count?: number | null; disabled?: boolean }[]' }, vModel('string'), { name: 'chipCounts', type: 'boolean', default: 'false' }],
         slots: ['default'],
         events: ['update:modelValue'],
         snippet: `<UiTabs v-model="tab" :tabs="[{ value: 'members', label: t('projects.tabs.members'), count: project.members.length }, { value: 'files', label: t('projects.tabs.files') }]">

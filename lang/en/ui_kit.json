@@ -934,7 +934,8 @@
             "when": "Sections of one record (contacts, addresses, history). Navigation between screens is the sidebar, not tabs.",
             "props": {
                 "tabs": "The tabs in order; `count` shows a number, `disabled` greys one out.",
-                "modelValue": "The value of the active tab; bind with v-model."
+                "modelValue": "The value of the active tab; bind with v-model.",
+                "chipCounts": "Each count in Click's neutral chip (bordered, 22px, semibold words), as Click's tabs with a CkChip count (eLocal Credit review); without it a quiet pill."
             },
             "slots": {
                 "default": "The UiTabPanel children."

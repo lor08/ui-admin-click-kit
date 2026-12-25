@@ -188,4 +188,22 @@ describe('UiTabs', () => {
         expect(wrapper.text()).toContain('streets');
         wrapper.unmount();
     });
+
+    it("writes a count in Click's neutral chip with chipCounts, in the quiet pill without", () => {
+        const tabs = [
+            { value: 'queue', label: 'Queue', count: 1234 },
+            { value: 'closed', label: 'Closed', count: 0 },
+            { value: 'candidates', label: 'Candidates', count: null },
+        ];
+        const chips = mount(UiTabs, { props: { tabs, modelValue: 'queue', chipCounts: true } });
+
+        const counts = chips.findAll('[data-test="tab-count"]');
+        expect(counts.map((count) => count.text())).toEqual(['1234', '0']);
+        expect(counts[0]!.classes()).toEqual(expect.arrayContaining(['border', 'border-line', 'bg-surface-muted', 'font-semibold', 'text-ink', 'h-[22px]', 'rounded-full']));
+        expect(counts[0]!.classes()).not.toContain('text-ink-muted');
+
+        const pills = mount(UiTabs, { props: { tabs, modelValue: 'queue' } });
+        expect(pills.get('[data-test="tab-count"]').classes()).toEqual(expect.arrayContaining(['bg-canvas', 'text-ink-muted', 'px-1.5']));
+        expect(pills.get('[data-test="tab-count"]').classes()).not.toContain('border');
+    });
 });
