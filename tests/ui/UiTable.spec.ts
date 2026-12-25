@@ -250,6 +250,30 @@ describe('UiTable', () => {
         expect(upper.get('[data-test="sort"]').classes()).toContain('uppercase');
     });
 
+    it("shades a column's header and every cell, as Click's dashboards of days shade the weekends", () => {
+        const wrapper = mount(UiTable, {
+            props: {
+                columns: [
+                    { key: 'name', label: 'Channel' },
+                    { key: 'calls', label: 'Sat', shaded: true },
+                ],
+                rows,
+                rowKey: 'id',
+            },
+        });
+
+        const headers = wrapper.findAll('th');
+        expect(headers[1]?.classes()).toContain('bg-shade');
+        expect(headers[1]?.attributes('data-shaded')).toBe('true');
+        expect(headers[0]?.classes()).not.toContain('bg-shade');
+        expect(headers[0]?.attributes('data-shaded')).toBeUndefined();
+        for (const row of wrapper.findAll('tbody tr')) {
+            const cells = row.findAll('td');
+            expect(cells[1]?.classes()).toContain('bg-shade');
+            expect(cells[0]?.classes()).not.toContain('bg-shade');
+        }
+    });
+
     it('keeps a UiText inside a bold cell at its own weight', () => {
         const wrapper = mount(UiTable, {
             props: { columns: [{ key: 'name', label: 'Campaign', strong: true }], rows, rowKey: 'id' },

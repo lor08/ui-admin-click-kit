@@ -387,7 +387,7 @@ export const manifest: KitEntry[] = [
         name: 'UiTable',
         group: 'data',
         props: [
-            { name: 'columns', type: "{ key: string; label: string; sortable?: boolean; align?: 'left' | 'right' | 'center'; class?: string; pinEnd?: boolean; hideLabel?: boolean; hint?: string; strong?: boolean; mono?: boolean }[]" },
+            { name: 'columns', type: "{ key: string; label: string; sortable?: boolean; align?: 'left' | 'right' | 'center'; class?: string; pinEnd?: boolean; hideLabel?: boolean; hint?: string; strong?: boolean; mono?: boolean; shaded?: boolean }[]" },
             { name: 'rows', type: 'T[]' },
             { name: 'rowKey', type: 'string' },
             { name: 'empty', type: 'string', default: 'undefined' },

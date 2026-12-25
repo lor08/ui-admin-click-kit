@@ -21,6 +21,8 @@ export interface UiTableColumn {
     strong?: boolean;
     /** The cells in monospace with even figures: ids, money, counts to compare down the column. */
     mono?: boolean;
+    /** The header and every cell on a grey ground: a column set apart from its neighbours, as Click's dashboards of days shade the weekends. */
+    shaded?: boolean;
 }
 
 export interface UiTableSort {
@@ -322,7 +324,8 @@ function rowClasses(row: T): string[] {
                         v-for="(column, index) in props.columns"
                         :key="column.key"
                         scope="col"
-                        :class="[padding, aligns[column.align ?? 'left'], column.class, pinned(index, true), pinnedEnd(column, true)]"
+                        :class="[padding, aligns[column.align ?? 'left'], column.shaded ? 'bg-shade' : '', column.class, pinned(index, true), pinnedEnd(column, true)]"
+                        :data-shaded="column.shaded ? 'true' : undefined"
                         :aria-sort="ariaSort(column)"
                     >
                         <button
@@ -420,7 +423,7 @@ function rowClasses(row: T): string[] {
                         v-for="(column, index) in props.columns"
                         :key="column.key"
                         class="align-top text-ink"
-                        :class="[padding, aligns[column.align ?? 'left'], column.strong ? strongCell : '', column.mono ? 'font-mono tabular-nums' : '', column.class, pinned(index, false), pinnedEnd(column, false)]"
+                        :class="[padding, aligns[column.align ?? 'left'], column.strong ? strongCell : '', column.mono ? 'font-mono tabular-nums' : '', column.shaded ? 'bg-shade' : '', column.class, pinned(index, false), pinnedEnd(column, false)]"
                     >
                         <slot :name="`cell-${column.key}`" :row="row">{{ cell(row, column.key) }}</slot>
                     </td>
