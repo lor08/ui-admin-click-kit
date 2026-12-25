@@ -32,8 +32,29 @@ const props = withDefaults(
         inherit?: boolean;
         /** The words at weight 600 in place of the kit's medium, and over `inherit`: an id that leads its card, as Click's hypothesis id (`fw-semibold`). */
         semibold?: boolean;
+        /** With `variant="link"`: the words in the muted ink, darker on hover, as Click's `btn-link text-muted` (P&L's Clear, a lead's number). */
+        muted?: boolean;
+        /** The size's height with 4px at the sides in place of its padding, as Click's `btn-sm px-1`: a quiet action that lines up with the buttons beside it. */
+        tight?: boolean;
     }>(),
-    { variant: 'primary', href: undefined, download: false, newTab: false, type: 'button', size: 'md', block: false, disabled: false, loading: false, wrap: false, flush: false, mono: false, inherit: false, semibold: false },
+    {
+        variant: 'primary',
+        href: undefined,
+        download: false,
+        newTab: false,
+        type: 'button',
+        size: 'md',
+        block: false,
+        disabled: false,
+        loading: false,
+        wrap: false,
+        flush: false,
+        mono: false,
+        inherit: false,
+        semibold: false,
+        muted: false,
+        tight: false,
+    },
 );
 
 const variants: Record<ButtonVariant, string> = {
@@ -48,10 +69,19 @@ const variants: Record<ButtonVariant, string> = {
 
 const inheritedLink = 'h-auto px-0 py-0 text-inherit focus-visible:outline-current';
 
+const linkBox = 'h-auto px-0 py-0';
+const mutedLink = 'text-ink-muted underline-offset-4 hover:text-ink hover:underline focus-visible:outline-brand-600';
+
 const boxes: Record<ButtonSize, string> = {
     sm: 'h-8 px-3',
     md: 'h-9 px-4',
     lg: 'h-10 px-5',
+};
+
+const tightBoxes: Record<ButtonSize, string> = {
+    sm: 'h-8 px-1',
+    md: 'h-9 px-1',
+    lg: 'h-10 px-1',
 };
 
 const texts: Record<ButtonSize, string> = {
@@ -62,14 +92,27 @@ const texts: Record<ButtonSize, string> = {
 
 const inherited = computed(() => props.inherit && props.variant === 'link');
 
+// A tight link keeps the size's box, so the link's own zero box must not compete with it.
+const look = computed((): string => {
+    if (inherited.value) {
+        return inheritedLink;
+    }
+    if (props.variant !== 'link' || (!props.muted && !props.tight)) {
+        return variants[props.variant];
+    }
+    const words = props.muted ? mutedLink : variants.link.replace(`${linkBox} `, '');
+
+    return props.tight ? words : `${linkBox} ${words}`;
+});
+
 const classes = computed(() => [
     'inline-flex shrink-0 items-center gap-2 rounded-control transition-colors',
     props.wrap ? 'justify-start text-left' : 'justify-center whitespace-nowrap',
     'focus-visible:outline-2 focus-visible:outline-offset-2',
     'disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50',
-    props.flush ? '' : boxes[props.size],
+    props.flush ? '' : props.tight ? tightBoxes[props.size] : boxes[props.size],
     props.mono ? 'font-mono text-[13px]' : texts[props.size],
-    inherited.value ? inheritedLink : variants[props.variant],
+    look.value,
     props.semibold ? 'font-semibold' : inherited.value ? '[font-weight:inherit]' : 'font-medium',
     props.block ? 'w-full' : '',
 ]);

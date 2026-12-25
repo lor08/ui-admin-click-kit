@@ -115,4 +115,24 @@ describe('UiButton', () => {
         expect(figure.classes()).toEqual(expect.arrayContaining(['font-semibold', 'text-inherit']));
         expect(figure.classes()).not.toContain('[font-weight:inherit]');
     });
+
+    it("writes a link in the muted ink with muted and keeps the size's height with 4px sides with tight, as Click's btn-sm btn-link text-muted px-1", () => {
+        const clear = mount(UiButton, { props: { variant: 'link', size: 'sm', muted: true, tight: true }, slots: { default: 'Clear' } });
+        expect(clear.classes()).toEqual(expect.arrayContaining(['text-ink-muted', 'hover:text-ink', 'h-8', 'px-1', 'text-xs']));
+        expect(clear.classes()).not.toContain('text-brand-600');
+        expect(clear.classes()).not.toContain('px-0');
+        expect(clear.classes()).not.toContain('px-3');
+        expect(clear.classes()).not.toContain('h-auto');
+
+        const number = mount(UiButton, { props: { variant: 'link', size: 'sm', flush: true, muted: true } });
+        expect(number.classes()).toEqual(expect.arrayContaining(['text-ink-muted', 'px-0', 'h-auto']));
+        expect(number.classes()).not.toContain('h-8');
+
+        const tightLink = mount(UiButton, { props: { variant: 'link', size: 'sm', tight: true } });
+        expect(tightLink.classes()).toEqual(expect.arrayContaining(['text-brand-600', 'px-1', 'h-8']));
+        expect(tightLink.classes()).not.toContain('px-0');
+
+        expect(mount(UiButton, { props: { muted: true } }).classes()).toEqual(expect.arrayContaining(['bg-brand-600', 'text-surface']));
+        expect(mount(UiButton, { props: { variant: 'secondary', size: 'sm', tight: true } }).classes()).toEqual(expect.arrayContaining(['h-8', 'px-1', 'border-line']));
+    });
 });

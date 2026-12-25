@@ -327,6 +327,8 @@ export const manifest: KitEntry[] = [
             { name: 'mono', type: 'boolean', default: 'false' },
             { name: 'inherit', type: 'boolean', default: 'false' },
             { name: 'semibold', type: 'boolean', default: 'false' },
+            { name: 'muted', type: 'boolean', default: 'false' },
+            { name: 'tight', type: 'boolean', default: 'false' },
         ],
         slots: ['default', 'icon', 'trailing'],
         events: [],
@@ -337,7 +339,8 @@ export const manifest: KitEntry[] = [
 <UiButton variant="link" size="sm" flush @click="openCustomer(row.id)">{{ row.compact_id }}</UiButton>
 <UiButton variant="link" size="sm" flush mono @click="openPhone(row.phone)">{{ row.phone_display }}</UiButton>
 <UiButton variant="link" flush inherit :href="cell.leads_href" new-tab>{{ cell.leads }}</UiButton>
-<UiButton variant="link" size="sm" flush mono semibold @click="openHypothesis(row.id)">{{ row.public_id }}</UiButton>`,
+<UiButton variant="link" size="sm" flush mono semibold @click="openHypothesis(row.id)">{{ row.public_id }}</UiButton>
+<UiButton variant="link" size="sm" muted tight @click="clearCampaign">{{ t('pnl.clear') }}</UiButton>`,
     },
     {
         name: 'UiSegmentedControl',

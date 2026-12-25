@@ -52,6 +52,13 @@ const t = useTrans();
                 <UiText size="xs">{{ t('ui_kit.samples.button_inherit_cell') }}</UiText>
                 <span class="text-sm text-ink"><UiButton variant="link" flush inherit>42</UiButton> / <span class="font-semibold"><UiButton variant="link" flush inherit>7</UiButton></span></span>
             </div>
+            <div class="grid justify-items-start gap-1">
+                <UiText size="xs">{{ t('ui_kit.samples.button_quiet_beside') }}</UiText>
+                <span class="flex items-center gap-2">
+                    <UiButton variant="secondary" size="sm">{{ t('ui_kit.samples.button_quiet_open') }}</UiButton>
+                    <UiButton variant="link" size="sm" muted tight>{{ t('ui_kit.samples.button_quiet_clear') }}</UiButton>
+                </span>
+            </div>
         </div>
         <UiButton variant="secondary" block>{{ t('ui_kit.samples.block') }}</UiButton>
     </div>
