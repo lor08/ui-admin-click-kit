@@ -216,8 +216,11 @@ export interface UiComboChartSeries {
     /** A tone, or `color`, one of ten numbered colours for more series than the tones tell apart. */
     tone?: Tone;
     color?: ChartColor;
-    /** The scale the series reads against; `right` opens a second scale on the right (counts beside money). */
-    axis?: 'left' | 'right';
+    /**
+     * The scale the series reads against; `right` opens a second scale on the right (counts beside money),
+     * `outer` a third one right of it (a ratio beside money and counts, as Click's ECharts offsets a third axis).
+     */
+    axis?: 'left' | 'right' | 'outer';
     /** Bars with the same stack pile up in one column; bars without one stand side by side. */
     stack?: string;
     /** Lines: dashed (a plan, a second measure of the same thing), filled to zero, curved through the points. */

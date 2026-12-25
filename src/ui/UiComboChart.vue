@@ -23,7 +23,7 @@ import { kitLocale, useTrans } from './kit';
 import { computed, ref, watch } from 'vue';
 
 /**
- * Bars and lines over shared buckets, on one scale or two, without a
+ * Bars and lines over shared buckets, on one scale, two or three, without a
  * chart library: Click's Google Ads timeseries (spend and cost per CA as
  * curved lines on the money scale, the CA counts as bars on a second
  * scale, some stacked, today's bucket faded and shaded, hypotheses as
@@ -35,8 +35,8 @@ const props = withDefaults(
     defineProps<{
         series: UiComboChartSeries[];
         points: UiComboChartPoint[];
-        /** The left scale and, when a series reads against it, the right one. */
-        axes?: { left?: UiComboChartAxis; right?: UiComboChartAxis };
+        /** The left scale and, when a series reads against them, the right one and the outer one right of it. */
+        axes?: { left?: UiComboChartAxis; right?: UiComboChartAxis; outer?: UiComboChartAxis };
         bands?: UiComboChartBand[];
         markers?: UiComboChartMarker[];
         /** Every how many buckets a label is printed, the last always; the kit picks one for the width without it. */
@@ -69,7 +69,7 @@ function toggle(key: string): void {
     emit('update:hidden', next);
 }
 
-type Side = 'left' | 'right';
+type Side = 'left' | 'right' | 'outer';
 const sideOf = (item: UiComboChartSeries): Side => item.axis ?? 'left';
 const formatOn = (side: Side, value: number): string => {
     const format = props.axes[side]?.format;
@@ -130,12 +130,13 @@ function extentOf(side: Side): number[] {
 }
 
 const hasRight = computed(() => shown.value.some((item) => sideOf(item) === 'right'));
+const hasOuter = computed(() => shown.value.some((item) => sideOf(item) === 'outer'));
 const ticksOf = (side: Side): number[] => {
     const values = extentOf(side);
 
     return niceTicks(Math.max(0, ...values), 4, Math.min(0, ...values));
 };
-const ticks = computed(() => ({ left: ticksOf('left'), right: ticksOf('right') }));
+const ticks = computed(() => ({ left: ticksOf('left'), right: ticksOf('right'), outer: ticksOf('outer') }));
 
 /** How high a value sits on a scale, in percent of the plot from its bottom. */
 function level(side: Side, amount: number): number {
@@ -343,9 +344,16 @@ function rowName(point: UiComboChartPoint, index: number): string {
                 </li>
             </ul>
 
-            <div v-if="props.axes.left?.label || (hasRight && props.axes.right?.label)" class="mb-1 flex justify-between gap-4 text-[11px] text-ink-muted" aria-hidden="true">
+            <div
+                v-if="props.axes.left?.label || (hasRight && props.axes.right?.label) || (hasOuter && props.axes.outer?.label)"
+                class="mb-1 flex justify-between gap-4 text-[11px] text-ink-muted"
+                aria-hidden="true"
+            >
                 <span data-test="chart-axis-left">{{ props.axes.left?.label }}</span>
-                <span v-if="hasRight" data-test="chart-axis-right">{{ props.axes.right?.label }}</span>
+                <span class="flex gap-4">
+                    <span v-if="hasRight" data-test="chart-axis-right">{{ props.axes.right?.label }}</span>
+                    <span v-if="hasOuter" data-test="chart-axis-outer">{{ props.axes.outer?.label }}</span>
+                </span>
             </div>
             <div role="img" :aria-label="summary" class="flex gap-2">
                 <div class="relative shrink-0 text-right text-[11px] tabular-nums leading-none text-ink-subtle" :style="{ height: `${props.height}px`, width: scaleWidth('left') }" aria-hidden="true" data-test="chart-scale-left">
@@ -470,6 +478,15 @@ function rowName(point: UiComboChartPoint, index: number): string {
                     data-test="chart-scale-right"
                 >
                     <span v-for="tick in ticks.right" :key="tick" class="absolute left-0 translate-y-1/2 whitespace-nowrap" :style="{ bottom: `${level('right', tick)}%` }" data-test="chart-tick">{{ formatOn('right', tick) }}</span>
+                </div>
+                <div
+                    v-if="hasOuter"
+                    class="relative shrink-0 border-l border-line pl-1 text-left text-[11px] tabular-nums leading-none text-ink-subtle"
+                    :style="{ height: `${props.height}px`, width: `calc(${scaleWidth('outer')} + 0.25rem)` }"
+                    aria-hidden="true"
+                    data-test="chart-scale-outer"
+                >
+                    <span v-for="tick in ticks.outer" :key="tick" class="absolute left-1 translate-y-1/2 whitespace-nowrap" :style="{ bottom: `${level('outer', tick)}%` }" data-test="chart-tick">{{ formatOn('outer', tick) }}</span>
                 </div>
             </div>
 

@@ -38,6 +38,23 @@ describe('UiComboChart', () => {
         expect(wrapper.get('g[data-series="spend"] path').attributes('class')).toContain('stroke-chart-series-1');
     });
 
+    it('reads a third measure against an outer scale right of the right one, as Click offsets a third axis', () => {
+        const three: UiComboChartSeries[] = [...series.slice(0, 3), { key: 'roi', label: 'ROI', kind: 'line', axis: 'outer', color: 5 }];
+        const points = days.map((day, index) => ({ ...day, values: { ...day.values, roi: [0.5, -0.25, 1.5, null][index] ?? null } }));
+        const percent = (value: number): string => `${Math.round(value * 100)}%`;
+        const wrapper = mount(UiComboChart, { props: { series: three, points, axes: { left: { label: 'Cost/CA $', format: money }, right: { label: 'CA' }, outer: { label: 'ROI', format: percent } } } });
+
+        expect(wrapper.get('[data-test="chart-axis-outer"]').text()).toBe('ROI');
+        expect(wrapper.get('[data-test="chart-scale-outer"]').findAll('[data-test="chart-tick"]').map((tick) => tick.text())).toEqual(['-100%', '0%', '100%', '200%']);
+        expect(wrapper.get('[data-test="chart-scale-right"]').findAll('[data-test="chart-tick"]').map((tick) => tick.text())).toEqual(['0', '1', '2', '3', '4']);
+        expect(wrapper.get('[data-test="chart-table"]').text()).toContain('150%');
+
+        wrapper.unmount();
+        const two = mount(UiComboChart, { props: { series, points: days, axes: { left: { format: money }, right: { label: 'CA' } } } });
+        expect(two.find('[data-test="chart-scale-outer"]').exists()).toBe(false);
+        expect(two.find('[data-test="chart-axis-outer"]').exists()).toBe(false);
+    });
+
     it('piles the bars of a stack and stands the other bars beside them, fading the partial bucket', () => {
         const wrapper = mount(UiComboChart, { props: { series, points: days } });
         const bar = (name: string, day: string): HTMLElement => wrapper.findAll(`[data-series="${name}"][data-test="chart-bar"]`)[Number(day.slice(1)) - 1]!.element as HTMLElement;
