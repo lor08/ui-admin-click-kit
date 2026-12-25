@@ -1619,7 +1619,8 @@
                 "options": "The buttons in their order; `disabled` greys one out.",
                 "label": "What the group chooses, for a screen reader.",
                 "size": "Height and text size; `sm` is Click's btn-group-sm.",
-                "disabled": "Every button greyed out."
+                "disabled": "Every button greyed out.",
+                "tone": "`brand` fills the chosen button as Click's btn-primary; `neutral` is Click's btn-outline-secondary group, grey words and the chosen one filled grey, as Lost Leads' breakdown."
             },
             "slots": {},
             "events": {

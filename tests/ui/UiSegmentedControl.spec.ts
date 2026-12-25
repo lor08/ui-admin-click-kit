@@ -23,6 +23,17 @@ describe('UiSegmentedControl', () => {
         expect(buttons[0]!.classes()).toContain('h-8');
     });
 
+    it("draws Click's btn-outline-secondary group with tone neutral: grey words, the chosen one filled grey", () => {
+        const wrapper = mount(UiSegmentedControl, { props: { modelValue: 'list', options, tone: 'neutral' } });
+
+        const buttons = wrapper.findAll('button');
+        expect(buttons[1]!.classes()).toEqual(expect.arrayContaining(['border-ink-muted', 'bg-ink-muted', 'text-surface']));
+        expect(buttons[1]!.classes()).not.toContain('bg-brand-600');
+        expect(buttons[0]!.classes()).toEqual(expect.arrayContaining(['border-ink-muted', 'bg-surface', 'text-ink-muted']));
+        expect(buttons[0]!.classes()).not.toContain('text-ink');
+        expect(buttons.map((button) => button.attributes('aria-pressed'))).toEqual(['false', 'true', 'false']);
+    });
+
     it('reports another choice, not the chosen one again nor a disabled one', async () => {
         const wrapper = mount(UiSegmentedControl, { props: { modelValue: 'board', options } });
 

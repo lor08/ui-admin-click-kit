@@ -6,6 +6,7 @@ import { ref } from 'vue';
 const t = useTrans();
 const view = ref('board');
 const grain = ref('week');
+const breakdown = ref('day');
 </script>
 
 <template>
@@ -26,6 +27,16 @@ const grain = ref('week');
                 { value: 'day', label: t('ui_kit.samples.grain_day') },
                 { value: 'week', label: t('ui_kit.samples.grain_week') },
                 { value: 'month', label: t('ui_kit.samples.grain_month'), disabled: true },
+            ]"
+        />
+        <UiSegmentedControl
+            v-model="breakdown"
+            tone="neutral"
+            :label="t('ui_kit.samples.view')"
+            :options="[
+                { value: 'day', label: t('ui_kit.samples.grain_day') },
+                { value: 'week', label: t('ui_kit.samples.grain_week') },
+                { value: 'month', label: t('ui_kit.samples.grain_month') },
             ]"
         />
     </div>

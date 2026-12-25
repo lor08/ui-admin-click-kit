@@ -348,10 +348,12 @@ export const manifest: KitEntry[] = [
             { name: 'label', type: 'string', default: 'undefined' },
             { name: 'size', type: "'sm' | 'md'", default: "'sm'" },
             { name: 'disabled', type: 'boolean', default: 'false' },
+            { name: 'tone', type: "'brand' | 'neutral'", default: "'brand'" },
         ],
         slots: [],
         events: ['update:modelValue'],
-        snippet: `<UiSegmentedControl v-model="view" :label="t('hypotheses.view')" :options="[{ value: 'board', label: t('hypotheses.views.board') }, { value: 'list', label: t('hypotheses.views.list') }]" />`,
+        snippet: `<UiSegmentedControl v-model="view" :label="t('hypotheses.view')" :options="[{ value: 'board', label: t('hypotheses.views.board') }, { value: 'list', label: t('hypotheses.views.list') }]" />
+<UiSegmentedControl v-model="breakdown" tone="neutral" :label="t('lost_leads.breakdown')" :options="breakdowns" />`,
     },
     {
         name: 'UiIconButton',
